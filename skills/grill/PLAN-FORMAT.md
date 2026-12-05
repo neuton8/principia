@@ -138,7 +138,7 @@ Monte Carlo:
 
 ## Conventions
 
-<Only what every task needs: language and style rules, where things live, the test/lint/build commands, the commit policy (by default: executors never commit). Keep it short.>
+<The first line: "Paths are relative to the repository root; run every command from it. Executor prompts give them as absolute paths." Then only what every task needs: language and style rules, where things live, the test/lint/build commands, the commit policy (by default: executors never commit). Keep it short.>
 
 ## Tasks
 
@@ -148,7 +148,7 @@ Monte Carlo:
 - **Agent**: principia:executor | principia:executor-fast
 - **Depends on**: none | T<n>, T<n>
 - **Files**:
-  - `/absolute/path/to/file` (create | modify | read)
+  - `path/from/the/repo/root` (create | modify | read)
 - **Instructions**:
   1. <A concrete step. Name the function, the signature, the data shape. Show the target code or schema when it matters.>
   2. ...
@@ -182,7 +182,7 @@ Monte Carlo:
 1. Spec applied: `grep -c '^- \*\*R-ACF-07\*\*' docs/spec/acf.md` → 1; `grep -cF 'THE SYSTEM SHALL use the biased autocovariance estimator of docs/theory/acf.md eq. (2).' docs/spec/acf.md` → 1; `grep -c '^Retired:.*R-ACF-05' docs/spec/acf.md` → 1.
 2. Delta coverage: `grep -rnwE 'R-ACF-07|R-ACF-03' tests` → at least one hit per ID; `grep -rnw 'R-ACF-05' tests` → no hit (no test cites a REMOVED ID); then the constitution's Test command (`uv run pytest`) passes.
 3. Frozen tests unchanged: `grep '^sha256: ' docs/changes/acf-biased/red.md | sed 's/^sha256: //' | sha256sum -c --quiet` → exit 0, no output. Then the manual checklist of `## Final verification`: the user answers ok on every line.
-4. Decision records present: `grep -c '^## D-14:' docs/DECISIONS.md` → 1; then `bash <abs path of skills/specify>/ids.sh check` → exit 0, no output.
+4. Decision records present: `grep -c '^## D-14:' docs/DECISIONS.md` → 1; then `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/specify/ids.sh" check` → exit 0, no output.
 5. Constitution checks: for each `- Check: `<cmd>`` line under a principle in AGENTS.md, run `<cmd>` from the git root. Every one exits 0 → go on; no Check line → print "no Check lines" and go on. A non-zero exit stops the Closing: report the principle's C-NN, the command and its output, and leave the plan open.
 6. Set `status: done` in this file, then `mkdir -p docs/changes/archive && mv docs/changes/acf-biased docs/changes/archive/YYYY-MM-DD-acf-biased`.
 7. Commit per C-03 (the constitution's git principle): post the block of `## Commit` for the user, or run it when the constitution lets agents commit.
@@ -250,14 +250,14 @@ sha256: <hash>  <path of a test file, relative to the git root>
 - **SMALL**: at most 3 tasks (tests, code, apply delta); Decisions, Out of scope, and the Assumptions and Risks of Review may each be one line or "none"; Files touched is always filled.
 - **FEATURE**: every section, and the `extras` frontmatter field.
 
-**Backlog card.** When the frontmatter has `card: I-NN` (or a list), the plan is wired to the idea graph (`../ideas/BACKLOG-FORMAT.md`). Let `<backlog>` be `bash <abs path of skills/ideas>/backlog.sh -b <root>/docs/BACKLOG.md`, with the absolute path resolved by `/grill` when it writes the plan.
+**Backlog card.** When the frontmatter has `card: I-NN` (or a list), the plan is wired to the idea graph (`../ideas/BACKLOG-FORMAT.md`). Let `<backlog>` be `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/ideas/backlog.sh" -b docs/BACKLOG.md`: principia sets `PRINCIPIA_ROOT` to its own folder in every session (`hooks/register.tsx`), so the plan calls the loaded version's script and holds no absolute path.
 
-- **Gate.** The first row of `## Execution waves` is `| 0 | none | `<backlog> start <cards>` exits 0; on exit 1 print its output, dispatch nothing, and tell the user what the plan waits for. If the script path does not exist, stop and ask; never skip the gate. |`.
+- **Gate.** The first row of `## Execution waves` is `| 0 | none | `<backlog> start <cards>` exits 0; on exit 1 print its output, dispatch nothing, and tell the user what the plan waits for. If the script is missing or the command prints "principia is not loaded", stop and ask; never skip the gate. |`.
 - **Conventions.** The plan's `## Conventions` gets two lines. (a) Before each wave, read the `#plan/` of every other card carrying `#executing/` and add the create/modify paths of its tasks to every executor's Don't list. (b) A failing build or test in a file outside this plan's Files is not fixed: run `<backlog> ready`, name the executing plan that owns the file, wait and re-run. When an executor edited a file outside its Files that another open plan lists, run `<backlog> link <card> touches <other> <file>`.
 - **Closing.** A step right before the commit: `<backlog> move <id> done [docs/changes/archive/YYYY-MM-DD-<slug>]` for each card (give the optional argument only when an earlier step archived the folder); this also removes `#executing/`. Check: `awk '/^## /{c=$0} /\*\*I-NN\*\*/{print c}' docs/BACKLOG.md` → `## Done`. `## Commit` lists `docs/BACKLOG.md`.
 - **Abandoned plan.** A plan abandoned mid-execution: `<backlog> release <cards>`.
 
-**ID check (SDD mode).** The first row of `## Execution waves` is `| 0 | none | `bash <abs path of skills/specify>/ids.sh check` exits 0; on exit 1 print its output, dispatch nothing, and ask the user to renumber this plan's IDs |`. With a backlog card, both commands go in that one row: `backlog.sh start` first, then `ids.sh check`.
+**ID check (SDD mode).** The first row of `## Execution waves` is `| 0 | none | `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/specify/ids.sh" check` exits 0; on exit 1 print its output, dispatch nothing, and ask the user to renumber this plan's IDs |`. With a backlog card, both commands go in that one row: `backlog.sh start` first, then `ids.sh check`.
 
 **Prototype worktrees.** When the change's `tree.md` lists a `tot/<slug>/<letter>` worktree under `## Prototypes`, `## Closing` gets a step right before the commit: for each one still in `git worktree list`, `git worktree remove <path>` and `git branch -D tot/<slug>/<letter>`; then `git branch --list 'tot/<slug>/*'` → no output.
 
@@ -266,7 +266,7 @@ In classic mode the commit policy comes from the project's AGENTS.md/CLAUDE.md, 
 ## Rules for the tasks
 
 - **Self-contained.** No "as discussed", "the approach above", or references to the interview. Repeat the fact the task needs instead of pointing at it.
-- **Absolute paths and exact names.** Every file, function, type and command spelled out. When the task creates something, show its shape (signature, schema, an example).
+- **Repo-relative paths and exact names.** Every file is written relative to the repository root (`hooks/register.tsx`, never `/home/<name>/…/hooks/register.tsx`), every command runs from the root (no `cd <root> &&`), and principia's own scripts are called as `"${PRINCIPIA_ROOT:?principia is not loaded}/skills/…"`. Every function, type and command is spelled out. When the task creates something, show its shape (signature, schema, an example).
 - **One concern per task.** About 1–3 files and a change a reviewer can read in a few minutes. Split anything larger.
 - **Parallel tasks never share a file.** Tasks in the same wave touch disjoint files; otherwise they go in different waves.
 - **Pick the cheapest model that can do it**:

@@ -84,7 +84,7 @@ Sketch format:
 **Parallel** (either parallel mode). In one message, send one call per strategy: to the external orchestrator, or, on Claude subagents, one `general-purpose` agent per strategy with `model: "opus"` set explicitly. Each prompt is self-contained and includes:
 
 - the problem, the settled decisions and the rubric,
-- the relevant research findings and the reusable code the Explore pass found (absolute paths),
+- the relevant research findings and the reusable code the Explore pass found (paths relative to the repo root),
 - the assigned strategy, with: "Stay inside this strategy. Do not hedge toward the others; argue for it at its best, and be honest about its weaknesses.",
 - "Read whatever you need; do not edit any file, except inside your prototype location when you are building a prototype (TREE.md step 3a).",
 - the sketch format, and "Return only the sketch."

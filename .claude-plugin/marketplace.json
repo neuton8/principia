@@ -9,7 +9,7 @@
     {
       "name": "principia",
       "description": "Opus orchestrates, Sonnet/Haiku execute. /learning, /grill, /constitution, /specify and /ideas; a lean auto-memory rule.",
-      "version": "0.24.0",
+      "version": "0.25.0",
       "source": "./"
     }
   ]

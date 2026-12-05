@@ -31,6 +31,7 @@ kanban-plugin: board
 - [x] **I-16** Review the plugin and cut the parts that go unused #source/user #created/2026-12-01 #plan/docs/changes/unused-cleanup
 - [x] **I-17** Add a desk that lists every open Claude Code session and flags the ones waiting for an answer #source/user #created/2026-12-02 #plan/docs/changes/session-deck
 - [x] **I-18** Rename the Claude session to recall the card it grills or executes #source/user #created/2026-12-03 #plan/docs/changes/session-card-title
+- [x] **I-19** Write plan paths relative to the repo root #source/user #created/2026-12-05 #plan/docs/changes/relative-plan-paths
 
 ## Dropped
 

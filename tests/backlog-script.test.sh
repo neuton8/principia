@@ -284,5 +284,35 @@ else
   bad S5.4 "exit $code, stdout '$(printf '%s' "$out" | tr '\n' '|')'"
 fi
 
+# ---- I-19 S4: overlap matches plans written with relative paths ----
+
+# hull_plans <path in e> <path in f>: fresh_plans plus plans e (card I-11) and f (card I-15) that both modify Hull.cs, written as given.
+hull_plans() {
+  fresh_plans
+  local d c p
+  for d in e f; do
+    if [ "$d" = e ]; then c=I-11; p="$1"; else c=I-15; p="$2"; fi
+    mkdir -p "$PL/$d"
+    printf '%s\n' '---' 'status: approved' "slug: hull-$d" "card: $c" '---' '' "# Plan: hull $d" '' '## Tasks' '' '### T1: hull' '- **Files**:' >"$PL/$d/plan.md"
+    printf '  - %s%s%s (modify)\n' '`' "$p" '`' >>"$PL/$d/plan.md"
+  done
+}
+
+hull_plans Assets/Ship/Hull.cs Assets/Ship/Hull.cs
+ov plans/e/plan.md
+if [ "$code" -eq 0 ] && [ "$out" = "I-11 touches I-15: Assets/Ship/Hull.cs" ]; then
+  ok I19-S4.1
+else
+  bad I19-S4.1 "exit $code, stdout '$out'"
+fi
+
+hull_plans /repo/Assets/Ship/Hull.cs Assets/Ship/Hull.cs
+ov plans/e/plan.md
+if [ "$code" -eq 0 ] && [ "$out" = "I-11 touches I-15: Assets/Ship/Hull.cs" ]; then
+  ok I19-S4.2
+else
+  bad I19-S4.2 "exit $code, stdout '$out'"
+fi
+
 echo "$pass pass, $fail fail"
 [ "$fail" -eq 0 ]

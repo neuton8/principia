@@ -193,7 +193,7 @@ The rule that Opus plans and reviews while cheaper models type the code. It is a
 
 ### Hooks
 
-`hooks/register.tsx` registers three orchestration hooks, the memory-rule hook and the session-title hooks. Unless `progressPanel` is `off`, it also registers the plan band's hooks, and unless `statusLine` is `off`, the status row's and the `/principia` menu's hooks:
+`hooks/register.tsx` registers three orchestration hooks, the memory-rule hook, the scripts hook and the session-title hooks. Unless `progressPanel` is `off`, it also registers the plan band's hooks, and unless `statusLine` is `off`, the status row's and the `/principia` menu's hooks:
 
 | Hook | What it does |
 | --- | --- |
@@ -201,6 +201,7 @@ The rule that Opus plans and reviews while cheaper models type the code. It is a
 | `agent.spawn` | Gives `general-purpose` and `claude` subagents the `executorModel` when the call named no model. Forks, teammates, workflow agents, resumes, explicit models, `Explore`, `Plan`, the executors and other plugins' agents are left alone. |
 | `tool.call` on `ExitPlanMode` | Adds a hand-off reminder to the tool result when a plan is approved: save the plan in `docs/changes/<slug>/plan.md` if it is not there, set `status: approved`, dispatch nothing, end with the line to paste after `/clear`. |
 | `prompt.section` on `memory` | Appends the memory rule (~140 tokens) to the end of Claude Code's auto-memory section. Nothing is added when auto memory is off. See [Memory rule](#memory-rule). |
+| `session.start` (scripts) | Sets `PRINCIPIA_ROOT` to principia's folder for every command of the session, executors included. Plans call principia's scripts through it (`bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/ideas/backlog.sh" …`), so a plan holds no absolute path and always runs the loaded version's script. Always on. |
 | `agent.spawn`, `tool.call`, `turn.complete` (band) | Observe each subagent's start, tool calls and end, and update the plan band, its status line and its toasts. They never change or block the event. |
 | `session.start`, `classic.SessionStart`, `command.run`, `ui.render`, `ui.scroll` (band) | Register `/progress`, find the newest approved plan, run a 1 s timer (elapsed time, a 5 s reconcile with the agent list, slow-agent toasts), and draw the band above the prompt, its scrolling and each subagent's row. |
 | `session.start`, `turn.step`, `classic.UserPromptSubmit`, `classic.PostToolUse`, `ui.render` on `PromptHint` (status row) | Read the model, effort and permission mode, tick a countdown clock every 15 s, and draw the status row in the prompt hint slot. They only read state. With `statusLine` `off` none of them is registered. |

@@ -37,7 +37,7 @@ By lane: TRIVIAL runs no research. SMALL sends only the **Project** agent, scope
 
 After the lane dialog and before the first interview question, send every agent that the lane and the extras call for in **one message**, so they run in parallel:
 
-- **Project** (`Explore` agent, thoroughness "very thorough" for a big repo, "medium" otherwise): read `CLAUDE.md`, the README and the code the idea touches. Return: what already exists that could be reused or extended (absolute paths and line numbers), the conventions to follow, the build/test/lint commands, and anything that conflicts with the idea.
+- **Project** (`Explore` agent, thoroughness "very thorough" for a big repo, "medium" otherwise): read `CLAUDE.md`, the README and the code the idea touches. Return: what already exists that could be reused or extended (paths relative to the repo root, with line numbers), the conventions to follow, the build/test/lint commands, and anything that conflicts with the idea.
 - **State of the art** (`general-purpose` agent, **no model**, so it runs on the executor model), only when Web research is checked: how this problem is solved today. Dominant and emerging approaches, reference libraries and tools with current versions, exemplary repositories, known pitfalls, and what practitioners tried and abandoned. When Paper search is also checked, it also searches papers with the Consensus MCP (`mcp__claude_ai_Consensus__search`, loaded with ToolSearch). Every finding with a link. At most ~10 findings.
 - **Papers** (`general-purpose` agent, **no model**), only when Paper search is checked and Web research is not: the papers on this problem, found with the Consensus MCP (`mcp__claude_ai_Consensus__search`, loaded with ToolSearch), and no other web search. Every finding with a link. At most ~10 findings.
 
@@ -121,6 +121,8 @@ Fill the frontmatter fields `lane`, `mode`, `areas`, `constitution`, `card` (`I-
 When the tasks are written, run the tracing pass of PLAN-FORMAT.md (The Review section) and fill `## Review`: the assumptions with their `[high]` tags, the files touched and the risks. In the FEATURE lane, when Web research did not run, the first assumption says that the state of the art was not surveyed and names the assumption this leaves untested.
 
 Then run `<backlog> overlap <root>/docs/changes/<slug>/plan.md`. For each line it prints, run `<backlog> link <A> touches <B> <files>` and add a `### Risks` line naming the other card and the files.
+
+Then run `bash <this skill's base directory>/check-paths.sh <plan> <root>` on the plan (in plan mode, on the plan-mode file). While it prints lines, rewrite each one: a path in the project relative to the repo root, principia's scripts as `"${PRINCIPIA_ROOT:?principia is not loaded}/skills/…"`, a home folder in test data as `/home/u/`, a `cd <dir> &&` as a command run from the root. Then run it again. Ask for approval only once it exits 0.
 
 ### 7b. Confirm the high-impact assumptions
 

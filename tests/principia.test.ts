@@ -1,5 +1,5 @@
-import type { AgentSpawnInput, PromptComposeInput } from 'claude-code'
-import { expect, test } from 'claude-code/testing'
+import type { AgentSpawnInput, On, PromptComposeInput } from 'claude-code'
+import { expect, mock, test } from 'claude-code/testing'
 
 // Nothing sits beneath the plugin: each `on` hook here stands for the engine.
 
@@ -15,6 +15,26 @@ const spawnInput = (over: Partial<AgentSpawnInput>): AgentSpawnInput => ({
   fork: false,
   ...over,
 })
+
+/** Installs the stand-ins the session-start hooks of the other tests ask the engine for. */
+const startStubs = (on: On): void => {
+  mock.clock(on)
+  mock.store(on)
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('command.register', (_, e) => ({ value: { command: e.name } }))
+  on('command.run', () => ({ text: '' }))
+  on('fs.list', () => ({ value: [] }))
+  on('config.list', () => ({ value: [] }))
+  on('agent.list', () => ({ value: [] }))
+  on('env.get', () => ({ value: undefined }))
+  on('fs.read', (_, e) => {
+    throw new Error('no such file: ' + e.path)
+  })
+  on('ui.toast', () => ({ value: undefined }))
+  on('ui.status', () => ({ value: undefined }))
+  on('ui.view', () => ({ value: {} }))
+  on('tool.call', () => ({ result: {} }))
+}
 
 const COMPOSE: PromptComposeInput = {
   model: 'claude-opus-5-5',
@@ -171,4 +191,31 @@ test('memory rule: other sections are untouched', async ($, on) => {
   on('prompt.section', () => ({ text: 'Platform: linux' }))
   const r = await $.prompt.section({ name: 'env_info_simple', text: 'Platform: linux' })
   expect(r.text).toBe('Platform: linux')
+})
+
+/** The plugin's folder: this file sits in <plugin folder>/tests/. */
+const PLUGIN_ROOT = new URL('..', (import.meta as { url: string }).url).pathname.replace(/\/$/, '')
+
+test('S2.1 session start sets PRINCIPIA_ROOT to the plugin folder', async ($, on) => {
+  startStubs(on)
+  const calls: { name: string; value?: string }[] = []
+  on('env.set', (_, e) => {
+    calls.push({ name: e.name, value: e.value })
+    return { value: {} }
+  })
+  await $.session.start({ cwd: '/home/u/proj', surface: 'terminal', isInteractive: true })
+  const set = calls.filter(c => c.name === 'PRINCIPIA_ROOT')
+  expect(set.length).toBe(1)
+  expect(set[0]?.value).toBe(PLUGIN_ROOT)
+})
+
+test('S2.2 a failing env.set never blocks session start', async ($, on) => {
+  startStubs(on)
+  const calls: string[] = []
+  on('env.set', (_, e) => {
+    calls.push(e.name)
+    throw new Error('denied')
+  })
+  await $.session.start({ cwd: '/home/u/proj', surface: 'terminal', isInteractive: true })
+  expect(calls.filter(n => n === 'PRINCIPIA_ROOT').length).toBe(1)
 })

@@ -8,7 +8,7 @@ import { registerTitle } from './title'
 /**
  * principia: Opus plans, orchestrates and reviews; weaker executors run approved plans.
  *
- * Four hooks:
+ * Five hooks:
  * - prompt.compose: appends the short, always-on orchestration rule to the system prompt.
  * - prompt.section memory: appends the memory rule to the engine's auto-memory section, so memory keeps
  *   only durable guidance on how to work with the user.
@@ -16,6 +16,8 @@ import { registerTitle } from './title'
  *   executor model when the call named no model.
  * - tool.call ExitPlanMode: at the moment a plan is approved, tells the model to hand off:
  *   save the plan, dispatch nothing, end with the line to paste after /clear.
+ * - session.start: sets PRINCIPIA_ROOT to the plugin's folder ($.plugin.root), so a plan calls
+ *   principia's scripts by a path that holds no home folder and always names the loaded version.
  * Plus, unless progressPanel is 'off', the plan band above the prompt (hooks/progress/).
  * Plus, unless statusLine is 'off', the status row (hooks/statusline/) and the /principia menu (hooks/menu/).
  * Plus, always, the session title hooks (hooks/title/): name the session after the card it grills or executes.
@@ -111,6 +113,18 @@ export const register: Register = (on, options) => {
 
     return { ...ran, context: [...(ran.context ?? []), REMINDER] }
   }).catch(($, e, next) => next(e)) // a failure here never blocks plan approval
+
+  // Plans call principia's scripts as "${PRINCIPIA_ROOT:?principia is not loaded}/skills/...":
+  // every Bash command of the session, executors included, inherits this variable.
+  // A matcher, because the plan band already hooks session.start without one.
+  on('session.start', { cwd: /.*/ }, async ($, e, next) => {
+    try {
+      await $.env.set('PRINCIPIA_ROOT', $.plugin.root)
+    } catch {
+      // No variable: a plan's gate then stops with "principia is not loaded".
+    }
+    return next(e) // always passed on, so the band, row, menu and title still start
+  }).catch(($, e, next) => next(e)) // a failure here never blocks the session
 
   registerProgress(on, options)
   registerStatusLine(on, options)
