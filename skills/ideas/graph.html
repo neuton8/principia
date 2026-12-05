@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- principia board: BOARD -->
+<meta charset=utf-8><title>Backlog graph</title>
+<style>body{margin:0;background:#1e1e2e;color:#cdd6f4;font:13px sans-serif}
+header{padding:10px 16px;display:flex;gap:16px;align-items:center;border-bottom:1px solid #313244}
+header h1{font:600 15px sans-serif;color:#f5c2e7;margin:0}header .tag{color:#a6adc8;font-size:12px}
+label{cursor:pointer}.legend span{margin-right:12px}
+svg{display:block}.card rect{fill:#11111b;stroke:#45475a;stroke-width:1.2;rx:6}
+.card text{fill:#cdd6f4;font:12px sans-serif}.card .id{font:600 12px monospace;fill:#89b4fa}
+.card.exec rect{stroke:#f9e2af;stroke-width:2}.card.ready rect{stroke:#a6e3a1}.card.done rect{stroke:#585b70}.card.done text{fill:#6c7086}
+.card.blocked rect{stroke:#f38ba8;stroke-dasharray:4 3}.card{cursor:pointer}
+.edge{fill:none;stroke:#7f849c;stroke-width:1.4}.edge:hover{stroke:#f5c2e7;stroke-width:2.5}
+.touch{fill:none;stroke:#fab387;stroke-width:1.4;stroke-dasharray:2 4}
+.dim{opacity:.15}.hl rect{stroke-width:2.6}.sel rect{fill:#313244}
+#tip{position:fixed;pointer-events:none;background:#313244;border:1px solid #585b70;padding:6px 8px;border-radius:4px;display:none;max-width:320px}
+.colh{fill:#6c7086;font:11px sans-serif}
+</style>
+<header><h1>Backlog graph</h1><label><input type=checkbox id=done> show Done</label><span class=legend><span>○ ready</span><span>▶ executing</span><span>■ blocked</span><span>✓ done</span><span style="color:#fab387">┄ touches</span></span></header>
+<div id=tip></div>
+<main>
+<!--GRAPH-->
+</main>
+<script>
+const tip=document.getElementById('tip');
+const doneBox=document.getElementById('done');
+function wire(){
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    el.onmousemove=ev=>{tip.style.display='block';tip.textContent=el.dataset.label;tip.style.left=(ev.clientX+12)+'px';tip.style.top=(ev.clientY+12)+'px';};
+    el.onmouseleave=()=>{tip.style.display='none';};
+  });
+  document.querySelectorAll('svg').forEach(svg=>{
+    svg.onclick=ev=>{
+      const g=ev.target.closest('.card');
+      svg.querySelectorAll('.card,.edge,.touch').forEach(e=>e.classList.remove('dim','hl','sel'));
+      if(!g)return;
+      const id=g.dataset.id;
+      const E=[...svg.querySelectorAll('.edge')].map(e=>[e.dataset.from,e.dataset.to]);
+      const reach=(dir)=>{
+        const seen=new Set([id]);const stack=[id];
+        while(stack.length){const k=stack.pop();E.forEach(([f,t])=>{const a=dir?f:t,b=dir?t:f;if(a===k&&!seen.has(b)){seen.add(b);stack.push(b);}});}
+        return seen;
+      };
+      const keep=reach(true);reach(false).forEach(x=>keep.add(x));
+      svg.querySelectorAll('.card').forEach(c=>c.classList.add(keep.has(c.dataset.id)?'hl':'dim'));
+      g.classList.remove('hl');g.classList.add('sel');
+      svg.querySelectorAll('.edge').forEach(e=>{if(!(keep.has(e.dataset.from)&&keep.has(e.dataset.to)))e.classList.add('dim');});
+      svg.querySelectorAll('.touch').forEach(e=>{if(e.dataset.from!==id&&e.dataset.to!==id)e.classList.add('dim');});
+    };
+  });
+}
+doneBox.onchange=()=>{
+  const on=doneBox.checked;
+  document.getElementById('open').style.display=on?'none':'';
+  document.getElementById('all').style.display=on?'':'none';
+};
+wire();
+</script>

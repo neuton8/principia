@@ -1,0 +1,32 @@
+name: Privacy and secrets
+
+# Fails when a tracked file or a pushed commit carries personal data.
+# Secrets are caught by GitHub secret scanning with push protection.
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: No personal data in tracked files
+        run: bash scripts/privacy-check.sh tree
+
+      - name: No personal data in pushed commits
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then range="$BEFORE..$AFTER"; else range="$AFTER"; fi
+          bash scripts/privacy-check.sh commits "$range"

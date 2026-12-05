@@ -1,0 +1,42 @@
+{
+  "name": "principia",
+  "version": "0.24.0",
+  "description": "Opus plans and reviews, Sonnet/Haiku executors carry out approved plans. /grill, /ideas, /learning and spec-driven development (/constitution, /specify), with a plan band, a status row, a GNOME session deck and a lean memory rule.",
+  "author": {
+    "name": "neuton8",
+    "url": "https://github.com/neuton8"
+  },
+  "license": "MIT",
+  "keywords": ["orchestration", "subagents", "planning", "learning", "grilling", "tree-of-thought", "spec-driven-development", "living-spec", "plan-band", "status-line", "menu", "memory", "dependency-graph", "gnome-extension"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "executorModel": {
+      "type": "string",
+      "title": "Default model for generic subagents",
+      "description": "Model given to general-purpose subagents spawned without an explicit model. 'off' leaves them on the parent's model.",
+      "default": "sonnet",
+      "options": ["sonnet", "haiku", "off"]
+    },
+    "progressPanel": {
+      "type": "string",
+      "title": "Plan progress",
+      "description": "Track the active plan: the plan band, its toasts and the plan text in the status row. 'off' registers none of them.",
+      "default": "on",
+      "options": ["on", "off"]
+    },
+    "slowAgentMinutes": {
+      "type": "string",
+      "title": "Slow-agent toast (minutes)",
+      "description": "Toast when a subagent has run this many minutes. 'off' never toasts.",
+      "default": "10",
+      "options": ["5", "10", "20", "off"]
+    },
+    "statusLine": {
+      "type": "string",
+      "title": "Status line and menu",
+      "description": "Draw principia's status row under the prompt (model, folder, branch, context, 5h and 7d limits, plan progress) with the ◆ principia menu tab. 'off' leaves the engine's own line.",
+      "default": "on",
+      "options": ["on", "off"]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "principia",
+  "description": "Marketplace for the principia plugin",
+  "owner": {
+    "name": "neuton8",
+    "url": "https://github.com/neuton8"
+  },
+  "plugins": [
+    {
+      "name": "principia",
+      "description": "Opus orchestrates, Sonnet/Haiku execute. /learning, /grill, /constitution, /specify and /ideas; a lean auto-memory rule.",
+      "version": "0.24.0",
+      "source": "./"
+    }
+  ]
+}

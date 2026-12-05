@@ -1,0 +1,7 @@
+{
+  "uuid": "principia-deck@neuton8.github.io",
+  "name": "Principia Deck",
+  "description": "Every running Claude Code session in one top-bar menu: which ones wait for you, for how long, what they last said, and a click to raise their window. Installed from principia.",
+  "shell-version": ["49"],
+  "url": "https://github.com/neuton8/principia"
+}
