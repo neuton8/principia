@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# P1-P8: scripts/privacy-check.sh refuses personal data and passes placeholders.
+# P1-P9: scripts/privacy-check.sh refuses personal data and passes placeholders.
 set -u
 export LC_ALL=C
 
@@ -95,6 +95,11 @@ expect P7 1 commits HEAD~1..HEAD
 fixture
 git -C "$M" commit -q --allow-empty -m "from $H/alice/x"
 expect P8 1 commits HEAD~1..HEAD
+
+# P9: Dependabot's sign-off line in a commit message passes.
+fixture
+git -C "$M" commit -q --allow-empty -m "Bump x" -m "Signed-off-by: dependabot[bot] <support${AT}github.com>"
+expect P9 0 commits HEAD~1..HEAD
 
 echo "$pass pass, $fail fail"
 [ "$fail" -eq 0 ]

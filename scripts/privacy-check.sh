@@ -9,8 +9,9 @@
 #
 # Flags a home folder (/home/<name>/, /Users/<name>/, C:\Users\<name>) and any
 # e-mail address except *@users.noreply.github.com, noreply@github.com,
-# noreply@anthropic.com, *@example.com|org|net, git@github.com and GNOME
-# extension UUIDs (*.github.io). The test placeholder /home/u/ passes.
+# noreply@anthropic.com, support@github.com (Dependabot's sign-off),
+# *@example.com|org|net, git@github.com and GNOME extension UUIDs
+# (*.github.io). The test placeholder /home/u/ passes.
 # Commits must be authored and committed with a GitHub noreply address.
 #
 # Your own words to refuse (real name, other projects) go in
@@ -22,7 +23,7 @@ export LC_ALL=C
 
 HOME_RE='/home/[A-Za-z0-9_-][A-Za-z0-9._-]+/|/Users/[A-Za-z0-9_-][A-Za-z0-9._-]+/|[A-Za-z]:\\Users\\[^\\]+\\'
 EMAIL_RE='[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'
-ALLOW_RE='@users\.noreply\.github\.com$|^noreply@github\.com$|^noreply@anthropic\.com$|@example\.(com|org|net)$|^git@github\.com$|\.github\.io$'
+ALLOW_RE='@users\.noreply\.github\.com$|^noreply@github\.com$|^noreply@anthropic\.com$|^support@github\.com$|@example\.(com|org|net)$|^git@github\.com$|\.github\.io$'
 COMMIT_EMAIL_RE='@users\.noreply\.github\.com$|^noreply@github\.com$'
 LOCAL="$(git rev-parse --git-common-dir 2>/dev/null)/info/privacy-patterns"
 
