@@ -43,7 +43,7 @@ Each pass is one change and one commit, and after it the spec still says what th
 | [`/constitution`](https://github.com/neuton8/principia/wiki/Commands#constitution) `[adopt \| amend <change>]` | The rules for agents in `AGENTS.md`: numbered MUST/SHOULD principles, a version, the commands. |
 | [`/specify`](https://github.com/neuton8/principia/wiki/Commands#specify) `[adopt \| split]` | The living spec: one-line EARS requirements with stable IDs, area by area. |
 | [`/grill`](https://github.com/neuton8/principia/wiki/Commands#grill) `<request> \| I-NN` | Picks a lane, researches, interviews you and writes the plan with its spec delta. |
-| [`implement the plan`](https://github.com/neuton8/principia/wiki/Commands#implement-the-plan) | Approves the plan, then runs it through executors in waves, reviews each task and posts one commit. |
+| [`approve the plan`](https://github.com/neuton8/principia/wiki/Commands#implement-the-plan), then `implement <path>` | In the planning window: approves the plan and gives you one line to paste after `/clear`. In the fresh window: runs it through executors in waves, reviews each task and posts one commit. |
 | [`/progress`](https://github.com/neuton8/principia/wiki/Commands#progress) | Shows or hides the plan band above the prompt. |
 | [`/principia`](https://github.com/neuton8/principia/wiki/Commands#principia) | Opens the menu: plan progress, model, effort, modes, settings. |
 | [`/ideas`](https://github.com/neuton8/principia/wiki/Commands#ideas) `[ideas]` | Keeps your ideas as cards on `docs/BACKLOG.md`, with dependency arrows, and suggests more. |
@@ -59,7 +59,7 @@ principia draws a status row under the prompt: model, folder, branch, context (a
   docs/theory/acf.md: sources filed, equations checked, approved, committed
   interview → stories and cases → plan: MODIFIED R-ACF-03, tolerances fixed, tests before code
 
-> implement the plan
+> approve the plan
   plan approved · Run /clear, then paste: implement docs/changes/acf-biased/plan.md
 
 > /clear

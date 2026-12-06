@@ -32,6 +32,8 @@ kanban-plugin: board
 - [x] **I-17** Add a desk that lists every open Claude Code session and flags the ones waiting for an answer #source/user #created/2026-12-02 #plan/docs/changes/session-deck
 - [x] **I-18** Rename the Claude session to recall the card it grills or executes #source/user #created/2026-12-03 #plan/docs/changes/session-card-title
 - [x] **I-19** Write plan paths relative to the repo root #source/user #created/2026-12-05 #plan/docs/changes/relative-plan-paths
+- [x] **I-20** Ask to approve the plan, not to implement it, before giving the fresh-window line #source/user #created/2026-12-06 #plan/docs/changes/approve-phrase
+    Today the planning window asks to say "implement the plan", which only approves it and prints the line to paste after /clear.
 
 ## Dropped
 

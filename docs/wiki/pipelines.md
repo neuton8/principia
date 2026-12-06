@@ -54,7 +54,7 @@ The examples use a CA-CFAR detector library with areas `DET` (detection) and `IO
 ```
 /constitution adopt
 /specify adopt
-implement the plan          # the tag-tests plan
+approve the plan            # the tag-tests plan; then /clear and paste the line it prints
 /grill approve docs/theory/<topic>.md   # once per Draft theory doc adopt created
 ```
 
@@ -65,7 +65,7 @@ implement the plan          # the tag-tests plan
    - Behaviour that only the code shows is proposed as new lines; you keep or drop each.
    - The old decisions table becomes D-NN entries and `## Open` bullets.
    - Commit, then accept the offered tag-tests plan.
-3. **`implement the plan`.** Haiku tasks add R-IDs to existing test docstrings, one test file per task. No test or code logic changes.
+3. **`approve the plan`, then the pasted line after `/clear`.** Haiku tasks add R-IDs to existing test docstrings, one test file per task. No test or code logic changes.
 4. **`/grill approve docs/theory/<topic>.md`**, once per Draft doc that adopt created: sources found, code compared, doc approved; see [15](#15-approving-a-draft-theory-doc).
 
 Until step 3 is done, no test cites an R-ID. That is expected.
@@ -78,7 +78,7 @@ Until step 3 is done, no test cites an R-ID. That is expected.
 
 ```
 /grill add CSV export of the detection list
-implement the plan
+approve the plan            # then /clear and paste the line it prints
 ```
 
 1. **Lane dialog:** FEATURE (Recommended: a new interface, a design choice on the format), with the Extras checkboxes: Web research (Recommended: other tools already export detection lists), Paper search, Tree of Thought (Recommended: more than one format is defensible), None.
@@ -88,7 +88,7 @@ implement the plan
 5. **Plan:** `docs/changes/export-csv/plan.md` with, for example,
    `ADDED R-IO-04 WHEN the user requests an export THE SYSTEM SHALL write the detection list as CSV with columns range_m, power_db, threshold_db.`
    Read it; ask for changes in chat if needed.
-6. **`implement the plan`:**
+6. **`approve the plan`, then the pasted line after `/clear`:**
    - wave 1: tests citing R-IO-04 (expected to fail);
    - wave 2: the code;
    - last wave: the delta copied into the spec;
@@ -103,7 +103,7 @@ implement the plan
 ```
 /grill add OS-CFAR as an alternative to CA-CFAR
    → Theory doc first (Recommended)
-implement the plan
+approve the plan            # then /clear and paste the line it prints
 ```
 
 1. **Lane dialog:** FEATURE (a new equation) **and** "Theory doc first (Recommended)".
@@ -117,7 +117,7 @@ implement the plan
    - `## Theory`: each equation mapped to its requirement, function and test;
    - `## Tolerances`, fixed before any code, e.g. a Monte Carlo test with seed 1234, N = 1e6 trials, P_fa = 1e-4, band p ± 4√(p(1−p)/N) = 1e-4 ± 4e-5, false-failure rate ≈ 6.3e-5;
    - a delta like `ADDED R-DET-05 WHERE method="os" THE SYSTEM SHALL compute the threshold of docs/theory/os-cfar.md eq. (3).`
-4. **`implement the plan`.** The tests in wave 1 cite `docs/theory/os-cfar.md eq. (3)` and R-DET-05. The implementation task may not edit them or loosen a tolerance; its docstring says `Implements docs/theory/os-cfar.md eq. (3).`
+4. **`approve the plan`, then the pasted line after `/clear`.** The tests in wave 1 cite `docs/theory/os-cfar.md eq. (3)` and R-DET-05. The implementation task may not edit them or loosen a tolerance; its docstring says `Implements docs/theory/os-cfar.md eq. (3).`
 
 If the code cannot follow the doc (a missing case, a wrong normalisation), work stops. The doc goes back to Draft and is re-approved and re-committed before work resumes.
 
@@ -131,12 +131,12 @@ If the code cannot follow the doc (a missing case, a wrong normalisation), work 
 
 ```
 /grill fix: threshold is off by one cell at the profile edge
-implement the plan
+approve the plan            # then /clear and paste the line it prints
 ```
 
 1. **Lane dialog:** SMALL (one area, no design alternative). The research is one agent on the `DET` area and its code; there is no Tree of Thought, and the final gate asks only the problem and the test cases, one of which reproduces the bug with the value the code should return.
 2. **Plan:** up to 3 tasks. The Spec delta is usually `none` (the requirement was right; the code was wrong), but there is always a regression test that cites the R-ID, e.g. `R-DET-03`.
-3. **`implement the plan`:** the test fails first, on its assertion, and the orchestrator records it in `red.md`; then the fix, then Closing and the commit block (`fix(det): …`).
+3. **`approve the plan`, then the pasted line after `/clear`:** the test fails first, on its assertion, and the orchestrator records it in `red.md`; then the fix, then Closing and the commit block (`fix(det): …`).
 
 If the bug shows the requirement itself was wrong or incomplete, the delta has a MODIFIED line, and the change may move up to FEATURE.
 
@@ -162,7 +162,7 @@ If the edit turns out to touch behaviour, it stops and moves the change up to SM
 
 ```
 /grill remove the max_lag parameter
-implement the plan
+approve the plan            # then /clear and paste the line it prints
 ```
 
 - The plan's delta has a REMOVED line with three parts: `Reason`, `Migration` (what callers must do) and `Record` (a D-entry, which is always written for a removal).
@@ -227,7 +227,7 @@ Every command works in plan mode (shift+tab before typing it).
 
 ```
 /grill add a --dry-run flag
-implement the plan
+approve the plan            # then /clear and paste the line it prints
 ```
 
 - `/grill` runs in classic mode: the same lanes, but no spec delta and no Constitution check.
@@ -273,7 +273,7 @@ ls docs/changes/         # open changes (archive/ holds the closed ones)
 
 ```
 /grill approve docs/theory/acf.md
-implement the plan        # only if it opened a follow-up change
+approve the plan          # only if it opened a follow-up change; then /clear and paste the line it prints
 ```
 
 1. It maps who cites each equation: the R-lines, functions, tests and help text.

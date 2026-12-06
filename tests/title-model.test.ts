@@ -39,6 +39,7 @@ test('momentOf', () => {
   expect(momentOf('/principia:grill add offline sync')).toEqual({ kind: 'grill-free' })
   expect(momentOf('/principia:grill')).toEqual({ kind: 'grill-free' })
   expect(momentOf('implement the plan')).toBeNull()
+  expect(momentOf('approve the plan')).toBeNull()
   expect(momentOf('implement here')).toBeNull()
   expect(momentOf('please implement docs/changes/x/plan.md now')).toBeNull()
   expect(momentOf('/principia:ideas I-18')).toBeNull()

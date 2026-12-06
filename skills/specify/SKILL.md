@@ -57,7 +57,7 @@ Convert an existing spec and decisions table to the format, area by area, withou
    - Open rows become `## Open` bullets.
    - Deferred and Not planned rows become D-entries that say what is not done and why.
    - Write `proposal/docs/DECISIONS.md` and its mapping rows; get approval.
-5. Offer `docs/changes/tag-tests/plan.md`, in the format of [PLAN-FORMAT.md](../grill/PLAN-FORMAT.md) (`mode: sdd`, `lane: feature`, Spec delta all `none`, Decision records "None: …"). It has one `haiku` / `principia:executor-fast` task per test file. Each task lists, per test function, the exact R-IDs to add to its docstring (you compute the mapping from the tests and the new spec). Verify greps the IDs and runs the constitution's Test command. Don't: change an assertion, a test name or any code. The user runs it with "implement the plan" after the adopt commit.6. On final approval copy the proposal into place, then `mkdir -p docs/changes/archive && mv docs/changes/specify-adopt docs/changes/archive/<today>-specify-adopt`. Commit per the git principle with the paths `docs/SPEC.md`, `docs/spec/`, `docs/DECISIONS.md`, any `docs/theory/` docs and the archived folder: `docs(spec): adopt the living spec`.
+5. Offer `docs/changes/tag-tests/plan.md`, in the format of [PLAN-FORMAT.md](../grill/PLAN-FORMAT.md) (`mode: sdd`, `lane: feature`, Spec delta all `none`, Decision records "None: …"). It has one `haiku` / `principia:executor-fast` task per test file. Each task lists, per test function, the exact R-IDs to add to its docstring (you compute the mapping from the tests and the new spec). Verify greps the IDs and runs the constitution's Test command. Don't: change an assertion, a test name or any code. After the adopt commit the user says "approve the plan", then runs it from the line to paste after /clear.6. On final approval copy the proposal into place, then `mkdir -p docs/changes/archive && mv docs/changes/specify-adopt docs/changes/archive/<today>-specify-adopt`. Commit per the git principle with the paths `docs/SPEC.md`, `docs/spec/`, `docs/DECISIONS.md`, any `docs/theory/` docs and the archived folder: `docs(spec): adopt the living spec`.
 
 ## Split
 
@@ -78,7 +78,7 @@ diff <(git show HEAD:docs/SPEC.md | grep -oE 'R-[A-Z][A-Z0-9]*-[0-9]{2,}' | sort
 Print the paths written and what the user types next:
 
 - `/grill <request>` to change behaviour: requirements change only through a plan's Spec delta.
-- After adopt: "implement the plan" to run tag-tests, then `/grill approve docs/theory/<topic>.md` for each Draft theory doc it created.
+- After adopt: "approve the plan" and the pasted line after /clear to run tag-tests, then `/grill approve docs/theory/<topic>.md` for each Draft theory doc it created.
 
 ## Anti-patterns
 

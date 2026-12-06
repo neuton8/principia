@@ -137,9 +137,9 @@ When the user picks the alternative or "Drop it" (here, or later in chat by A-ID
 
 ### 7c. Ask for approval
 
-In normal mode, print `## Context` and `## Review` verbatim, the plan path, and: "Reply with an A-ID to change an assumption, or say implement the plan." Print no task counts and no waves: the plan band shows them during execution. Before the approval line, print the overlaps found in 7a and offer "turn `touches` into `needs` so one waits for the other?"; on yes run `<backlog> link <A> needs <B> <label>`. In plan mode, call ExitPlanMode: the plan-mode file already opens on Context and Review.
+In normal mode, print `## Context` and `## Review` verbatim, the plan path, and: "Reply with an A-ID to change an assumption, or say approve the plan." Print no task counts and no waves: the plan band shows them during execution. Before the approval line, print the overlaps found in 7a and offer "turn `touches` into `needs` so one waits for the other?"; on yes run `<backlog> link <A> needs <B> <label>`. In plan mode, call ExitPlanMode: the plan-mode file already opens on Context and Review.
 
-Tell the user what approval does: "implement the plan" (or approving in plan mode) sets `status: approved` and runs nothing in this window. Then end the reply with "Run /clear, then paste:" and `implement docs/changes/<slug>/plan.md` alone in a code block, and dispatch nothing. In the fresh window the orchestration rule runs the plan's wave 0 (`<backlog> start <cards>`), dispatches the tasks to `principia:executor` / `principia:executor-fast`, reviews them, and runs the plan's `## Closing` after the last wave ([SDD.md](./SDD.md), Closing). "implement here" runs it in this window instead.
+Tell the user what approval does: "approve the plan" (or "implement the plan", or approving in plan mode) sets `status: approved` and runs nothing in this window. Then end the reply with "Run /clear, then paste:" and `implement docs/changes/<slug>/plan.md` alone in a code block, and dispatch nothing. In the fresh window the orchestration rule runs the plan's wave 0 (`<backlog> start <cards>`), dispatches the tasks to `principia:executor` / `principia:executor-fast`, reviews them, and runs the plan's `## Closing` after the last wave ([SDD.md](./SDD.md), Closing). "implement here" runs it in this window instead.
 
 ## Anti-patterns
 
@@ -157,7 +157,7 @@ Tell the user what approval does: "implement the plan" (or approving in plan mod
 - Using the output of the code being written as an expected value, or planning a red that is an import error.
 - Writing tasks that only make sense to someone who sat through the interview.
 - Starting to implement inside `/grill` outside the TRIVIAL lane.
-- Running wave 0 or dispatching an executor in the /grill window after "implement the plan" or plan-mode approval: hand off, unless the user said "implement here".
+- Running wave 0 or dispatching an executor in the /grill window after "approve the plan", "implement the plan" or plan-mode approval: hand off, unless the user said "implement here".
 - Why or history in a delta line: it goes to Decision records, or nowhere.
 - Changing a requirement outside a plan's Spec delta.
 - A file, dependency or interface in the tasks that is neither an A-line nor explained by a gate item or a Decisions row.

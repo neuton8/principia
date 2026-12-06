@@ -116,7 +116,7 @@ Commit: `docs(spec): write the living spec`.
 5. Offers `docs/changes/tag-tests/plan.md`: one Haiku task per test file, adding the right R-IDs to each test's docstring. No assertion, test name or code changes.
 6. On final approval: copies into place and archives the folder.
 
-Commit: `docs(spec): adopt the living spec`. **Next:** commit, then `implement the plan` to run tag-tests.
+Commit: `docs(spec): adopt the living spec`. **Next:** commit, then `approve the plan` and paste the line it prints after `/clear` to run tag-tests.
 
 ### Split
 
@@ -175,7 +175,7 @@ SMALL and FEATURE free text gets a new card once the lane is confirmed, before t
 
 `docs/changes/<slug>/plan.md` (`status: draft`), plus `decisions/NN-*.md` and `tree.md` when used. In SDD mode the plan carries Areas touched, Constitution check, Spec delta, Decision records, Theory, Tolerances, Closing and Commit. See [Concepts: plans](./concepts.md#plans).
 
-Before it asks for approval, it asks you in one dialog about each high-impact assumption: a file outside the agreed areas, a public interface or name, a new dependency, a deleted or moved file. With none, there is no dialog. Then it shows Context and Review: reply with an A-ID to change an assumption (`A2: no wiki`), or say `implement the plan` to approve it and get the line to paste in a fresh window (see [implement the plan](#implement-the-plan)).
+Before it asks for approval, it asks you in one dialog about each high-impact assumption: a file outside the agreed areas, a public interface or name, a new dependency, a deleted or moved file. With none, there is no dialog. Then it shows Context and Review: reply with an A-ID to change an assumption (`A2: no wiki`), or say `approve the plan` to approve it and get the line to paste in a fresh window (see [implement the plan](#implement-the-plan)).
 
 ### Theory module
 
@@ -215,12 +215,12 @@ For an Approved doc written before In-words paragraphs were required. It adds on
 Not a slash command: a phrase. It runs the orchestration rule, which is always in Claude's system prompt. Planning and execution run in separate windows.
 
 ```
-implement the plan                      # planning window: approve, get the line to paste
+approve the plan                        # planning window: approve, get the line to paste
 implement docs/changes/<slug>/plan.md   # fresh window: run it
 implement here                          # planning window: run it there instead
 ```
 
-**In the window that wrote or approved the plan** (`/grill`, `/specify`, plan mode), `implement the plan` runs nothing: it sets `status: approved` and ends with "Run /clear, then paste:" and the line `implement docs/changes/<slug>/plan.md`. Approving in plan mode does the same; a plan-mode plan that did not come from `/grill` is first saved as `docs/changes/<slug>/plan.md`. Run `/clear` (or open a new `claude` in the same folder) and paste the line. `implement here` runs the plan in the planning window instead.
+**In the window that wrote or approved the plan** (`/grill`, `/specify`, plan mode), `approve the plan` (or `implement the plan`) runs nothing: it sets `status: approved` and ends with "Run /clear, then paste:" and the line `implement docs/changes/<slug>/plan.md`. Approving in plan mode does the same; a plan-mode plan that did not come from `/grill` is first saved as `docs/changes/<slug>/plan.md`. Run `/clear` (or open a new `claude` in the same folder) and paste the line. `implement here` runs the plan in the planning window instead.
 
 **In a fresh window**, only a plan with `status: approved` runs. A `draft` is refused with a pointer to `/grill`; a `done` or archived plan is refused. `implement the plan` with no path names the newest approved plan and waits for your yes.
 

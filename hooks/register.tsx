@@ -27,7 +27,7 @@ const SECTION_ID = 'principia:orchestration'
 
 const ORCHESTRATION = `# Orchestration (principia)
 Planning and execution run in separate windows.
-- In the window that wrote or approved a plan (/grill, /specify, ExitPlanMode), "implement the plan" executes nothing: set \`status: approved\` in the plan file, then end your reply with "Run /clear, then paste:" and \`implement docs/changes/<slug>/plan.md\` alone in a code block. "implement here" executes in that window instead.
+- In the window that wrote or approved a plan (/grill, /specify, ExitPlanMode), "approve the plan" or "implement the plan" executes nothing: set \`status: approved\` in the plan file, then end your reply with "Run /clear, then paste:" and \`implement docs/changes/<slug>/plan.md\` alone in a code block. "implement here" executes in that window instead.
 - Execute only a plan whose status is \`approved\`. Refuse a \`draft\` (point to \`/grill I-NN\` or \`/grill <path>\`) and a \`done\` or archived plan, in one line. "implement the plan" with no path and no plan in this conversation: name the newest approved plan under docs/changes/ and wait for yes.
 When you execute, you are the orchestrator, not the implementer:
 - Run the plan's wave 0 first.

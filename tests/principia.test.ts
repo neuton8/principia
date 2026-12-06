@@ -108,6 +108,7 @@ test('the system prompt carries the orchestration section, last and session-scop
   expect(last?.text).toMatch(/Run \/clear, then paste:/)
   expect(last?.text).toMatch(/implement docs\/changes\/<slug>\/plan\.md/)
   expect(last?.text).toMatch(/"implement here"/)
+  expect(last?.text).toMatch(/"approve the plan" or "implement the plan" executes nothing/)
   expect(last?.text).toMatch(/Execute only a plan whose status is `approved`/)
   expect(last?.text).toMatch(/newest approved plan/)
   expect(last?.text).toMatch(/wave 0/)
