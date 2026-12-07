@@ -85,7 +85,7 @@ check_name() {
 check_name S1.1 skills/ideas/SKILL.md 'name: propositions'
 check_name S1.2 skills/constitution/SKILL.md 'name: laws'
 check_name S1.3 skills/specify/SKILL.md 'name: definitions'
-check_name S1.4 skills/learning/SKILL.md 'name: lectures'
+check_name S1.4 skills/lectures/SKILL.md 'name: lectures'
 
 # S1.5: the hook command.
 n="$(grep -c "^const COMMAND = 'momentum'$" "$ROOT/hooks/progress/index.tsx" 2>/dev/null)"

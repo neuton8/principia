@@ -128,7 +128,7 @@ git config core.hooksPath .githooks
 git config user.email <id>+<login>@users.noreply.github.com
 ```
 
-The pre-commit hook runs `scripts/privacy-check.sh staged` (home-folder paths, e-mail addresses, the words you list in `.git/info/privacy-patterns`) and `gitleaks` when it is installed; the pre-push hook checks every pushed commit's e-mails, message and content. CI runs the same check on every push and pull request. Write paths in plans and docs relative to the repository root. A new command takes its name from the Principia or from Newton's work, and gets a row in [the names](https://github.com/neuton8/principia/wiki/Concepts#the-names). To report a vulnerability, see [SECURITY.md](./SECURITY.md).
+The pre-commit hook runs `scripts/privacy-check.sh staged` (home-folder paths, e-mail addresses, the words you list in `.git/info/privacy-patterns`) and `gitleaks` when it is installed; the pre-push hook checks every pushed commit's e-mails, message and content. CI runs the same check on every push and pull request. Write paths in plans and docs relative to the repository root. A new command takes its name from the Principia or from Newton's work, and gets a row in [the names](https://github.com/neuton8/principia/wiki/Concepts#the-names). Only commands carry Newton's names: a skill's folder takes its command's name, and every other folder, file and word stays in plain English. To report a vulnerability, see [SECURITY.md](./SECURITY.md).
 
 The wiki's source is [`docs/wiki/`](./docs/wiki/README.md): edit it there, in the same change as the command it describes. On every push to `master` that touches it, `.github/workflows/wiki.yml` regenerates the GitHub wiki with `scripts/wiki-sync.sh`, overwriting any edits made in the wiki itself.
 

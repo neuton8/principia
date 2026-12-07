@@ -5,30 +5,37 @@ kanban-plugin: board
 ## Ideas
 
 - [ ] **I-11** Offer an applied track at the /learning mission interview #source/user #created/2026-12-01
-    Start from a tool or computation on the learner's own problem and data, show results, teach theory on demand to understand and defend each number, instead of a theory-first arc.- [ ] **I-12** Check periodically that the learner still sees the end of the tunnel #source/user #created/2026-12-01
+    Start from a tool or computation on the learner's own problem and data, show results, teach theory on demand to understand and defend each number, instead of a theory-first arc.
+    needs I-24: the skill's folder
+- [ ] **I-12** Check periodically that the learner still sees the end of the tunnel #source/user #created/2026-12-01
     If not, show where they are against the practical goal and offer to cut scope
+    needs I-24: the skill's folder
 - [ ] **I-13** Give every new idea an analogy, a figure and a worked example #source/user #created/2026-12-01
     Analogy before the formula; figure or interactive plot when the idea has a shape; numbers before general symbols
+    needs I-24: the skill's folder
 - [ ] **I-14** Define every term inside the lesson before using it #source/user #created/2026-12-01
     Pointers like "notes §7.6" are not definitions; flag steps that rely on material not yet taught
+    needs I-24: the skill's folder
 - [ ] **I-21** Rename the constitution vocabulary to Laws #source/user #created/2026-12-07
     The AGENTS.md section and its detect line, CONSTITUTION-FORMAT.md, the constitution check, the plans' constitution: field
     needs I-10: the command names and the Newton naming map
+    needs I-24: the plain-English naming rule
 - [ ] **I-22** Rename the spec vocabulary to Definitions #source/user #created/2026-12-07
     docs/SPEC.md, SPEC-FORMAT.md, the spec delta, the living spec
     needs I-10: the command names and the Newton naming map
+    needs I-24: the plain-English naming rule
 - [ ] **I-23** Rename the backlog vocabulary to Propositions #source/user #created/2026-12-07
     docs/BACKLOG.md, the Ideas column, the word card, the I-NN IDs
     needs I-10: the command names and the Newton naming map
-- [ ] **I-24** Rename the learning vocabulary to Lectures #source/user #created/2026-12-07
-    The mission, the learning record and the other files of /learning
-    needs I-10: the command names and the Newton naming map
+    needs I-24: the plain-English naming rule
 - [ ] **I-25** Rename the progress band vocabulary to Momentum #source/user #created/2026-12-07
     The plan band, the progressPanel setting, hooks/progress, its toasts and the status-row text
     needs I-10: the command names and the Newton naming map
-- [ ] **I-26** Keep plan folders from crowding docs/changes and from landing in stray folders #source/user #created/2026-12-07
+    needs I-24: the plain-English naming rule
 
 ## Planned
+
+- [ ] **I-26** Keep plan folders from crowding docs/changes and from landing in stray folders #source/user #created/2026-12-07 #plan/docs/changes/change-layout #executing/2026-12-07
 
 ## Done
 
@@ -50,6 +57,9 @@ kanban-plugin: board
 - [x] **I-20** Ask to approve the plan, not to implement it, before giving the fresh-window line #source/user #created/2026-12-06 #plan/docs/changes/approve-phrase
     Today the planning window asks to say "implement the plan", which only approves it and prints the line to paste after /clear.
 - [x] **I-10** Rename /ideas to a name that recalls Newton and the Principia #source/user #created/2026-12-01 #plan/docs/changes/ideas-rename
+- [x] **I-24** Rename the learning vocabulary to Lectures #source/user #created/2026-12-07 #plan/docs/changes/lectures-vocabulary
+    The mission, the learning record and the other files of /learning
+    needs I-10: the command names and the Newton naming map
 
 ## Dropped
 

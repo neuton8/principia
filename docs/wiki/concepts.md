@@ -18,6 +18,8 @@ principia takes its name from Newton's *Philosophiæ Naturalis Principia Mathema
 | `/principia` | The book. | Opens the menu. |
 | `/grill` | The one exception: it keeps the name of Matt Pocock's `grilling` skill, where its interview comes from. | Interviews you and writes the plan. |
 
+The commands carry Newton's names; the files they write keep plain English names.
+
 Sources: Motte's 1729 translation on Wikisource ([Definitions](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_%281729%29/Definitions), [Axioms, or Laws of Motion](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_%281729%29/Axioms,_or_Laws_of_Motion)); the [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/newton-principia/); the [Dictionary of National Biography, vol. 40](https://en.wikisource.org/wiki/Page:Dictionary_of_National_Biography_volume_40.djvu/386) on MS Dd.9.46.
 
 ## Project layout
