@@ -164,10 +164,10 @@ const endAgent = ($: Engine, agentId: string, answer: string) =>
 const endMainTurn = ($: Engine) =>
   $.turn.complete({ reason: 'answer', answer: 'ok', durationMs: 1000, isAborted: false, turnId: 'turn-main' })
 
-/** The person types `/progress`: the engine raises the command with its origin and presentation. */
+/** The person types `/momentum`: the engine raises the command with its origin and presentation. */
 const runProgress = ($: Engine) =>
   $.command.run({
-    command: 'progress',
+    command: 'momentum',
     args: '',
     origin: { kind: 'composer' },
     presentation: { isFullscreen: false, columns: 160 },
@@ -203,11 +203,12 @@ const replyText = (ran: unknown) => (ran as { text?: string }).text
 
 const DONE_REPORT = 'done\nSTATUS: DONE\nFILES CHANGED:\n- none\nVERIFICATION:\n$ x\nok\nDEVIATIONS:\n- none\nNOTES:\n- none'
 
-test('progress: session start registers progress and lists docs/changes', async ($, on) => {
+test('progress: session start registers momentum and lists docs/changes', async ($, on) => {
   const world = setup(on)
   await start($)
 
-  expect(world.registered).toContain('progress')
+  expect(world.registered).toContain('momentum')
+  expect(world.registered).not.toContain('progress')
   expect(world.listed).toContain(`${CWD}/docs/changes`)
 })
 
@@ -275,6 +276,7 @@ test('progress: progressPanel off registers, shows and toasts nothing', { option
 
   expect(world.statuses).toEqual([])
   expect(world.toasts).toEqual([])
+  expect(world.registered).not.toContain('momentum')
   expect(world.registered).not.toContain('progress')
   expect(await bandPasses($)).toBe(true)
 })
@@ -324,7 +326,7 @@ test('progress: autoOpenProgress on opens no pane', { options: { autoOpenProgres
   expect(world.opens).toEqual([])
 })
 
-test('progress: the progress command opens no pane', async ($, on) => {
+test('progress: the momentum command opens no pane', async ($, on) => {
   const world = setup(on)
   await start($)
   await approvePlan($)
@@ -334,7 +336,7 @@ test('progress: the progress command opens no pane', async ($, on) => {
   expect(world.opens).toEqual([])
 })
 
-test('progress: the progress command hides the band, then shows it again', async ($, on) => {
+test('progress: the momentum command hides the band, then shows it again', async ($, on) => {
   setup(on)
   await start($)
   await approvePlan($)
@@ -374,7 +376,7 @@ test('progress: a FAILED report keeps a hidden band hidden and toasts once', asy
   expect(world.toasts.filter(text => text.includes('FAILED'))).toHaveLength(1)
 })
 
-test('progress: the progress command with no plan says so', async ($, on) => {
+test('progress: the momentum command with no plan says so', async ($, on) => {
   setup(on)
   await start($)
 

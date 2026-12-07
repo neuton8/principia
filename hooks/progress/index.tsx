@@ -23,7 +23,7 @@ import { parsePlan } from './plan'
  *
  * - Keeps the active plan, one dot per subagent, the time, the plan the person hid the band for,
  *   the band's scroll offset and the alert keys last seen.
- * - session.start / classic.SessionStart: registers /progress, finds the newest approved plan,
+ * - session.start / classic.SessionStart: registers /momentum, finds the newest approved plan,
  *   starts the 1 s tick and closes a leftover pane of an older version; /clear forgets the dots and
  *   the scroll offset and keeps the plan.
  * - agent.spawn / tool.call / turn.complete: add, update and settle dots; a plan approved in plan
@@ -32,9 +32,9 @@ import { parsePlan } from './plan'
  *   The active plan's file is also re-read from disk at the end of each main-session turn, so a
  *   status changed to approved or done by any means (sed, an editor, a script) is applied.
  * - refresh: a new alert row snaps the band's window back to the top.
- * - command.run /progress: a switch that hides the band for the active plan, or shows it again.
+ * - command.run /momentum: a switch that hides the band for the active plan, or shows it again.
  * - ui.render AbovePrompt: while an approved plan has a task agent, draws the plan band (see band.ts,
- *   band-view.tsx) unless a survey holds the band or /progress hid it; a row press opens that
+ *   band-view.tsx) unless a survey holds the band or /momentum hid it; a row press opens that
  *   agent's transcript.
  * - ui.scroll AbovePrompt: scrolls the band's window over the plan's task list, in step with the band.
  * - ui.render AgentRow: in the terminal, while the band shows, hides the engine's own row under the prompt
@@ -51,7 +51,7 @@ const bandHidden = atom({ plugin: 'principia', key: 'bandHidden' } as const, nul
 const bandOffset = atom({ plugin: 'principia', key: 'bandOffset' } as const, 0, { shape: 'band-offset-1' })
 const bandAlerts = atom({ plugin: 'principia', key: 'bandAlerts' } as const, [], { shape: 'band-alerts-1' })
 
-const COMMAND = 'progress'
+const COMMAND = 'momentum'
 
 /** The slow-agent toast threshold when the setting is left out. */
 const DEFAULT_SLOW_MS = 600_000

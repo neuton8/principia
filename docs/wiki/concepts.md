@@ -4,6 +4,22 @@ What each piece is and why it exists. [Home](./README.md) · [Commands](./comman
 
 The format files in `skills/` are the source of truth; this page summarises them.
 
+## The names
+
+principia takes its name from Newton's *Philosophiæ Naturalis Principia Mathematica* (1687), and so do its commands.
+
+| Command | From Newton | What it does |
+| --- | --- | --- |
+| `/definitions` | The Principia opens with eight Definitions (quantity of matter, quantity of motion, force), which fix what the words mean before anything is claimed. | Writes the living spec, `docs/SPEC.md`: what the system does, requirement by requirement. |
+| `/laws` | Then come the "Axioms, or Laws of Motion": three laws that every later result rests on. | Writes the numbered principles agents follow, in the Constitution section of `AGENTS.md`. |
+| `/propositions` | The three books are a numbered sequence of Propositions, each a theorem or a problem, followed by its proof. | Keeps proposals as numbered cards on `docs/BACKLOG.md`; `/grill I-NN` works one out into a plan. |
+| `/momentum` | Definition II, "the Quantity of Motion … arising from the velocity and quantity of matter conjunctly". | Shows or hides the plan band. |
+| `/lectures` | Newton taught as Lucasian Professor at Cambridge from 1669. His lectures of October 1684, *De motu corporum liber primus* (Cambridge University Library, MS Dd.9.46), were the first draft of the Principia's first book. | A tutor across sessions: a mission, curated sources, short quizzed lessons. |
+| `/principia` | The book. | Opens the menu. |
+| `/grill` | The one exception: it keeps the name of Matt Pocock's `grilling` skill, where its interview comes from. | Interviews you and writes the plan. |
+
+Sources: Motte's 1729 translation on Wikisource ([Definitions](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_%281729%29/Definitions), [Axioms, or Laws of Motion](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_%281729%29/Axioms,_or_Laws_of_Motion)); the [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/newton-principia/); the [Dictionary of National Biography, vol. 40](https://en.wikisource.org/wiki/Page:Dictionary_of_National_Biography_volume_40.djvu/386) on MS Dd.9.46.
+
 ## Project layout
 
 ```
@@ -20,10 +36,10 @@ docs/
 
 | Document | Answers | Written by | Changed by | Read by |
 | --- | --- | --- | --- | --- |
-| `AGENTS.md` (constitution) | **how** agents work | `/constitution` | `/constitution amend` | every agent, every session; `/grill` |
-| `docs/SPEC.md` + `docs/spec/` | **what** the system does now | `/specify` | a plan's Spec delta, applied by its last task | `/grill` (touched areas only) |
-| `docs/DECISIONS.md` | **why** it is so | `/constitution`, `/specify`, plans | appended by plans; never rewritten | `/grill` (entries citing touched IDs) |
-| `docs/theory/<topic>.md` | the **maths** | `/grill`'s theory module, `/specify adopt` | the theory module (back to Draft, re-approved) | plans, executors (quoted in tasks) |
+| `AGENTS.md` (constitution) | **how** agents work | `/laws` | `/laws amend` | every agent, every session; `/grill` |
+| `docs/SPEC.md` + `docs/spec/` | **what** the system does now | `/definitions` | a plan's Spec delta, applied by its last task | `/grill` (touched areas only) |
+| `docs/DECISIONS.md` | **why** it is so | `/laws`, `/definitions`, plans | appended by plans; never rewritten | `/grill` (entries citing touched IDs) |
+| `docs/theory/<topic>.md` | the **maths** | `/grill`'s theory module, `/definitions adopt` | the theory module (back to Draft, re-approved) | plans, executors (quoted in tasks) |
 | `docs/changes/<slug>/` | the **change** in progress | `/grill` | you, before approval | the orchestrator |
 
 ## The constitution
@@ -44,7 +60,7 @@ The project's `AGENTS.md`, written as numbered rules. It covers the process, not
 - Build: none
 ```
 
-- **MUST** cannot be argued around: breaking one takes `/constitution amend` or an explicit exception from you, recorded as a D-entry (`Status: exception to C-NN`). **SHOULD** can be broken with a one-line reason in the plan.
+- **MUST** cannot be argued around: breaking one takes `/laws amend` or an explicit exception from you, recorded as a D-entry (`Status: exception to C-NN`). **SHOULD** can be broken with a one-line reason in the plan.
 - **Check:** an optional read-only command that exits 0 when the rule holds. An SDD plan's Closing runs every Check; a failure stops it. A rule with no Check is judged by reading.
 - **Version:** `vMAJOR.MINOR`. MINOR when a rule is added or reworded; MAJOR when one is removed or redefined. Every amendment gets a D-entry. Plans record the version they were checked against.
 - **Three rules change how principia behaves**, so keep their wording:
@@ -55,7 +71,7 @@ The project's `AGENTS.md`, written as numbered rules. It covers the process, not
 
 ### Principles library
 
-`/constitution` offers these as one multi-select per group. Recommended entries are marked ★.
+`/laws` offers these as one multi-select per group. Recommended entries are marked ★.
 
 | Group | Entries |
 | --- | --- |
@@ -75,7 +91,7 @@ Full texts, Checks and the reason for each: `skills/constitution/PRINCIPLES.md`.
 What the system does **now**, nothing else. No why (→ DECISIONS), no history (→ git), no equations (→ theory), no tasks (→ changes), no layout or run instructions (→ AGENTS Conventions or README).
 
 - **Index** `docs/SPEC.md`: Purpose (3–5 sentences), Glossary, Constraints (≤10 lines), Success criteria (3–7), Areas table.
-- **Areas:** one per part of the system, each with a 2–5 letter prefix. While small they are `## Area:` sections of `docs/SPEC.md`; past ~300 lines, `/specify split` moves them to `docs/spec/<area>.md`.
+- **Areas:** one per part of the system, each with a 2–5 letter prefix. While small they are `## Area:` sections of `docs/SPEC.md`; past ~300 lines, `/definitions split` moves them to `docs/spec/<area>.md`.
 - **Each area:** `Requirements`, `Assumptions` and a last line `Retired: R-…` (or `none`).
 - **At most 3** `[NEEDS CLARIFICATION: <question>]` markers in the whole spec; everything else becomes an assumption. `/grill` turns a marker in a touched area into a question.
 
@@ -203,7 +219,7 @@ The rule that Opus plans and reviews while cheaper models type the code. It is a
 | `prompt.section` on `memory` | Appends the memory rule (~140 tokens) to the end of Claude Code's auto-memory section. Nothing is added when auto memory is off. See [Memory rule](#memory-rule). |
 | `session.start` (scripts) | Sets `PRINCIPIA_ROOT` to principia's folder for every command of the session, executors included. Plans call principia's scripts through it (`bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/ideas/backlog.sh" …`), so a plan holds no absolute path and always runs the loaded version's script. Always on. |
 | `agent.spawn`, `tool.call`, `turn.complete` (band) | Observe each subagent's start, tool calls and end, and update the plan band, its status line and its toasts. They never change or block the event. |
-| `session.start`, `classic.SessionStart`, `command.run`, `ui.render`, `ui.scroll` (band) | Register `/progress`, find the newest approved plan, run a 1 s timer (elapsed time, a 5 s reconcile with the agent list, slow-agent toasts), and draw the band above the prompt, its scrolling and each subagent's row. |
+| `session.start`, `classic.SessionStart`, `command.run`, `ui.render`, `ui.scroll` (band) | Register `/momentum`, find the newest approved plan, run a 1 s timer (elapsed time, a 5 s reconcile with the agent list, slow-agent toasts), and draw the band above the prompt, its scrolling and each subagent's row. |
 | `session.start`, `turn.step`, `classic.UserPromptSubmit`, `classic.PostToolUse`, `ui.render` on `PromptHint` (status row) | Read the model, effort and permission mode, tick a countdown clock every 15 s, and draw the status row in the prompt hint slot. They only read state. With `statusLine` `off` none of them is registered. |
 | `session.start`, `command.run`, `ui.close`, `ui.render` on `Pane` (menu) | Register `/principia` and draw its menu pane: plan progress, model, effort, modes, Shift+Enter and the settings. |
 | `classic.UserPromptSubmit`, `tool.call` on `Bash`, `turn.complete` (session title) | Name the session after the card it works on. `/grill I-NN` and `/grill docs/changes/<slug>/plan.md` give `I-NN grill: <card or plan title>`; the pasted `implement docs/changes/<slug>/plan.md` gives `I-NN exec: <plan title>` (`I-07+I-08` for several cards); titles are cut to 60 characters. A free-text `/grill` is renamed with the built-in `/rename` when its first turn ends, after it creates its card. Always on; no other prompt renames, so a `/rename` of your own afterwards stays. |

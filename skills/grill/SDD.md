@@ -9,7 +9,7 @@ Run from `<root>`: `grep -qE '^## Constitution \(v' AGENTS.md && test -f docs/SP
 
 - Both present: SDD mode. Set `mode: sdd` in the plan.
 - Neither: classic mode. `SKILL.md` alone: the same lanes, but no delta and no constitution check.
-- Exactly one: name the missing command (`/constitution` for AGENTS.md, `/specify` for docs/SPEC.md) and ask "continue in classic mode?" before anything else.
+- Exactly one: name the missing command (`/laws` for AGENTS.md, `/definitions` for docs/SPEC.md) and ask "continue in classic mode?" before anything else.
 
 ## Read
 
@@ -63,7 +63,7 @@ The delta follows `../specify/SPEC-FORMAT.md` (Requirement lines, IDs, Changing 
 Fill the plan's `## Constitution check` table with only the principles the change touches.
 
 - A SHOULD deviation needs a one-line justification in the Result column.
-- A MUST violation is never justified. It blocks the plan until `/constitution amend` (a new version, then re-check) or an exception the user grants explicitly, recorded under Decision records as a D-entry with `Status: exception to C-NN`.
+- A MUST violation is never justified. It blocks the plan until `/laws amend` (a new version, then re-check) or an exception the user grants explicitly, recorded under Decision records as a D-entry with `Status: exception to C-NN`.
 - Record the constitution version in the plan's frontmatter (`constitution: vX.Y`). If AGENTS.md has a newer version when the plan is implemented, re-run the check first.
 
 ## Closing

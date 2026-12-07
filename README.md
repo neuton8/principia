@@ -28,7 +28,7 @@ Spec-driven development with a living spec, a constitution and theory-first math
 
 ```mermaid
 flowchart LR
-    C["/constitution<br/>how agents work"] --> S["/specify<br/>what the system does"]
+    C["/laws<br/>how agents work"] --> S["/definitions<br/>what the system does"]
     S --> G["/grill ‹request›<br/>lane · interview · plan"]
     G --> I["implement the plan<br/>executors in waves"]
     I --> G
@@ -40,14 +40,16 @@ Each pass is one change and one commit, and after it the spec still says what th
 
 | Command | What it does |
 | --- | --- |
-| [`/constitution`](https://github.com/neuton8/principia/wiki/Commands#constitution) `[adopt \| amend <change>]` | The rules for agents in `AGENTS.md`: numbered MUST/SHOULD principles, a version, the commands. |
-| [`/specify`](https://github.com/neuton8/principia/wiki/Commands#specify) `[adopt \| split]` | The living spec: one-line EARS requirements with stable IDs, area by area. |
+| [`/laws`](https://github.com/neuton8/principia/wiki/Commands#laws) `[adopt \| amend <change>]` | The rules for agents in `AGENTS.md`: numbered MUST/SHOULD principles, a version, the commands. |
+| [`/definitions`](https://github.com/neuton8/principia/wiki/Commands#definitions) `[adopt \| split]` | The living spec: one-line EARS requirements with stable IDs, area by area. |
 | [`/grill`](https://github.com/neuton8/principia/wiki/Commands#grill) `<request> \| I-NN` | Picks a lane, researches, interviews you and writes the plan with its spec delta. |
 | [`approve the plan`](https://github.com/neuton8/principia/wiki/Commands#implement-the-plan), then `implement <path>` | In the planning window: approves the plan and gives you one line to paste after `/clear`. In the fresh window: runs it through executors in waves, reviews each task and posts one commit. |
-| [`/progress`](https://github.com/neuton8/principia/wiki/Commands#progress) | Shows or hides the plan band above the prompt. |
+| [`/momentum`](https://github.com/neuton8/principia/wiki/Commands#momentum) | Shows or hides the plan band above the prompt. |
 | [`/principia`](https://github.com/neuton8/principia/wiki/Commands#principia) | Opens the menu: plan progress, model, effort, modes, settings. |
-| [`/ideas`](https://github.com/neuton8/principia/wiki/Commands#ideas) `[ideas]` | Keeps your ideas as cards on `docs/BACKLOG.md`, with dependency arrows, and suggests more. |
-| [`/learning`](https://github.com/neuton8/principia/wiki/Commands#learning) `<topic>` | A tutor that lasts across sessions: a mission, curated sources, short quizzed lessons. |
+| [`/propositions`](https://github.com/neuton8/principia/wiki/Commands#propositions) `[ideas]` | Keeps your ideas as cards on `docs/BACKLOG.md`, with dependency arrows, and suggests more. |
+| [`/lectures`](https://github.com/neuton8/principia/wiki/Commands#lectures) `<topic>` | A tutor that lasts across sessions: a mission, curated sources, short quizzed lessons. |
+
+The commands are named after the parts of Newton's *Principia*: [the names](https://github.com/neuton8/principia/wiki/Concepts#the-names) says why.
 
 principia draws a status row under the prompt: model, folder, branch, context (against the auto-compact threshold, so 100% means it compacts now), the 5h and 7d limits and the active plan's progress. `statusLine: off` in `/config` turns it off. Another mod that draws the same row (such as extra-mods) takes precedence while it is enabled.
 
@@ -126,13 +128,13 @@ git config core.hooksPath .githooks
 git config user.email <id>+<login>@users.noreply.github.com
 ```
 
-The pre-commit hook runs `scripts/privacy-check.sh staged` (home-folder paths, e-mail addresses, the words you list in `.git/info/privacy-patterns`) and `gitleaks` when it is installed; the pre-push hook checks every pushed commit's e-mails, message and content. CI runs the same check on every push and pull request. Write paths in plans and docs relative to the repository root. To report a vulnerability, see [SECURITY.md](./SECURITY.md).
+The pre-commit hook runs `scripts/privacy-check.sh staged` (home-folder paths, e-mail addresses, the words you list in `.git/info/privacy-patterns`) and `gitleaks` when it is installed; the pre-push hook checks every pushed commit's e-mails, message and content. CI runs the same check on every push and pull request. Write paths in plans and docs relative to the repository root. A new command takes its name from the Principia or from Newton's work, and gets a row in [the names](https://github.com/neuton8/principia/wiki/Concepts#the-names). To report a vulnerability, see [SECURITY.md](./SECURITY.md).
 
 The wiki's source is [`docs/wiki/`](./docs/wiki/README.md): edit it there, in the same change as the command it describes. On every push to `master` that touches it, `.github/workflows/wiki.yml` regenerates the GitHub wiki with `scripts/wiki-sync.sh`, overwriting any edits made in the wiki itself.
 
 ## Credits
 
-- The `/learning` skill is adapted from Matt Pocock's [`teach`](https://github.com/mattpocock/skills) skill. `/grill`'s design tree, frontier and "facts are mine to find, decisions are yours" come from his `grilling` skill, the three criteria for a decision record from his `domain-modeling` skill. All are under the MIT License; see [THIRD_PARTY_NOTICES](./THIRD_PARTY_NOTICES).
+- The `/lectures` skill is adapted from Matt Pocock's [`teach`](https://github.com/mattpocock/skills) skill. `/grill`'s design tree, frontier and "facts are mine to find, decisions are yours" come from his `grilling` skill, the three criteria for a decision record from his `domain-modeling` skill. All are under the MIT License; see [THIRD_PARTY_NOTICES](./THIRD_PARTY_NOTICES).
 - Spec-driven development borrows ideas, not code: the Constitution Check, the cap of three `[NEEDS CLARIFICATION]` markers and the analyze/converge pass from [GitHub Spec Kit](https://github.com/github/spec-kit); ADDED/MODIFIED/REMOVED deltas against a living spec from [OpenSpec](https://github.com/Fission-AI/OpenSpec); the requirement syntax from EARS (A. Mavin, P. Wilkinson, A. Harwood and M. Novak, "Easy Approach to Requirements Syntax (EARS)", 17th IEEE International Requirements Engineering Conference, 2009, doi:10.1109/RE.2009.9).
 - The theory module (`skills/grill/THEORY.md`) generalises the theory-first workflow of the author's research code.
 

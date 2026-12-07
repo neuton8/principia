@@ -1,12 +1,12 @@
 # Spec format
 
-The spec says what the system does now, nothing else. `/specify` writes it, `/grill` changes it through a plan's `## Spec delta`. This file is the only definition of the format: read it by relative path, never copy it.
+The spec says what the system does now, nothing else. `/definitions` writes it, `/grill` changes it through a plan's `## Spec delta`. This file is the only definition of the format: read it by relative path, never copy it.
 
 ## Files
 
 - Index: `docs/SPEC.md`.
 - Areas: one file per area, `docs/spec/<area>.md`.
-- Single-file mode: while the spec is small, each area is a `## Area: <Name> (R-<PFX>)` section after `## Areas` in `docs/SPEC.md`. It holds `### Requirements` (optional `####` groups), `### Assumptions` and its own `Retired:` line. At about 300 lines, run `/specify split` to move each section to `docs/spec/<area>.md`.
+- Single-file mode: while the spec is small, each area is a `## Area: <Name> (R-<PFX>)` section after `## Areas` in `docs/SPEC.md`. It holds `### Requirements` (optional `####` groups), `### Assumptions` and its own `Retired:` line. At about 300 lines, run `/definitions split` to move each section to `docs/spec/<area>.md`.
 
 ## Index template
 
@@ -119,7 +119,7 @@ Examples:
 
 ## Changing the spec
 
-The spec changes only through a plan's `## Spec delta`. The exceptions are creation by `/specify` and the mechanical split.
+The spec changes only through a plan's `## Spec delta`. The exceptions are creation by `/definitions` and the mechanical split.
 
 Canonical delta format:
 

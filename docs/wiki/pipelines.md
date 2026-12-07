@@ -4,20 +4,20 @@ Which commands to type, in which order, for each situation. [Home](./README.md) 
 
 | # | Situation | Starts with |
 | --- | --- | --- |
-| 1 | [A new project](#1-a-new-project) | `/constitution` |
-| 2 | [An existing project, first time with principia](#2-an-existing-project-first-time-with-principia) | `/constitution adopt` |
+| 1 | [A new project](#1-a-new-project) | `/laws` |
+| 2 | [An existing project, first time with principia](#2-an-existing-project-first-time-with-principia) | `/laws adopt` |
 | 3 | [A new feature](#3-a-new-feature) | `/grill add …` |
 | 4 | [A new or changed equation](#4-a-new-or-changed-equation) | `/grill use …` |
 | 5 | [A bug fix](#5-a-bug-fix) | `/grill fix …` |
 | 6 | [A trivial edit](#6-a-trivial-edit) | `/grill fix the typo …` |
 | 7 | [Removing a behaviour](#7-removing-a-behaviour) | `/grill remove …` |
-| 8 | [A plan breaks a MUST rule](#8-a-plan-breaks-a-must-rule) | `/constitution amend …` |
-| 9 | [Changing the rules](#9-changing-the-rules) | `/constitution amend …` |
-| 10 | [The spec got long](#10-the-spec-got-long) | `/specify split` |
+| 8 | [A plan breaks a MUST rule](#8-a-plan-breaks-a-must-rule) | `/laws amend …` |
+| 9 | [Changing the rules](#9-changing-the-rules) | `/laws amend …` |
+| 10 | [The spec got long](#10-the-spec-got-long) | `/definitions split` |
 | 11 | [Working in plan mode](#11-working-in-plan-mode) | shift+tab, then `/grill …` |
 | 12 | [A project without a constitution or spec](#12-a-project-without-a-constitution-or-spec) | `/grill …` |
-| 13 | [Coming back after a break](#13-coming-back-after-a-break) | `/specify` |
-| 14 | [Learning the theory first](#14-learning-the-theory-first) | `/learning …` |
+| 13 | [Coming back after a break](#13-coming-back-after-a-break) | `/definitions` |
+| 14 | [Learning the theory first](#14-learning-the-theory-first) | `/lectures …` |
 | 15 | [Approving a Draft theory doc](#15-approving-a-draft-theory-doc) | `/grill approve docs/theory/…` |
 
 The examples use a CA-CFAR detector library with areas `DET` (detection) and `IO` (input).
@@ -29,16 +29,16 @@ The examples use a CA-CFAR detector library with areas `DET` (detection) and `IO
 **Situation:** an empty or nearly empty repo.
 
 ```
-/constitution
-/specify a CA-CFAR detector library for radar range profiles
+/laws
+/definitions a CA-CFAR detector library for radar range profiles
 ```
 
-1. **`/constitution`** (new mode).
+1. **`/laws`** (new mode).
    - It detects `uv`, `pytest` and `ruff`, then asks one thing at a time: a one-line description, the commands, one multi-select per principle group, any rule of your own, the papers folder for Theory first.
    - You approve the draft.
    - It writes `AGENTS.md` v1.0, `CLAUDE.md` (`@AGENTS.md`) and `docs/DECISIONS.md` with `D-01: Adopt constitution v1.0`.
    - Run the commit block it posts: `docs(constitution): adopt v1.0`.
-2. **`/specify …`** (new mode).
+2. **`/definitions …`** (new mode).
    - It asks for the purpose, the actors and the areas (`DET`, `IO`), then the behaviours of each area.
    - You confirm each area's lines, for example:
      `- **R-DET-02** THE SYSTEM SHALL compute the CA-CFAR threshold of docs/theory/ca-cfar.md eq. (1) for every range cell.`
@@ -52,14 +52,14 @@ The examples use a CA-CFAR detector library with areas `DET` (detection) and `IO
 
 **Situation:** code, tests, an `AGENTS.md` with rules, maybe an old `docs/SPEC.md` and a `DECISIONS.md` table.
 ```
-/constitution adopt
-/specify adopt
+/laws adopt
+/definitions adopt
 approve the plan            # the tag-tests plan; then /clear and paste the line it prints
 /grill approve docs/theory/<topic>.md   # once per Draft theory doc adopt created
 ```
 
-1. **`/constitution adopt`.** Every sentence of your `AGENTS.md` / `CLAUDE.md` gets a row in `mapping.md` and a destination (a C-NN rule, Commands, Conventions, `CLAUDE.md`, a D-entry, or "for `/specify adopt`"). You review the diff; nothing is dropped without your yes. Commit.
-2. **`/specify adopt`.**
+1. **`/laws adopt`.** Every sentence of your `AGENTS.md` / `CLAUDE.md` gets a row in `mapping.md` and a destination (a C-NN rule, Commands, Conventions, `CLAUDE.md`, a D-entry, or "for `/definitions adopt`"). You review the diff; nothing is dropped without your yes. Commit.
+2. **`/definitions adopt`.**
    - Approve the area table, then each area's file, one at a time.
    - Old prose becomes EARS lines, rationale becomes D-entries, equations move to `docs/theory/` as Draft.
    - Behaviour that only the code shows is proposed as new lines; you keep or drop each.
@@ -177,7 +177,7 @@ approve the plan            # then /clear and paste the line it prints
 
 The plan is blocked. Two ways out:
 
-1. **Change the rule** for good: `/constitution amend <change>` (see [9](#9-changing-the-rules)), then go back to the `/grill`. The plan re-runs its check against the new version.
+1. **Change the rule** for good: `/laws amend <change>` (see [9](#9-changing-the-rules)), then go back to the `/grill`. The plan re-runs its check against the new version.
 2. **Grant a one-off exception:** tell `/grill` explicitly that you allow it. The plan gets a D-entry with `Status: exception to C-NN` and the reason.
 
 A SHOULD rule is different: the plan may deviate with a one-line justification in the Constitution check table.
@@ -187,7 +187,7 @@ A SHOULD rule is different: the plan may deviate with a one-line justification i
 ## 9. Changing the rules
 
 ```
-/constitution amend allow agents to commit after showing the message
+/laws amend allow agents to commit after showing the message
 ```
 
 1. It drafts the change, shows the diff and computes the bump: v1.0 → v1.1 for an added or reworded rule, v1.1 → v2.0 for a removed or redefined one.
@@ -199,10 +199,10 @@ A SHOULD rule is different: the plan may deviate with a one-line justification i
 
 ## 10. The spec got long
 
-**Situation:** `/specify` status shows that `docs/SPEC.md` passed ~300 lines.
+**Situation:** `/definitions` status shows that `docs/SPEC.md` passed ~300 lines.
 
 ```
-/specify split
+/definitions split
 ```
 
 Commit `docs/SPEC.md` first. It moves each area to `docs/spec/<area>.md` word for word, checks that the set of R-IDs is unchanged, and posts `docs(spec): split into area files`. From then on, `/grill` reads only the area files a change touches.
@@ -242,7 +242,7 @@ To move the project to SDD later, follow [2](#2-an-existing-project-first-time-w
 ## 13. Coming back after a break
 
 ```
-/specify                 # status: areas, requirement counts, markers, retired IDs
+/definitions                 # status: areas, requirement counts, markers, retired IDs
 ls docs/changes/         # open changes (archive/ holds the closed ones)
 ```
 
@@ -258,18 +258,18 @@ ls docs/changes/         # open changes (archive/ holds the closed ones)
 **Situation:** you need to understand a topic before you can make design decisions about it.
 
 ```
-/learning order-statistic CFAR
+/lectures order-statistic CFAR
 ...lessons over several sessions...
 /grill add OS-CFAR as an alternative to CA-CFAR
 ```
 
-`/learning` is separate from the spec-driven loop: its workspace lives in `~/Documentos/learning/`, not in the project. What you learn there makes you faster at answering `/grill`'s questions and at reviewing the theory doc it drafts. Sources it finds for you (`RESOURCES.md`) can go into the project's papers folder.
+`/lectures` is separate from the spec-driven loop: its workspace lives in `~/Documentos/learning/`, not in the project. What you learn there makes you faster at answering `/grill`'s questions and at reviewing the theory doc it drafts. Sources it finds for you (`RESOURCES.md`) can go into the project's papers folder.
 
 ---
 
 ## 15. Approving a Draft theory doc
 
-**Situation:** `docs/theory/acf.md` says `Status: Draft`, because `/specify adopt` moved the equations from the old spec with `Source: to be found`.
+**Situation:** `docs/theory/acf.md` says `Status: Draft`, because `/definitions adopt` moved the equations from the old spec with `Source: to be found`.
 
 ```
 /grill approve docs/theory/acf.md

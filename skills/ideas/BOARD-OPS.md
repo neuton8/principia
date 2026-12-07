@@ -1,10 +1,10 @@
 # Board operations
 
-The subcommands of `/ideas`, chosen by the first word of `$ARGUMENTS`. Each one works the existing board in the format of [BACKLOG-FORMAT.md](./BACKLOG-FORMAT.md). Adding cards is the default session's; planning one is `/grill I-NN`'s.
+The subcommands of `/propositions`, chosen by the first word of `$ARGUMENTS`. Each one works the existing board in the format of [BACKLOG-FORMAT.md](./BACKLOG-FORMAT.md). Adding cards is the default session's; planning one is `/grill I-NN`'s.
 
 Common to all of them:
 
-- **Missing board.** If `<root>/docs/BACKLOG.md` does not exist, say "No board yet: run /ideas <your ideas> first." and stop.
+- **Missing board.** If `<root>/docs/BACKLOG.md` does not exist, say "No board yet: run /propositions <your ideas> first." and stop.
 - **Re-read before you write.** The user may have moved cards in Obsidian since you last read the file.
 - **One command, one write.** One `backlog.sh` call per change: `bash <this skill's base directory>/backlog.sh -b <root>/docs/BACKLOG.md <operation>`. It runs the check. On exit 1, print its output and stop. Change only the cards the command names; no other line on the board changes.
 - **Unknown ID.** An ID that is not on the board: say so and change nothing.
@@ -18,7 +18,7 @@ Read the board. Write nothing. Print, in this order:
 1. One line per column, `Ideas (3): I-01, I-02, I-04`.
 2. The output of `backlog.sh ready`, verbatim.
 3. For each pair of Ready cards joined by a `touches` arrow: `I-AA and I-BB touch <files>: run one after the other, or accept a merge.`
-4. `Commands: /ideas <ideas>, board, graph, move I-NN <column>, drop I-NN <reason>, link, unlink, release.`
+4. `Commands: /propositions <ideas>, board, graph, move I-NN <column>, drop I-NN <reason>, link, unlink, release.`
 
 ## graph
 

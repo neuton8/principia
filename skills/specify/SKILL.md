@@ -1,5 +1,5 @@
 ---
-name: specify
+name: definitions
 description: Writes the project's living spec (docs/SPEC.md and docs/spec/<area>.md) as EARS requirement lines with stable R-IDs, adopts an existing spec into that form, or splits it into area files.
 disable-model-invocation: true
 argument-hint: "[adopt | split] [what the system is]"
@@ -9,7 +9,7 @@ The user wants a spec for the project: `$ARGUMENTS`. If that is empty and the mo
 
 Before anything else, read [SPEC-FORMAT.md](./SPEC-FORMAT.md) and [DECISIONS-FORMAT.md](./DECISIONS-FORMAT.md) (relative to this skill's base directory). Never copy their templates here or into your answers from memory: follow them.
 
-If `AGENTS.md` has no `## Constitution (v` line, say in one line that `/constitution` comes first in the SDD flow, and continue. Commits then use the default commit block of [CONSTITUTION-FORMAT.md](../constitution/CONSTITUTION-FORMAT.md) (git principle).
+If `AGENTS.md` has no `## Constitution (v` line, say in one line that `/laws` comes first in the SDD flow, and continue. Commits then use the default commit block of [CONSTITUTION-FORMAT.md](../constitution/CONSTITUTION-FORMAT.md) (git principle).
 
 Talk to the user in the language they write in. Write every file in English.
 
@@ -26,7 +26,7 @@ An explicit `adopt` or `split` argument wins. Otherwise:
 
 - **new**: there is no `docs/SPEC.md` and no source files. "Source files" are tracked files outside docs and the rules/readme files: `git ls-files | grep -vE '^(docs/|README|AGENTS\.md|CLAUDE\.md|LICENSE|\.)' | head -1` prints something.
 - **adopt**: there is a `SPEC.md` or source files, and no R-IDs yet.
-- **R-IDs present** (`grep -qE '^- \*\*R-[A-Z][A-Z0-9]*-[0-9]{2,}\*\*' docs/SPEC.md docs/spec/*.md 2>/dev/null` succeeds): change nothing. Print the status: each area with its prefix, R-line count and line count (`wc -l`), the number of `[NEEDS CLARIFICATION` markers, and the Retired lines. Then say: "Requirements change only through `/grill <request>`; `/specify split` once SPEC.md passes ~300 lines."
+- **R-IDs present** (`grep -qE '^- \*\*R-[A-Z][A-Z0-9]*-[0-9]{2,}\*\*' docs/SPEC.md docs/spec/*.md 2>/dev/null` succeeds): change nothing. Print the status: each area with its prefix, R-line count and line count (`wc -l`), the number of `[NEEDS CLARIFICATION` markers, and the Retired lines. Then say: "Requirements change only through `/grill <request>`; `/definitions split` once SPEC.md passes ~300 lines."
 
 ## New
 

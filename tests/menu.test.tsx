@@ -242,13 +242,13 @@ test('menu: the terminal note shows in Terminator', async ($, on) => {
   await ui.unmount()
 })
 
-test('menu: the progress chip runs /progress', async ($, on) => {
+test('menu: the progress chip runs /momentum', async ($, on) => {
   const world = setup(on)
   await start($)
 
   const ui = await $.ui.mount(PANE)
   await press(ui, 'progress-toggle')
-  expect(world.commands).toContainEqual({ command: 'progress', args: '' })
+  expect(world.commands).toContainEqual({ command: 'momentum', args: '' })
   await ui.unmount()
 })
 

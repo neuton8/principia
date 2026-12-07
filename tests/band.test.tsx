@@ -679,14 +679,14 @@ test('agent rows: an agent outside the plan keeps its engine row', async ($, on)
   expect(await rowHidden($, seen, agentId as string, GENERIC.description)).toBe(false)
 })
 
-test('agent rows: /progress hiding the band gives the rows back', async ($, on) => {
+test('agent rows: /momentum hiding the band gives the rows back', async ($, on) => {
   setup(on)
   const seen = watchRows(on)
   await start($)
   await approvePlan($)
   const { agentId } = await $.agent.spawn(T1)
   await $.command.run({
-    command: 'progress',
+    command: 'momentum',
     args: '',
     origin: { kind: 'composer' },
     presentation: { isFullscreen: false, columns: 160 },

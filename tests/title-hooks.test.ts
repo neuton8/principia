@@ -162,7 +162,7 @@ test('S5: a card a free-text grill adds is named once, by the main loop', async 
   expect(world.runs).toHaveLength(1)
 
   await submit($, '/principia:grill another idea')
-  await submit($, '/principia:ideas')
+  await submit($, '/principia:propositions')
   world.bashOut = 'I-21\n'
   await add($)
   await endTurn($)
@@ -190,6 +190,6 @@ test('S7: a moment overwrites any name, and only the moments rename', async ($, 
   expect((await submit($, '/principia:grill I-18', { session_title: 'alfarag-login' })).sessionTitle).toBe(GRILL_I18)
 
   expect((await submit($, 'yes')).sessionTitle).toBeUndefined()
-  expect((await submit($, '/principia:ideas I-18')).sessionTitle).toBeUndefined()
+  expect((await submit($, '/principia:propositions I-18')).sessionTitle).toBeUndefined()
   expect((await submit($, 'implement the plan')).sessionTitle).toBeUndefined()
 })

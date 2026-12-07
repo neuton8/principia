@@ -37,9 +37,9 @@ A request to review or approve a doc that already exists as `Draft` does not ask
 
 ## Reviewing a Draft doc
 
-For a doc that exists with `Status: Draft`: typically one that `/specify adopt` moved from an old spec with `Source: to be found`. The request names it, by path or topic: `/grill approve docs/theory/<topic>.md`. With none named, list the Draft docs (`grep -l '^Status: Draft' docs/theory/*.md`) and ask which first. Several docs go one at a time, each with its own approval and commit.
+For a doc that exists with `Status: Draft`: typically one that `/definitions adopt` moved from an old spec with `Source: to be found`. The request names it, by path or topic: `/grill approve docs/theory/<topic>.md`. With none named, list the Draft docs (`grep -l '^Status: Draft' docs/theory/*.md`) and ask which first. Several docs go one at a time, each with its own approval and commit.
 
-It needs the theory principle for the paths. Without one, say so, offer `/constitution amend` to add it, and stop.
+It needs the theory principle for the paths. Without one, say so, offer `/laws amend` to add it, and stop.
 
 Keep every `\tag{n}` number: the spec and the code cite them. A wrong equation is corrected under its own number.
 

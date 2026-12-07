@@ -4,26 +4,26 @@ Every command, every mode. [Home](./README.md) · [Pipelines](./pipelines.md) ·
 
 All commands talk to you in the language you write in and write their files in English. All run in the project's git root (`<root>`). In plan mode they write only the plan-mode file and write the real files after you approve.
 
-- [/constitution](#constitution)
-- [/specify](#specify)
+- [/laws](#laws)
+- [/definitions](#definitions)
 - [/grill](#grill)
 - [implement the plan](#implement-the-plan)
-- [/progress](#progress)
+- [/momentum](#momentum)
 - [/principia](#principia)
-- [/learning](#learning)
-- [/ideas](#ideas)
+- [/lectures](#lectures)
+- [/propositions](#propositions)
 - [Plugin maintenance](#plugin-maintenance)
 
 ---
 
-## /constitution
+## /laws
 
 Writes or changes the project's rules for agents in `AGENTS.md`. See [Concepts: the constitution](./concepts.md#the-constitution).
 
 ```
-/constitution                  # picks the mode itself
-/constitution adopt            # force adopt
-/constitution amend <change>   # change one rule
+/laws                  # picks the mode itself
+/laws adopt            # force adopt
+/laws amend <change>   # change one rule
 ```
 
 **Mode, when you give no argument:**
@@ -54,7 +54,7 @@ Writes or changes the project's rules for agents in `AGENTS.md`. See [Concepts: 
 ### Adopt
 
 1. Reads `AGENTS.md` and `CLAUDE.md` in full.
-2. Classifies every sentence: a rule becomes a C-NN principle ("never / always / must" → MUST, other rules → SHOULD, each confirmed with you); a command goes to Commands; a description goes to Conventions; Claude-only notes go to `CLAUDE.md`; "what the system does" is left for `/specify adopt`; rationale becomes a D-entry candidate.
+2. Classifies every sentence: a rule becomes a C-NN principle ("never / always / must" → MUST, other rules → SHOULD, each confirmed with you); a command goes to Commands; a description goes to Conventions; Claude-only notes go to `CLAUDE.md`; "what the system does" is left for `/definitions adopt`; rationale becomes a D-entry candidate.
 3. Writes `docs/changes/constitution-adopt/mapping.md`: one row per source sentence, `| Source file:line | Text | Destination |`. Nothing is dropped without your yes.
 4. Shows `git diff --no-index` of old and proposed `AGENTS.md` and `CLAUDE.md`, and the mapping rows that are not 1:1.
 5. Over 80 lines: it proposes moving text to the README or the spec, never deleting it.
@@ -68,19 +68,19 @@ Writes or changes the project's rules for agents in `AGENTS.md`. See [Concepts: 
 4. Lists the open plans in `docs/changes/*/plan.md` whose `constitution:` version is older: their Constitution check must be re-run before they are implemented.
 5. On approval: writes the new version and date, appends the D-entry, archives the folder.
 
-**Ends with** a commit block (or a commit, if the constitution lets agents commit): `docs(constitution): adopt v1.0` or `docs(constitution): amend to vX.Y (C-NN)`. **Next:** `/specify` (little code, no spec) or `/specify adopt` (code or an old spec). After an amend: the plans to re-check.
+**Ends with** a commit block (or a commit, if the constitution lets agents commit): `docs(constitution): adopt v1.0` or `docs(constitution): amend to vX.Y (C-NN)`. **Next:** `/definitions` (little code, no spec) or `/definitions adopt` (code or an old spec). After an amend: the plans to re-check.
 
 ---
 
-## /specify
+## /definitions
 
 Writes the living spec: what the system does now, as one-line EARS requirements with stable IDs. See [Concepts: the spec](./concepts.md#the-spec).
 
 ```
-/specify <what the system is>   # new spec
-/specify adopt                  # convert an existing spec / codebase
-/specify split                  # single file → one file per area
-/specify                        # mode picked itself; status once R-IDs exist
+/definitions <what the system is>   # new spec
+/definitions adopt                  # convert an existing spec / codebase
+/definitions split                  # single file → one file per area
+/definitions                        # mode picked itself; status once R-IDs exist
 ```
 
 **Mode, when you give no `adopt` or `split`:**
@@ -91,7 +91,7 @@ Writes the living spec: what the system does now, as one-line EARS requirements 
 | a `docs/SPEC.md` or source files, and no R-IDs yet | **adopt** |
 | R-IDs already | **status**: each area with its prefix, R-line count and line count, the `[NEEDS CLARIFICATION` markers and the Retired lines. Changes nothing. |
 
-Without a constitution it says once that `/constitution` comes first, then continues with the default commit block.
+Without a constitution it says once that `/laws` comes first, then continues with the default commit block.
 
 ### New
 
@@ -132,11 +132,11 @@ Commit: `docs(spec): split into area files`. No D-entry.
 
 ## /grill
 
-Turns a request into an approved plan by research and interview. The only way requirements change after `/specify`.
+Turns a request into an approved plan by research and interview. The only way requirements change after `/definitions`.
 
 ```
 /grill <idea or request>
-/grill I-07                               # plan a backlog card (see /ideas)
+/grill I-07                               # plan a backlog card (see /propositions)
 /grill approve docs/theory/<topic>.md    # review and approve a Draft theory doc
 /grill explain docs/theory/<topic>.md       # add the missing In-words paragraphs to an Approved doc
 ```
@@ -188,7 +188,7 @@ Runs before the interview when the constitution has a `Theory first (papers: …
 /grill approve the draft theory docs    # lists them and asks which first
 ```
 
-For a doc that already exists with `Status: Draft`, usually one `/specify adopt` created with `Source: to be found`. There is no lane dialog up front.
+For a doc that already exists with `Status: Draft`, usually one `/definitions adopt` created with `Source: to be found`. There is no lane dialog up front.
 
 1. **Map:** which R-lines, functions, tests and help text cite each equation (an Explore agent finds the code for equations nothing cites).
 2. **Sources:** finds and files the missing ones, as in the theory module.
@@ -198,7 +198,7 @@ For a doc that already exists with `Status: Draft`, usually one `/specify adopt`
 6. **Approve:** `Status: Approved <date>` and its own commit block, `docs(theory): approve <topic>`.
 7. **Follow-up:** if everything matches and is cited, `/grill` ends. Otherwise it opens the lane dialog: TRIVIAL when only docstring citations are missing, SMALL for missing tests or code fixed to match the doc. The plan then puts the tests before the code.
 
-It needs the Theory first rule in the constitution (for the papers paths); without it, it offers `/constitution amend` and stops. Several docs go one at a time, each with its own commit.
+It needs the Theory first rule in the constitution (for the papers paths); without it, it offers `/laws amend` and stops. Several docs go one at a time, each with its own commit.
 
 ### Explaining an Approved theory doc
 
@@ -220,7 +220,7 @@ implement docs/changes/<slug>/plan.md   # fresh window: run it
 implement here                          # planning window: run it there instead
 ```
 
-**In the window that wrote or approved the plan** (`/grill`, `/specify`, plan mode), `approve the plan` (or `implement the plan`) runs nothing: it sets `status: approved` and ends with "Run /clear, then paste:" and the line `implement docs/changes/<slug>/plan.md`. Approving in plan mode does the same; a plan-mode plan that did not come from `/grill` is first saved as `docs/changes/<slug>/plan.md`. Run `/clear` (or open a new `claude` in the same folder) and paste the line. `implement here` runs the plan in the planning window instead.
+**In the window that wrote or approved the plan** (`/grill`, `/definitions`, plan mode), `approve the plan` (or `implement the plan`) runs nothing: it sets `status: approved` and ends with "Run /clear, then paste:" and the line `implement docs/changes/<slug>/plan.md`. Approving in plan mode does the same; a plan-mode plan that did not come from `/grill` is first saved as `docs/changes/<slug>/plan.md`. Run `/clear` (or open a new `claude` in the same folder) and paste the line. `implement here` runs the plan in the planning window instead.
 
 **In a fresh window**, only a plan with `status: approved` runs. A `draft` is refused with a pointer to `/grill`; a `done` or archived plan is refused. `implement the plan` with no path names the newest approved plan and waits for your yes.
 
@@ -244,9 +244,9 @@ Executors never commit. Under a "never commit" rule you run the commit block you
 
 Pasting `implement docs/changes/<slug>/plan.md` renames the session `I-NN exec: <plan title>`, with the plan's `card:` IDs joined by `+`. It replaces the grill title that `/clear` carries over.
 
-## /progress
+## /momentum
 
-Shows or hides the plan band, a strip above the prompt that follows the agents of the approved plan live. `/progress` toggles it, and so does the menu. The band keeps its state until another plan becomes active. `progressPanel: off` never draws it.
+Shows or hides the plan band, a strip above the prompt that follows the agents of the approved plan live. `/momentum` toggles it, and so does the menu. The band keeps its state until another plan becomes active. `progressPanel: off` never draws it.
 
 - **Shape.** At most 8 lines: a fixed header `principia · wave w/W · d/n done · r running`, then up to 7 list lines. With more than 7 list lines the header also shows ` · ↕ a–b/N`, the rows on screen out of the total.
 - **Rows.** Each row shows a state glyph, the task ID, the title, the model and the time.
@@ -254,7 +254,7 @@ Shows or hides the plan band, a strip above the prompt that follows the agents o
 - **Sub-line.** Under a running row, `└` shows its current tool call (`└ Edit view.tsx`); under a FAILED or BLOCKED row it shows the reason from the report's NOTES.
 - **Scrolling.** The wheel, or the scroll keys while the band is focused (ctrl+x tab), moves the window. A new alert snaps it to the top.
 - **Transcript.** A press on a row opens that agent's transcript in the main view.
-- **One list, not two.** In the terminal, while the band shows, Claude Code's own agent list under the prompt leaves out the plan's task agents, so each task is listed once, in the band. Other subagents keep their rows there, and hiding the band with `/progress` (or `progressPanel: off`) gives the task rows back. `/tasks` still lists every agent.
+- **One list, not two.** In the terminal, while the band shows, Claude Code's own agent list under the prompt leaves out the plan's task agents, so each task is listed once, in the band. Other subagents keep their rows there, and hiding the band with `/momentum` (or `progressPanel: off`) gives the task rows back. `/tasks` still lists every agent.
 - **Alerts.** `✗ FAILED`, `⚠ BLOCKED`, `⊘ killed`, `⚠ slow` and `↻ opus` mark a row.
 - **Toasts.** BLOCKED, FAILED, killed, a retry on Opus, and an agent running longer than `slowAgentMinutes`.
 - **Which plan.** The plan approved in this session (ExitPlanMode, or `docs/changes/<slug>/plan.md` written with `status: approved`); failing that, the newest `docs/changes/*/plan.md` with `status: approved`. A plan with no frontmatter counts by its first `Status:` line above the first `##` section (`Status: approved`, `**Status**: Approved (date)`).
@@ -269,7 +269,7 @@ Opens principia's menu, a pane with three tabs. The `◆ principia ▲` tab at t
 Each setting sits in its own bordered card, its options spread across it up to three per line, and the active tab shows as `‹Tab›`. A tab taller than the pane scrolls.
 
 - **The status row.** principia draws it under the prompt: model, folder and branch; the context bar, measured against the token count where auto-compact runs, so 100% means it compacts now (with auto-compact off, against the compaction window, as /context shows it); the 5h and 7d limit bars, each with the time to its reset; and, while a plan is active, `wave 2/3 · 4/7 done · 1 running`. While the plan band shows, the row leaves out the plan text. A pill shows the background tasks and runs `/tasks` when pressed. The row is always one line, with the pill and the `◆ principia` tab at its end: the engine gives this slot one row and cuts any second one off when a pane takes the room. As the terminal narrows the row drops, in order, the bars, the 7d reset, the 5h reset, the folder, the 7d figure, the branch, the 5h figure and the context; the model, the plan text, the pill and the tab stay, and the plan text is cut last.
-- **Progress tab.** The title and status of the active plan, and a button labelled "Show or hide the plan band" that runs `/progress`.
+- **Progress tab.** The title and status of the active plan, and a button labelled "Show or hide the plan band" that runs `/momentum`.
 - **General tab.** Chips for the model and the default permission mode (both through `/config`) and for the effort (through `/effort`). The current permission mode is shown read-only: shift+tab changes it. The Shift+Enter toggle adds or removes the entry `shift+enter → chat:newline` in the Chat context of `~/.claude/keybindings.json` and touches nothing else in that file. A note says what to use in a terminal that cannot send Shift+Enter: Ctrl+J, or `\` then Enter.
 - **Settings tab.** Chips for `executorModel`, `progressPanel` ("Plan progress"), `slowAgentMinutes` and `statusLine`. A change reloads principia.
 - **`statusLine`.** `on` (default) or `off`. With `off` the engine draws its own line.
@@ -277,13 +277,13 @@ Each setting sits in its own bordered card, its options spread across it up to t
 
 ---
 
-## /learning
+## /lectures
 
 A tutor that lasts across sessions. Independent of the spec-driven commands.
 
 ```
-/learning <topic>    # start or resume
-/learning            # list workspaces and pick one
+/lectures <topic>    # start or resume
+/lectures            # list workspaces and pick one
 ```
 
 - **Workspace:** the current folder if it has a `MISSION.md`; otherwise `~/Documentos/learning/<topic-slug>/`, created the first time. If a similar folder exists under another name, it asks whether to resume that one.
@@ -294,28 +294,28 @@ A tutor that lasts across sessions. Independent of the spec-driven commands.
 
 ---
 
-## /ideas
+## /propositions
 
 Keeps the project's idea backlog in `docs/BACKLOG.md`: one card per idea, in an [Obsidian Kanban](https://github.com/mgmeyers/obsidian-kanban) board with the columns Ideas, Planned, Done and Dropped. Without Obsidian it is a plain Markdown list. Format: `skills/ideas/BACKLOG-FORMAT.md`.
 
 ```
-/ideas show the card count in the status line
-/ideas                      # asks for your ideas first
-/ideas board                # the columns and their cards
-/ideas graph                # offline HTML graph, opened in the browser
-/ideas move I-04 done       # Planned needs a #plan/ (use /grill I-04)
-/ideas drop I-02 the status row is already full
-/ideas link I-11 needs I-10 the ship model
-/ideas unlink I-11 I-10
-/ideas release I-14
+/propositions show the card count in the status line
+/propositions                      # asks for your ideas first
+/propositions board                # the columns and their cards
+/propositions graph                # offline HTML graph, opened in the browser
+/propositions move I-04 done       # Planned needs a #plan/ (use /grill I-04)
+/propositions drop I-02 the status row is already full
+/propositions link I-11 needs I-10 the ship model
+/propositions unlink I-11 I-10
+/propositions release I-14
 ```
 
 - **Your ideas first:** each becomes an English card `- [ ] **I-NN** <title> #source/user #created/<date>`, shown to you before it is written. IDs are stable: the next is the highest + 1, never reused.
 - **Duplicates:** an idea already in Ideas or Planned gets no card; it is offered as a merge into that card. One already Done or Dropped is named, and reopened only if you say so.
 - **Then up to 5 suggestions**, read from the README, `docs/SPEC.md` and the Out of scope and Risks of earlier plans. Each has a `Source: path:line`, a line for and a line against. None is kept until you reply with its number (`2, 4`).
 - **Planning a card:** `/grill I-07` grills that card. Once the plan is written the card moves to Planned with `#plan/docs/changes/<slug>`; the plan's Closing moves it to Done. Free text in the SMALL or FEATURE lane adds a new card (`#source/user`) before the research; TRIVIAL free text adds none.
-- **Arrows and the gate:** `needs` blocks execution until the needed card is Done; `touches` is computed from plans' Files at approval; `/ideas board` prints Ready, Executing and Blocked; "implement the plan" first runs `backlog.sh start`; see `skills/ideas/BACKLOG-FORMAT.md`, Arrows.
-- **Graph:** `/ideas graph` writes `.git/principia/board.html` and opens it: columns by dependency depth (column 0 can start now), ○ ready, ▶ executing, ■ blocked, ✓ done, dotted `touches`; click a card to focus its upstream and downstream, hover for labels, "show Done" for Done cards. Every later board write regenerates it; press F5. Never committed.
+- **Arrows and the gate:** `needs` blocks execution until the needed card is Done; `touches` is computed from plans' Files at approval; `/propositions board` prints Ready, Executing and Blocked; "implement the plan" first runs `backlog.sh start`; see `skills/ideas/BACKLOG-FORMAT.md`, Arrows.
+- **Graph:** `/propositions graph` writes `.git/principia/board.html` and opens it: columns by dependency depth (column 0 can start now), ○ ready, ▶ executing, ■ blocked, ✓ done, dotted `touches`; click a card to focus its upstream and downstream, hover for labels, "show Done" for Done cards. Every later board write regenerates it; press F5. Never committed.
 - **Board subcommands** (`board`, `graph`, `move`, `drop`, `link`, `unlink`, `release`, first word only): a card is never deleted and a drop records its reason. Procedures: `skills/ideas/BOARD-OPS.md`.
 - **Checked after every write** by `skills/ideas/check-board.sh` (frontmatter, the four columns, the card line, unique IDs, `[x]` only in Done, `#plan/` on every Planned card). Tags use `/` so Obsidian reads them as tags.
 - **Ends with:** the cards added, merged, moved and dropped. The board is left uncommitted.

@@ -1,6 +1,6 @@
 # Principles library
 
-Suggestions for `/constitution`. Each `###` group is one multi-select question; recommended entries come first and carry "(Recommended)" in the option label.
+Suggestions for `/laws`. Each `###` group is one multi-select question; recommended entries come first and carry "(Recommended)" in the option label.
 Replace every `<…>` placeholder with the project's values. The texts are starting points: the user may reword them.
 
 ### Workflow

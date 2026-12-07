@@ -1,5 +1,5 @@
 ---
-name: constitution
+name: laws
 description: Writes or amends the project's constitution in AGENTS.md: numbered MUST/SHOULD principles with checks, a version line and the project's commands, plus a CLAUDE.md that imports it.
 disable-model-invocation: true
 argument-hint: "[adopt | amend <change>]"
@@ -50,9 +50,9 @@ An explicit `adopt` or `amend <change>` argument wins. Otherwise:
    - Rule: a C-NN principle. "Never/always/must" is MUST, other rules are SHOULD; confirm each with the user.
    - An existing definition of "trivial": the trivial principle (see CONSTITUTION-FORMAT, Principles principia parses).
    - Command: Commands. Description: Conventions. Claude-specific: `CLAUDE.md`.
-   - What the system does: it stays where it is; note it as "spec: for /specify adopt".
+   - What the system does: it stays where it is; note it as "spec: for /definitions adopt".
    - Rationale or history: a D-entry candidate.
-3. Write `docs/changes/constitution-adopt/mapping.md`, a table `| Source file:line | Text | Destination |`. Destination is one of `AGENTS.md C-NN`, `AGENTS.md Commands`, `AGENTS.md Conventions`, `CLAUDE.md`, `README.md`, `docs/DECISIONS.md D-NN`, `spec: for /specify adopt`, `dropped (user said yes)`. Every sentence of the source files has a row. Nothing is dropped without a yes. Write the proposal files beside it.
+3. Write `docs/changes/constitution-adopt/mapping.md`, a table `| Source file:line | Text | Destination |`. Destination is one of `AGENTS.md C-NN`, `AGENTS.md Commands`, `AGENTS.md Conventions`, `CLAUDE.md`, `README.md`, `docs/DECISIONS.md D-NN`, `spec: for /definitions adopt`, `dropped (user said yes)`. Every sentence of the source files has a row. Nothing is dropped without a yes. Write the proposal files beside it.
 4. Show `git diff --no-index AGENTS.md docs/changes/constitution-adopt/proposal/AGENTS.md`, the same for `CLAUDE.md`, and the mapping rows that are not 1:1.
 5. If the proposal is over 80 lines, propose moves to the README or the spec, never deletions.
 6. On approval, copy the proposal files into place, write the adoption D-entry (as in New step 4), then `mkdir -p docs/changes/archive && mv docs/changes/constitution-adopt docs/changes/archive/<today>-constitution-adopt`.
@@ -69,7 +69,7 @@ An explicit `adopt` or `amend <change>` argument wins. Otherwise:
 
 Commit per the git principle of the constitution just written (CONSTITUTION-FORMAT, Principles principia parses). Paths: `AGENTS.md`, `CLAUDE.md` (if changed), `docs/DECISIONS.md` and the archived folder. Message: `docs(constitution): adopt v1.0` or `docs(constitution): amend to vX.Y (C-NN)`.
 
-Then say the next step in one line: `/specify` for a project with no spec and little code, `/specify adopt` for one with code or an old spec. After an amend, name the open plans to re-check.
+Then say the next step in one line: `/definitions` for a project with no spec and little code, `/definitions adopt` for one with code or an old spec. After an amend, name the open plans to re-check.
 
 ## Anti-patterns
 

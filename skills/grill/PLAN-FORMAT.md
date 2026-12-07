@@ -88,7 +88,7 @@ Refs: <SDD: the ADDED/MODIFIED R-IDs this story covers>
 | C-05 | MUST | <one line> | pass |
 | C-06 | SHOULD | <one line> | deviation: <one-line justification> |
 
-<Only the principles this change touches. A failing MUST blocks the plan until `/constitution amend` or an exception the user grants (a D-entry with `Status: exception to C-NN`).>
+<Only the principles this change touches. A failing MUST blocks the plan until `/laws amend` or an exception the user grants (a D-entry with `Status: exception to C-NN`).>
 
 ## Spec delta
 

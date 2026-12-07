@@ -82,7 +82,7 @@ skill="$ROOT/skills/ideas/SKILL.md"
 if [ -f "$skill" ] \
   && [ "$(sed -n 1p "$skill")" = '---' ] \
   && [ "$(sed -n 6p "$skill")" = '---' ] \
-  && sed -n 2p "$skill" | grep -qE '^name: ideas$' \
+  && sed -n 2p "$skill" | grep -qE '^name: propositions$' \
   && sed -n 3p "$skill" | grep -qE '^description: .+' \
   && [ "$(sed -n 4p "$skill")" = 'disable-model-invocation: true' ] \
   && sed -n 5p "$skill" | grep -qE '^argument-hint: .+'; then
@@ -91,12 +91,12 @@ else
   bad S6.1 "skills/ideas/SKILL.md missing or its frontmatter is not name, description, disable-model-invocation, argument-hint"
 fi
 
-# S6.2: the always-loaded hook carries no /ideas or backlog text (no always-loaded tokens for /ideas).
+# S6.2: the always-loaded hook carries no /propositions or backlog text (no always-loaded tokens for /propositions).
 hook="${HOOK:-$ROOT/hooks/register.tsx}"
-if [ -f "$hook" ] && ! grep -qiE '/ideas|backlog' "$hook"; then
+if [ -f "$hook" ] && ! grep -qiE '/propositions|backlog' "$hook"; then
   ok S6.2
 else
-  bad S6.2 "hooks/register.tsx mentions /ideas or the backlog"
+  bad S6.2 "hooks/register.tsx mentions /propositions or the backlog"
 fi
 
 echo "$pass pass, $fail fail"

@@ -27,7 +27,7 @@ const SECTION_ID = 'principia:orchestration'
 
 const ORCHESTRATION = `# Orchestration (principia)
 Planning and execution run in separate windows.
-- In the window that wrote or approved a plan (/grill, /specify, ExitPlanMode), "approve the plan" or "implement the plan" executes nothing: set \`status: approved\` in the plan file, then end your reply with "Run /clear, then paste:" and \`implement docs/changes/<slug>/plan.md\` alone in a code block. "implement here" executes in that window instead.
+- In the window that wrote or approved a plan (/grill, /definitions, ExitPlanMode), "approve the plan" or "implement the plan" executes nothing: set \`status: approved\` in the plan file, then end your reply with "Run /clear, then paste:" and \`implement docs/changes/<slug>/plan.md\` alone in a code block. "implement here" executes in that window instead.
 - Execute only a plan whose status is \`approved\`. Refuse a \`draft\` (point to \`/grill I-NN\` or \`/grill <path>\`) and a \`done\` or archived plan, in one line. "implement the plan" with no path and no plan in this conversation: name the newest approved plan under docs/changes/ and wait for yes.
 When you execute, you are the orchestrator, not the implementer:
 - Run the plan's wave 0 first.
@@ -38,7 +38,7 @@ When you execute, you are the orchestrator, not the implementer:
 - Review each result against its acceptance criteria and re-run its verify command yourself; a report is not evidence. After 2 failed attempts at a task, run it again with \`model: "opus"\`.
 - Do only trivial edits, integration and the final verification yourself.
 - Finish with the plan's Closing section when it has one.
-If you are an executor subagent, ignore this section.`
+Executor subagents ignore this section.`
 
 const REMINDER =
   'principia: the plan is approved. Do not execute it in this window and dispatch nothing. ' +

@@ -1,5 +1,5 @@
 ---
-name: ideas
+name: propositions
 description: Writes the user's ideas for this project as English cards on docs/BACKLOG.md (an Obsidian Kanban board), merging duplicates, then suggests up to 5 different ideas grounded in the project's files, each with its source and a case against. Only the suggestions the user picks become cards. Dependency arrows (`needs`, `touches`) link cards, and the board shows what can start. Subcommands work the board: board, move, drop, link, unlink, release, and graph, an offline HTML view of the arrows.
 disable-model-invocation: true
 argument-hint: "[your ideas, one per line or ; separated] | board | graph | move I-NN <column> | drop I-NN <reason> | link I-NN needs|touches I-MM <label|files> | unlink I-NN I-MM | release I-NN"
@@ -15,7 +15,7 @@ The board is `<root>/docs/BACKLOG.md`, where `<root>` is the git root of the cur
 
 ## Rules
 
-- **One file.** Write only `<root>/docs/BACKLOG.md`. Read anything; edit nothing else. `/ideas graph` also writes its generated HTML (BOARD-OPS.md, graph); it is never committed.
+- **One file.** Write only `<root>/docs/BACKLOG.md`. Read anything; edit nothing else. `/propositions graph` also writes its generated HTML (BOARD-OPS.md, graph); it is never committed.
 - **The user's ideas are theirs.** Keep each idea's meaning and the user's key words. Shorten, never reinterpret, never improve, never praise. Split a line that holds two ideas; join two lines that say one.
 - **English cards.** Every card title is English, whatever language the user wrote in. Step 3 shows each English title before anything is written.
 - **Only new lines.** Applying an answer adds or moves only the lines it is about. No other line on the board changes.
@@ -81,7 +81,7 @@ Read nothing else for ideas. If none of these files exists, say so in one line, 
    ```
    Suggestions (none is kept until you pick it):
 
-   1. Warn in /ideas board when a Planned card's plan file is missing
+   1. Warn in /propositions board when a Planned card's plan file is missing
       Source: docs/changes/plan-review/plan.md:41
       For: a Planned card that points nowhere is caught before anyone grills it again.
       Against: adds a check for a case `check-board.sh` already rejects at write time.
@@ -107,4 +107,4 @@ Each `backlog.sh` call runs the check. If one exits 1, print its output and stop
 
 ## 7. Report
 
-One short message: the cards added, merged, moved and dropped (ID and title); the board's path; and that the board is left uncommitted. If the user wants to plan a card now, the next command is `/grill I-NN`; `/ideas board` shows the board.
+One short message: the cards added, merged, moved and dropped (ID and title); the board's path; and that the board is left uncommitted. If the user wants to plan a card now, the next command is `/grill I-NN`; `/propositions board` shows the board.

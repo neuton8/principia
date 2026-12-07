@@ -4,15 +4,15 @@
 
 | Symptom | Cause | What to do |
 | --- | --- | --- |
-| `/grill` runs in classic mode in a project that has a spec | SDD mode needs **both** a `## Constitution (v` line in `AGENTS.md` and `docs/SPEC.md` | Check with `grep -n '^## Constitution (v' AGENTS.md; ls docs/SPEC.md`. Run the missing command (`/constitution adopt` or `/specify`). |
-| After `/specify adopt`, no test cites an R-ID | Existing tests do not cite R-IDs yet | Run the tag-tests plan: `implement docs/changes/tag-tests/plan.md`. |
+| `/grill` runs in classic mode in a project that has a spec | SDD mode needs **both** a `## Constitution (v` line in `AGENTS.md` and `docs/SPEC.md` | Check with `grep -n '^## Constitution (v' AGENTS.md; ls docs/SPEC.md`. Run the missing command (`/laws adopt` or `/definitions`). |
+| After `/definitions adopt`, no test cites an R-ID | Existing tests do not cite R-IDs yet | Run the tag-tests plan: `implement docs/changes/tag-tests/plan.md`. |
 | The apply-delta task stops with BLOCKED: "Was line not found" | Another change edited the same requirement since the plan was written, or someone reworded the spec by hand | Read the current line in `docs/spec/<area>.md`. Ask Claude to update the plan's Was line (and the Now line if it still applies), then re-run the task. Never let it overwrite. |
 | An executor stops with BLOCKED and names an R-ID, an equation or a test | Its change would contradict the contract (drift) | Decide: the code is wrong (re-run the task with more detail) or the contract is wrong (revise the theory doc, or `/grill` a MODIFIED line). |
-| The plan is blocked by a MUST rule | The Constitution check failed | `/constitution amend …`, or grant an exception explicitly (recorded as a D-entry). See [Pipelines 8](./pipelines.md#8-a-plan-breaks-a-must-rule). |
+| The plan is blocked by a MUST rule | The Constitution check failed | `/laws amend …`, or grant an exception explicitly (recorded as a D-entry). See [Pipelines 8](./pipelines.md#8-a-plan-breaks-a-must-rule). |
 | "Re-run the Constitution check" before implementing | `AGENTS.md` was amended after the plan was written (its `constitution:` is older) | Let it re-run; if a MUST now fails, see the row above. |
-| Code cites a **Draft** theory doc | Equations came from `/specify adopt` or a revision and were never approved | `/grill approve docs/theory/<topic>.md`. See [Pipelines 15](./pipelines.md#15-approving-a-draft-theory-doc). |
+| Code cites a **Draft** theory doc | Equations came from `/definitions adopt` or a revision and were never approved | `/grill approve docs/theory/<topic>.md`. See [Pipelines 15](./pipelines.md#15-approving-a-draft-theory-doc). |
 | A theory doc stays Draft | A source backing an equation is only in the to-download file | Download the PDF into the papers folder with the name the doc gives, then continue the theory step. |
-| A constitution Check fails on prose, e.g. C-01 hits a Markdown line that starts with "pytest" | The Check's pattern is too broad | `/constitution amend` the Check: exclude the file with a pathspec (`':!docs/PLANNING_TEMPLATE.md'`) or tighten the pattern. |
+| A constitution Check fails on prose, e.g. C-01 hits a Markdown line that starts with "pytest" | The Check's pattern is too broad | `/laws amend` the Check: exclude the file with a pathspec (`':!docs/PLANNING_TEMPLATE.md'`) or tighten the pattern. |
 | A TRIVIAL edit turned out to change behaviour | The criteria were misjudged | Claude stops and moves it up to SMALL; the plan then adds a test. |
 | `/grill` proposed a lane you disagree with | — | Pick another lane in the dialog. A lighter lane than the criteria allow gets one warning, then your choice stands. Any time later: "make it FEATURE". |
 | `/grill` ran no web research | Web research was unchecked under Extras, or the request said "no extras" | Say "research it" during the interview; the State-of-the-art agent runs then. Next time, check Web research. |
@@ -20,8 +20,8 @@
 | `/grill` offers no `Parallel on <tool>` option for Tree of Thought | No external orchestrator (a tool for a non-Claude model) is available in the session | Choose Inline or Parallel on Claude subagents, or connect an orchestrator (an MCP server or CLI for another model) and name it in your reply. |
 | Leftover `tot/*` branches or worktrees | A Tree of Thought prototype run stopped before its cleanup or Closing | `git worktree list` and `git branch --list 'tot/*'`; then `git worktree remove <path>` and `git branch -D <branch>` for each one you no longer need. |
 | A change folder has `status: done` but sits outside `archive/` | Closing stopped before the archive step | `mkdir -p docs/changes/archive && mv docs/changes/<slug> docs/changes/archive/<date>-<slug>` and include it in the commit. |
-| `/specify split` refuses to start | `docs/SPEC.md` has uncommitted changes | Commit it first. |
-| `/specify` only prints a status | The spec already has R-IDs; requirements change only through `/grill` | `/grill <request>`, or `/specify split` if it is long. |
+| `/definitions split` refuses to start | `docs/SPEC.md` has uncommitted changes | Commit it first. |
+| `/definitions` only prints a status | The spec already has R-IDs; requirements change only through `/grill` | `/grill <request>`, or `/definitions split` if it is long. |
 | A command does not show up when Claude lists its skills | By design: every principia command has `disable-model-invocation: true` | Type it yourself; Claude can never start it. |
 | `principia:executor` is not offered as an agent type | The plugin was not reloaded, or failed to load | `/reload-plugins`, then `claude plugin list` (is `principia@principia` enabled?) and `claude plugin validate <plugin folder>`. Until fixed, Claude can use `general-purpose` agents with the model pinned and the executor rules pasted in. |
 | Wave 0 or the Closing stops with `principia is not loaded` | `PRINCIPIA_ROOT` is not set: the session started before principia 0.25.0 was loaded, or the plugin is disabled | `/reload-plugins`, or start a new session, then paste the `implement docs/changes/<slug>/plan.md` line again. Check `claude plugin list` (is `principia@principia` enabled?). |

@@ -1,6 +1,6 @@
 # Constitution format
 
-The constitution is the set of rules every agent follows in a project. It lives in the project's `AGENTS.md` (shared by Claude Code, Codex, Gemini CLI and Copilot); `CLAUDE.md` only imports it. `/constitution` writes it, `/grill` and `/specify` obey it, and an SDD plan's Closing runs its `Check:` lines.
+The constitution is the set of rules every agent follows in a project. It lives in the project's `AGENTS.md` (shared by Claude Code, Codex, Gemini CLI and Copilot); `CLAUDE.md` only imports it. `/laws` writes it, `/grill` and `/definitions` obey it, and an SDD plan's Closing runs its `Check:` lines.
 
 ## AGENTS.md template
 
@@ -32,7 +32,7 @@ What the system does: `docs/SPEC.md` (read the index, then only the areas you to
 
 - **Version line**: exactly `## Constitution (vMAJOR.MINOR, amended YYYY-MM-DD)`. `/grill` reads it with `grep -m1 -E '^## Constitution \(v[0-9]+\.[0-9]+, amended [0-9-]{10}\)' AGENTS.md`. A new constitution is `v1.0`; its "amended" date is the adoption date.
 - **Versioning**: MAJOR when a principle is removed or redefined; MINOR when one is added or reworded. Every amendment bumps the version, sets the date and gets a D-entry in `docs/DECISIONS.md`.
-- **One line per principle**: a bullet starting `- **C-NN MUST** ` or `- **C-NN SHOULD** `, then an imperative, checkable sentence. A MUST is never waived by a justification: breaking it takes `/constitution amend` or an exception the user grants, recorded as a D-entry (`Status: exception to C-NN`). A SHOULD may be broken with a one-line reason.
+- **One line per principle**: a bullet starting `- **C-NN MUST** ` or `- **C-NN SHOULD** `, then an imperative, checkable sentence. A MUST is never waived by a justification: breaking it takes `/laws amend` or an exception the user grants, recorded as a D-entry (`Status: exception to C-NN`). A SHOULD may be broken with a one-line reason.
 - **Check** (optional): one indented sub-bullet, `  - Check: \`<command>\``. It is read-only (never writes, installs or touches the network), runs from the git root and exits 0 when the principle holds. A principle with no mechanical test has no Check line.
 - **C-IDs are never reused**. A removed principle's line is deleted and the removal is recorded in its D-entry.
 - **Budget**: AGENTS.md stays at 80 lines or fewer. History never goes in AGENTS.md: it goes to D-entries.

@@ -1,5 +1,5 @@
 ---
-name: learning
+name: lectures
 description: A tutor that lasts across sessions. Creates or resumes a learning workspace for a topic and teaches it through short interactive lessons grounded in a mission.
 disable-model-invocation: true
 argument-hint: "<what you want to learn>"

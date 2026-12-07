@@ -268,13 +268,13 @@ test('statusline: S10.1 with the band up the row does not repeat the plan text',
   await ui.unmount()
 })
 
-test('statusline: S10.2 after /progress the row shows the plan text', async ($, on) => {
+test('statusline: S10.2 after /momentum the row shows the plan text', async ($, on) => {
   setup(on)
   await start($)
   await approvePlan($)
   await $.agent.spawn(T1)
   await $.command.run({
-    command: 'progress',
+    command: 'momentum',
     args: '',
     origin: { kind: 'composer' },
     presentation: { isFullscreen: false, columns: 160 },

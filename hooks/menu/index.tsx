@@ -99,7 +99,7 @@ async function act($: Dollar, a: MenuAction): Promise<void> {
     if (a.kind === 'tab') {
       await update($, menuTab, () => a.tab)
     } else if (a.kind === 'progress') {
-      await $.command.run({ command: 'progress' })
+      await $.command.run({ command: 'momentum' })
     } else if (a.kind === 'config') {
       const r = await $.config.set({ key: a.key, value: a.value })
       if ('deny' in r && r.deny) $.ui.toast(`principia: ${r.deny}`)

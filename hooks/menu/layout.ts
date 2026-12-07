@@ -19,7 +19,7 @@ import type { Segment } from '../progress/layout'
 /** What pressing a chip does; the view maps each kind to a `$` call. */
 export type MenuAction =
   | { kind: 'tab'; tab: MenuTab }
-  | { kind: 'progress' } // run /progress (show or hide the plan band)
+  | { kind: 'progress' } // run /momentum (show or hide the plan band)
   | { kind: 'config'; key: string; value: string } // $.config.set
   | { kind: 'effort'; value: string } // /effort <value>
   | { kind: 'newline'; on: boolean } // keybindings.json

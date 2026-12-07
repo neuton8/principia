@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# S6.2: the hook guard reports a hook that mentions /ideas or the backlog.
+# S6.2: the hook guard reports a hook that mentions /propositions or the backlog.
 set -u
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -38,10 +38,10 @@ case_hook() {
 
 case_hook S6.2a "$HOOK_SRC" "ok S6.2"
 
-want_bad="FAIL S6.2: hooks/register.tsx mentions /ideas or the backlog"
+want_bad="FAIL S6.2: hooks/register.tsx mentions /propositions or the backlog"
 
 cp "$HOOK_SRC" "$tmp/b.tsx"
-echo '// see /ideas' >> "$tmp/b.tsx"
+echo '// see /propositions' >> "$tmp/b.tsx"
 case_hook S6.2b "$tmp/b.tsx" "$want_bad"
 
 cp "$HOOK_SRC" "$tmp/c.tsx"

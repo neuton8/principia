@@ -42,7 +42,7 @@ test('momentOf', () => {
   expect(momentOf('approve the plan')).toBeNull()
   expect(momentOf('implement here')).toBeNull()
   expect(momentOf('please implement docs/changes/x/plan.md now')).toBeNull()
-  expect(momentOf('/principia:ideas I-18')).toBeNull()
+  expect(momentOf('/principia:propositions I-18')).toBeNull()
   expect(momentOf('yes')).toBeNull()
 })
 
