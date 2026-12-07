@@ -1,6 +1,6 @@
 # SDD mode
 
-`/grill` reads this file in full in an SDD project, together with `../specify/SPEC-FORMAT.md`; in classic mode it reads only `## Lanes`, minus the delta and the constitution. Paths are relative to this skill's base directory.
+`/grill` reads this file in full in an SDD project, together with `../definitions/SPEC-FORMAT.md`; in classic mode it reads only `## Lanes`, minus the delta and the constitution. Paths are relative to this skill's base directory.
 It adds to `SKILL.md` and overrides it where they differ.
 
 ## Detect
@@ -49,10 +49,10 @@ Lanes upgrade at any point: say so in one line and keep what is settled. They ne
 
 ## Writing the delta
 
-The delta follows `../specify/SPEC-FORMAT.md` (Requirement lines, IDs, Changing the spec) and sits in the plan's `## Spec delta` (`./PLAN-FORMAT.md`).
+The delta follows `../definitions/SPEC-FORMAT.md` (Requirement lines, IDs, Changing the spec) and sits in the plan's `## Spec delta` (`./PLAN-FORMAT.md`).
 
-- Take each new R-ID, D-ID and C-ID with `bash ../specify/ids.sh take <kind> <count> <slug>` when you write the delta (`../specify/SPEC-FORMAT.md`, IDs); the ledger reserves them at once, for every chat and worktree. In plan mode this is allowed: say in one line that it writes only under `.git/principia/`. If the harness refuses it, write `R-<PFX>-new<n>` / `D-new<n>` placeholders and run `take` right after approval, before writing `docs/changes/<slug>/`.
-- Each line states behaviour only. The reason goes into the plan's `## Decision records` when it meets the three criteria of `../specify/DECISIONS-FORMAT.md`, otherwise nowhere. Equations go to the theory doc and the line cites them.
+- Take each new R-ID, D-ID and C-ID with `bash ../definitions/ids.sh take <kind> <count> <slug>` when you write the delta (`../definitions/SPEC-FORMAT.md`, IDs); the ledger reserves them at once, for every chat and worktree. In plan mode this is allowed: say in one line that it writes only under `.git/principia/`. If the harness refuses it, write `R-<PFX>-new<n>` / `D-new<n>` placeholders and run `take` right after approval, before writing `docs/changes/<slug>/`.
+- Each line states behaviour only. The reason goes into the plan's `## Decision records` when it meets the three criteria of `../definitions/DECISIONS-FORMAT.md`, otherwise nowhere. Equations go to the theory doc and the line cites them.
 - A `[NEEDS CLARIFICATION]` marker in a touched area becomes an interview question; the delta replaces it (MODIFIED) with the answer.
 - Every REMOVED line has its Reason, Migration and Record (a D-entry).
 - A new or changed glossary term goes under "Index and glossary".

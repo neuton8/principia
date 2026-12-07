@@ -124,7 +124,7 @@ A computed value cites its equation exactly as `docs/theory/<topic>.md eq. (n)`:
 | `C-NN` | a constitution rule | `C-03` |
 
 - Stable and never reused. A removed requirement's ID goes to its area's `Retired:` line.
-- New IDs come from `skills/specify/ids.sh take`, which holds a lock and records each ID in `.git/principia/ids.log`, so chats in one folder, in plan mode or in other worktrees never take the same one. Abandoned IDs leave gaps. `ids.sh check` reports any ID defined twice; it runs at wave 0 and at Closing.
+- New IDs come from `skills/definitions/ids.sh take`, which holds a lock and records each ID in `.git/principia/ids.log`, so chats in one folder, in plan mode or in other worktrees never take the same one. Abandoned IDs leave gaps. `ids.sh check` reports any ID defined twice; it runs at wave 0 and at Closing.
 - Tests cite R-IDs in their docstrings, which ties each test to the requirement it checks.
 
 ## Decisions

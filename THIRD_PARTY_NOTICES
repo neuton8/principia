@@ -3,7 +3,7 @@ Third-party notices
 skills/lectures/ (SKILL.md, MISSION-FORMAT.md, LEARNING-RECORD-FORMAT.md,
 RESOURCES-FORMAT.md, GLOSSARY-FORMAT.md) is adapted from the `teach` skill,
 the design-tree procedure in skills/grill/SKILL.md from the `grilling` skill,
-the decision-record criteria in skills/specify/DECISIONS-FORMAT.md from the
+the decision-record criteria in skills/definitions/DECISIONS-FORMAT.md from the
 `domain-modeling` skill, all in https://github.com/mattpocock/skills, under the
 following license:
 

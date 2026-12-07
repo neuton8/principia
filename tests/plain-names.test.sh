@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# I-24, I-21: only commands carry Newton's names; the /lectures and /laws skills live in folders named after their commands, and the rule is written down.
+# I-24, I-21, I-22: only commands carry Newton's names; the /lectures, /laws and /definitions skills live in folders named after their commands, and the rule is written down.
 # Usage: bash tests/plain-names.test.sh
 # Exit codes: 0 all cases pass, 1 at least one case fails.
 set -u
@@ -165,7 +165,7 @@ else
 fi
 
 # L6: every link into the laws folder reaches a file, and there are at least five.
-refs="$( { grep -ohE '\.\./laws/[A-Za-z0-9_.-]+' "$ROOT"/skills/grill/*.md "$ROOT/skills/specify/SKILL.md" 2>/dev/null | sed 's|^\.\./|skills/|'
+refs="$( { grep -ohE '\.\./laws/[A-Za-z0-9_.-]+' "$ROOT"/skills/grill/*.md "$ROOT/skills/definitions/SKILL.md" 2>/dev/null | sed 's|^\.\./|skills/|'
            grep -ohE 'skills/laws/[A-Za-z0-9_.-]+' "$ROOT/docs/wiki/concepts.md" 2>/dev/null; } )"
 if [ -n "$refs" ]; then
   count="$(printf '%s\n' "$refs" | wc -l)"
@@ -181,6 +181,81 @@ if [ "$count" -ge 5 ] && [ -z "$absent" ]; then
   ok L6
 else
   bad L6 "$count occurrences (want at least 5); missing files:$absent"
+fi
+
+# D1: the skill file in skills/definitions/ declares the name definitions on its second line.
+got="$(sed -n 2p "$ROOT/skills/definitions/SKILL.md" 2>/dev/null)"
+if [ "$got" = "name: definitions" ]; then
+  ok D1
+else
+  bad D1 "line 2 of skills/definitions/SKILL.md is '$got', want 'name: definitions'"
+fi
+
+# D2: the skills/specify folder is gone, as a folder or as a link.
+if [ ! -e "$ROOT/skills/specify" ] && [ ! -L "$ROOT/skills/specify" ]; then
+  ok D2
+else
+  bad D2 "skills/specify still exists"
+fi
+
+# D3: skills/definitions/ holds exactly the four files, and ids.sh is executable.
+got="$(ls -1 "$ROOT/skills/definitions" 2>/dev/null | sort | tr '\n' ' ')"
+want="DECISIONS-FORMAT.md SKILL.md SPEC-FORMAT.md ids.sh "
+if [ "$got" != "$want" ]; then
+  bad D3 "skills/definitions holds [$got], want [$want]"
+elif [ ! -x "$ROOT/skills/definitions/ids.sh" ]; then
+  bad D3 "skills/definitions/ids.sh is not executable"
+else
+  ok D3
+fi
+
+# D4: the vocabulary the move must keep is still there (the change-file kinds and the plan's spec delta heading).
+missing=""
+if ! grep -qF -- 'constitution-*|specify-adopt) ;;' "$ROOT/skills/grill/changes.sh" 2>/dev/null; then
+  missing="$missing [constitution-*|specify-adopt) ;; in skills/grill/changes.sh]"
+fi
+if ! grep -qF -- "sits in the plan's \`## Spec delta\`" "$ROOT/skills/grill/SDD.md" 2>/dev/null; then
+  missing="$missing [sits in the plan's \`## Spec delta\` in skills/grill/SDD.md]"
+fi
+if [ -z "$missing" ]; then
+  ok D4
+else
+  bad D4 "lacks:$missing"
+fi
+
+# D5: no tracked text file still names the skills/specify folder or links into ../specify/ (change records and the backlog excepted).
+hits=""
+while IFS= read -r p; do
+  f="$ROOT/$p"
+  [ -f "$f" ] || continue
+  grep -Iq . "$f" 2>/dev/null || continue
+  h="$(grep -nE 'skills/specify|\.\./specify/' "$f" | sed "s|^|$p:|")"
+  [ -n "$h" ] && hits="$hits$h"$'\n'
+done < <(git -C "$ROOT" ls-files | grep -vE '^docs/changes/|^docs/BACKLOG\.md$|^tests/plain-names\.test\.sh$|^tests/command-names\.test\.sh$')
+hits="${hits%$'\n'}"
+if [ -z "$hits" ]; then
+  ok D5
+else
+  n="$(printf '%s\n' "$hits" | wc -l)"
+  bad D5 "$n hits naming the old folder: $(printf '%s\n' "$hits" | head -n 10 | tr '\n' '|')"
+fi
+
+# D6: every link into the definitions folder reaches a file, and there are at least 17.
+refs="$(grep -ohE '(\.\./|skills/)definitions/[A-Za-z0-9_.-]+' "$ROOT"/skills/grill/*.md "$ROOT/skills/laws/SKILL.md" "$ROOT/docs/wiki/concepts.md" "$ROOT/THIRD_PARTY_NOTICES" 2>/dev/null | sed 's|^\.\./|skills/|')"
+if [ -n "$refs" ]; then
+  count="$(printf '%s\n' "$refs" | wc -l)"
+else
+  count=0
+fi
+absent=""
+while IFS= read -r r; do
+  [ -n "$r" ] || continue
+  [ -f "$ROOT/$r" ] || absent="$absent $r"
+done < <(printf '%s\n' "$refs" | sort -u)
+if [ "$count" -ge 17 ] && [ -z "$absent" ]; then
+  ok D6
+else
+  bad D6 "$count occurrences (want at least 17); missing files:$absent"
 fi
 
 echo "$pass pass, $fail fail"

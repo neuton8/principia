@@ -5,7 +5,7 @@ export LC_ALL=C
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CH="$ROOT/skills/grill/changes.sh"
-IDS="$ROOT/skills/specify/ids.sh"
+IDS="$ROOT/skills/definitions/ids.sh"
 
 pass=0
 fail=0

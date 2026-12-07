@@ -4,7 +4,7 @@ set -u
 export LC_ALL=C
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-IDS="$ROOT/skills/specify/ids.sh"
+IDS="$ROOT/skills/definitions/ids.sh"
 TODAY="$(date +%F)"
 
 pass=0

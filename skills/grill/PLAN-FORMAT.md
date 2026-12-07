@@ -104,11 +104,11 @@ Area: ACF (`docs/spec/acf.md`)
 ### Index and glossary
 - none
 
-<Line rules, ID allocation and how the delta is applied: `../specify/SPEC-FORMAT.md`. One `Area:` block per touched area; an empty subsection reads `none`.>
+<Line rules, ID allocation and how the delta is applied: `../definitions/SPEC-FORMAT.md`. One `Area:` block per touched area; an empty subsection reads `none`.>
 
 ## Decision records
 
-<The full text of each D-entry, with its allocated ID, in the format of `../specify/DECISIONS-FORMAT.md`. Or: "None: no decision met all three criteria.">
+<The full text of each D-entry, with its allocated ID, in the format of `../definitions/DECISIONS-FORMAT.md`. Or: "None: no decision met all three criteria.">
 
 ## Theory
 
@@ -182,7 +182,7 @@ Monte Carlo:
 1. Spec applied: `grep -c '^- \*\*R-ACF-07\*\*' docs/spec/acf.md` → 1; `grep -cF 'THE SYSTEM SHALL use the biased autocovariance estimator of docs/theory/acf.md eq. (2).' docs/spec/acf.md` → 1; `grep -c '^Retired:.*R-ACF-05' docs/spec/acf.md` → 1.
 2. Delta coverage: `grep -rnwE 'R-ACF-07|R-ACF-03' tests` → at least one hit per ID; `grep -rnw 'R-ACF-05' tests` → no hit (no test cites a REMOVED ID); then the constitution's Test command (`uv run pytest`) passes.
 3. Frozen tests unchanged: `grep '^sha256: ' docs/changes/acf-biased/red.md | sed 's/^sha256: //' | sha256sum -c --quiet` → exit 0, no output. Then the manual checklist of `## Final verification`: the user answers ok on every line.
-4. Decision records present: `grep -c '^## D-14:' docs/DECISIONS.md` → 1; then `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/specify/ids.sh" check` → exit 0, no output.
+4. Decision records present: `grep -c '^## D-14:' docs/DECISIONS.md` → 1; then `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/definitions/ids.sh" check` → exit 0, no output.
 5. Constitution checks: for each `- Check: `<cmd>`` line under a principle in AGENTS.md, run `<cmd>` from the git root. Every one exits 0 → go on; no Check line → print "no Check lines" and go on. A non-zero exit stops the Closing: report the principle's C-NN, the command and its output, and leave the plan open.
 6. Set `status: done` in this file, then `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" check acf-biased` → exit 0, no output; then `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" archive acf-biased`, which moves `docs/changes/acf-biased` and, when it exists, `prototypes/acf-biased` to `docs/changes/archive/YYYY-MM-DD-acf-biased` and `prototypes/archive/YYYY-MM-DD-acf-biased` and rewrites the plan's links.
 7. Commit per C-03 (the constitution's git principle): post the block of `## Commit` for the user, or run it when the constitution lets agents commit.
@@ -276,7 +276,7 @@ sha256: <hash>  <path of a test file, relative to the git root>
 - **Closing.** A step right before the commit: `<backlog> move <id> done docs/changes/archive/YYYY-MM-DD-<slug>` for each card (the archive path always, since Closing archives in every mode); this also removes `#executing/`. Check: `awk '/^## /{c=$0} /\*\*I-NN\*\*/{print c}' docs/BACKLOG.md` → `## Done`. `## Commit` lists `docs/BACKLOG.md`.
 - **Abandoned plan.** A plan abandoned mid-execution: `<backlog> release <cards>`.
 
-**ID check (SDD mode).** The first row of `## Execution waves` is `| 0 | none | `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/specify/ids.sh" check` exits 0; on exit 1 print its output, dispatch nothing, and ask the user to renumber this plan's IDs |`. With a backlog card, both commands go in that one row: `backlog.sh start` first, then `ids.sh check`.
+**ID check (SDD mode).** The first row of `## Execution waves` is `| 0 | none | `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/definitions/ids.sh" check` exits 0; on exit 1 print its output, dispatch nothing, and ask the user to renumber this plan's IDs |`. With a backlog card, both commands go in that one row: `backlog.sh start` first, then `ids.sh check`.
 
 **Prototype worktrees.** When the change's `tree.md` lists a `tot/<slug>/<letter>` worktree under `## Prototypes`, `## Closing` gets a step right before the commit: for each one still in `git worktree list`, `git worktree remove <path>` and `git branch -D tot/<slug>/<letter>`; then `git branch --list 'tot/<slug>/*'` → no output.
 

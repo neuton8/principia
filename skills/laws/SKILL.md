@@ -7,7 +7,7 @@ argument-hint: "[adopt | amend <change>]"
 
 The user wants to set up or change the project's constitution: `$ARGUMENTS`.
 
-Before anything else, read `./CONSTITUTION-FORMAT.md`, `./PRINCIPLES.md` and `../specify/DECISIONS-FORMAT.md` (relative to this skill's base directory). They hold the templates, the rules, the versioning, the principles library and the D-entry format. Point to them; never copy them into the project's files wholesale.
+Before anything else, read `./CONSTITUTION-FORMAT.md`, `./PRINCIPLES.md` and `../definitions/DECISIONS-FORMAT.md` (relative to this skill's base directory). They hold the templates, the rules, the versioning, the principles library and the D-entry format. Point to them; never copy them into the project's files wholesale.
 
 Talk to the user in the language they write in. Write every file in English. Ask one question at a time, each with your recommended answer, worded so that "yes" accepts it.
 
@@ -40,7 +40,7 @@ An explicit `adopt` or `amend <change>` argument wins. Otherwise:
 4. **Write.** On approval, copy into place:
    - `AGENTS.md` with `## Constitution (v1.0, amended <today>)`.
    - `CLAUDE.md` only if it is missing (from the template) or does not import `@AGENTS.md` (then add `@AGENTS.md` as its first line and keep the rest).
-   - `docs/DECISIONS.md` from the layout of `../specify/DECISIONS-FORMAT.md` if absent, with the entry `D-NN: Adopt constitution v1.0 (<today>)`, `Status: accepted`, `Refs: AGENTS.md` and 1-3 sentences on why these principles. NN is 01 in a new file, otherwise the ID printed by `bash ../specify/ids.sh take D 1 constitution-adopt`.
+   - `docs/DECISIONS.md` from the layout of `../definitions/DECISIONS-FORMAT.md` if absent, with the entry `D-NN: Adopt constitution v1.0 (<today>)`, `Status: accepted`, `Refs: AGENTS.md` and 1-3 sentences on why these principles. NN is 01 in a new file, otherwise the ID printed by `bash ../definitions/ids.sh take D 1 constitution-adopt`.
    - Archive the folder as in Adopt step 6.
 
 ## Adopt
@@ -59,7 +59,7 @@ An explicit `adopt` or `amend <change>` argument wins. Otherwise:
 
 ## Amend
 
-1. The change comes from the argument after `amend`; ask if it is empty. Read `AGENTS.md` and `docs/DECISIONS.md`. Draft the change and compute the bump per CONSTITUTION-FORMAT: MAJOR when a principle is removed or redefined, MINOR when one is added or reworded. A new principle takes the C-ID printed by `bash ../specify/ids.sh take C 1 constitution-amend`; never reuse one.
+1. The change comes from the argument after `amend`; ask if it is empty. Read `AGENTS.md` and `docs/DECISIONS.md`. Draft the change and compute the bump per CONSTITUTION-FORMAT: MAJOR when a principle is removed or redefined, MINOR when one is added or reworded. A new principle takes the C-ID printed by `bash ../definitions/ids.sh take C 1 constitution-amend`; never reuse one.
 2. Write the proposal to `docs/changes/constitution-amend/proposal/AGENTS.md` and show `git diff --no-index AGENTS.md docs/changes/constitution-amend/proposal/AGENTS.md`.
 3. Write the D-entry: `Status: amends C-NN (vA → vB)`, and say why.
 4. Find open plans with `grep -H '^constitution:' docs/changes/*/plan.md 2>/dev/null`. List those whose version is older than the new one: their Constitution check must be re-run before they are implemented.
