@@ -83,7 +83,7 @@ check_name() {
   fi
 }
 check_name S1.1 skills/ideas/SKILL.md 'name: propositions'
-check_name S1.2 skills/constitution/SKILL.md 'name: laws'
+check_name S1.2 skills/laws/SKILL.md 'name: laws'
 check_name S1.3 skills/specify/SKILL.md 'name: definitions'
 check_name S1.4 skills/lectures/SKILL.md 'name: lectures'
 

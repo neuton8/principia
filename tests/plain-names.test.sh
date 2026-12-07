@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# I-24: only commands carry Newton's names; the /lectures skill lives in skills/lectures/ and the rule is written down.
+# I-24, I-21: only commands carry Newton's names; the /lectures and /laws skills live in folders named after their commands, and the rule is written down.
 # Usage: bash tests/plain-names.test.sh
 # Exit codes: 0 all cases pass, 1 at least one case fails.
 set -u
@@ -108,6 +108,79 @@ if [ "$n" = "1" ]; then
   ok C8
 else
   bad C8 "docs/wiki/concepts.md '## The names' has the sentence ${n:-0} times, want 1"
+fi
+
+# L1: the laws skill's second line names the command.
+got="$(sed -n 2p "$ROOT/skills/laws/SKILL.md" 2>/dev/null)"
+if [ "$got" = "name: laws" ]; then
+  ok L1
+else
+  bad L1 "line 2 of skills/laws/SKILL.md is '$got', want 'name: laws'"
+fi
+
+# L2: the old folder is gone.
+if [ ! -e "$ROOT/skills/constitution" ]; then
+  ok L2
+else
+  bad L2 "skills/constitution still exists"
+fi
+
+# L3: the new folder holds exactly the three files.
+want="CONSTITUTION-FORMAT.md PRINCIPLES.md SKILL.md "
+got="$(ls -1 "$ROOT/skills/laws" 2>/dev/null | sort | tr '\n' ' ')"
+if [ "$got" = "$want" ]; then
+  ok L3
+else
+  bad L3 "skills/laws holds '$got', want '$want'"
+fi
+
+# L4: the grill's SDD.md keeps the vocabulary the move must not rename.
+missing=""
+for lit in "grep -qE '^## Constitution \(v' AGENTS.md" '`constitution:` field'; do
+  if ! grep -qF -- "$lit" "$ROOT/skills/grill/SDD.md" 2>/dev/null; then
+    missing="$missing [$lit]"
+  fi
+done
+if [ -z "$missing" ]; then
+  ok L4
+else
+  bad L4 "skills/grill/SDD.md lacks:$missing"
+fi
+
+# L5: no tracked text file still names skills/constitution or ../constitution/ (change records and the backlog excepted).
+hits=""
+while IFS= read -r p; do
+  f="$ROOT/$p"
+  [ -f "$f" ] || continue
+  grep -Iq . "$f" 2>/dev/null || continue
+  h="$(grep -nE 'skills/constitution|\.\./constitution/' "$f" | sed "s|^|$p:|")"
+  [ -n "$h" ] && hits="$hits$h"$'\n'
+done < <(git -C "$ROOT" ls-files | grep -vE '^docs/changes/|^docs/BACKLOG\.md$|^tests/plain-names\.test\.sh$')
+hits="${hits%$'\n'}"
+if [ -z "$hits" ]; then
+  ok L5
+else
+  n="$(printf '%s\n' "$hits" | wc -l)"
+  bad L5 "$n hits naming the old folder: $(printf '%s\n' "$hits" | head -n 10 | tr '\n' '|')"
+fi
+
+# L6: every link into the laws folder reaches a file, and there are at least five.
+refs="$( { grep -ohE '\.\./laws/[A-Za-z0-9_.-]+' "$ROOT"/skills/grill/*.md "$ROOT/skills/specify/SKILL.md" 2>/dev/null | sed 's|^\.\./|skills/|'
+           grep -ohE 'skills/laws/[A-Za-z0-9_.-]+' "$ROOT/docs/wiki/concepts.md" 2>/dev/null; } )"
+if [ -n "$refs" ]; then
+  count="$(printf '%s\n' "$refs" | wc -l)"
+else
+  count=0
+fi
+absent=""
+while IFS= read -r r; do
+  [ -n "$r" ] || continue
+  [ -f "$ROOT/$r" ] || absent="$absent $r"
+done < <(printf '%s\n' "$refs" | sort -u)
+if [ "$count" -ge 5 ] && [ -z "$absent" ]; then
+  ok L6
+else
+  bad L6 "$count occurrences (want at least 5); missing files:$absent"
 fi
 
 echo "$pass pass, $fail fail"

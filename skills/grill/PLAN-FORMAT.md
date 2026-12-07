@@ -280,7 +280,7 @@ sha256: <hash>  <path of a test file, relative to the git root>
 
 **Prototype worktrees.** When the change's `tree.md` lists a `tot/<slug>/<letter>` worktree under `## Prototypes`, `## Closing` gets a step right before the commit: for each one still in `git worktree list`, `git worktree remove <path>` and `git branch -D tot/<slug>/<letter>`; then `git branch --list 'tot/<slug>/*'` → no output.
 
-In classic mode the commit policy comes from the project's AGENTS.md/CLAUDE.md, or by default the commit block described in `../constitution/CONSTITUTION-FORMAT.md` (Principles principia parses).
+In classic mode the commit policy comes from the project's AGENTS.md/CLAUDE.md, or by default the commit block described in `../laws/CONSTITUTION-FORMAT.md` (Principles principia parses).
 
 ## Rules for the tasks
 

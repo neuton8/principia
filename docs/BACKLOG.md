@@ -16,10 +16,6 @@ kanban-plugin: board
 - [ ] **I-14** Define every term inside the lesson before using it #source/user #created/2026-12-01
     Pointers like "notes §7.6" are not definitions; flag steps that rely on material not yet taught
     needs I-24: the skill's folder
-- [ ] **I-21** Rename the constitution vocabulary to Laws #source/user #created/2026-12-07
-    The AGENTS.md section and its detect line, CONSTITUTION-FORMAT.md, the constitution check, the plans' constitution: field
-    needs I-10: the command names and the Newton naming map
-    needs I-24: the plain-English naming rule
 - [ ] **I-22** Rename the spec vocabulary to Definitions #source/user #created/2026-12-07
     docs/SPEC.md, SPEC-FORMAT.md, the spec delta, the living spec
     needs I-10: the command names and the Newton naming map
@@ -59,6 +55,10 @@ kanban-plugin: board
     The mission, the learning record and the other files of /learning
     needs I-10: the command names and the Newton naming map
 - [x] **I-26** Keep plan folders from crowding docs/changes and from landing in stray folders #source/user #created/2026-12-07 #plan/docs/changes/archive/2026-12-07-change-layout
+- [x] **I-21** Rename the constitution vocabulary to Laws #source/user #created/2026-12-07 #plan/docs/changes/archive/2026-12-07-laws-vocabulary
+    The AGENTS.md section and its detect line, CONSTITUTION-FORMAT.md, the constitution check, the plans' constitution: field
+    needs I-10: the command names and the Newton naming map
+    needs I-24: the plain-English naming rule
 
 ## Dropped
 

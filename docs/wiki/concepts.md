@@ -90,7 +90,7 @@ The project's `AGENTS.md`, written as numbered rules. It covers the process, not
 | Layers | Match the generation (SHOULD) · Never retrofit legacy (SHOULD) |
 | Language and docs | ★ English only (MUST) · Sourced claims (SHOULD) |
 
-Full texts, Checks and the reason for each: `skills/constitution/PRINCIPLES.md`.
+Full texts, Checks and the reason for each: `skills/laws/PRINCIPLES.md`.
 
 ## The spec
 

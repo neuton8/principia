@@ -15,7 +15,7 @@ Run from `<root>`: `grep -qE '^## Constitution \(v' AGENTS.md && test -f docs/SP
 
 In this order, and nothing else:
 
-1. The Constitution and Commands sections of `AGENTS.md`. Note its version (for the plan's `constitution:` field) and whether it has the git, theory and trivial principles of `../constitution/CONSTITUTION-FORMAT.md`.
+1. The Constitution and Commands sections of `AGENTS.md`. Note its version (for the plan's `constitution:` field) and whether it has the git, theory and trivial principles of `../laws/CONSTITUTION-FORMAT.md`.
 2. The `docs/SPEC.md` index: Purpose, Glossary, Constraints, Areas table.
 3. The area files the request touches, chosen from the Areas table (in single-file mode, those `## Area:` sections).
 4. The D-entries that reference the touched IDs: `grep -nE 'Refs:.*R-<PFX>-' docs/DECISIONS.md` per touched prefix, plus the `## Open` bullets for those areas.

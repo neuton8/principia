@@ -9,7 +9,7 @@ The user wants a spec for the project: `$ARGUMENTS`. If that is empty and the mo
 
 Before anything else, read [SPEC-FORMAT.md](./SPEC-FORMAT.md) and [DECISIONS-FORMAT.md](./DECISIONS-FORMAT.md) (relative to this skill's base directory). Never copy their templates here or into your answers from memory: follow them.
 
-If `AGENTS.md` has no `## Constitution (v` line, say in one line that `/laws` comes first in the SDD flow, and continue. Commits then use the default commit block of [CONSTITUTION-FORMAT.md](../constitution/CONSTITUTION-FORMAT.md) (git principle).
+If `AGENTS.md` has no `## Constitution (v` line, say in one line that `/laws` comes first in the SDD flow, and continue. Commits then use the default commit block of [CONSTITUTION-FORMAT.md](../laws/CONSTITUTION-FORMAT.md) (git principle).
 
 Talk to the user in the language they write in. Write every file in English.
 
