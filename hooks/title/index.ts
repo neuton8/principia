@@ -1,6 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, On, PluginOptions } from 'claude-code'
 
+import { projectRoot } from '../root'
 import { addedCardOf, cardTitleOf, formatTitle, momentOf, planCardsOf } from './model'
 
 // Declared here, not imported: the engine's scan accepts only a state reference written in this file.
@@ -10,7 +11,7 @@ const pending = atom({ plugin: 'principia', key: 'titlePending' } as const, null
 /** True between a free-text /grill and its first card. */
 const grillOpen = atom({ plugin: 'principia', key: 'titleGrill' } as const, false, { shape: 'title-grill-1' })
 
-/** The first file `rel` names, looking in `cwd` and then each parent up to /; an absolute `rel` is read as is. */
+/** The file `rel` names in the project root of `cwd` (the root rule), or `cwd` itself without a root; null when it is missing. An absolute `rel` is read as is. */
 async function findUp($: EngineInterface, cwd: string, rel: string): Promise<{ path: string; text: string } | null> {
   if (rel.startsWith('/')) {
     try {
@@ -19,16 +20,12 @@ async function findUp($: EngineInterface, cwd: string, rel: string): Promise<{ p
       return null
     }
   }
-  let dir = cwd.replace(/\/+$/, '')
-  for (;;) {
-    const path = dir + '/' + rel
-    try {
-      return { path, text: await $.fs.read(path) }
-    } catch {
-      // not here: try the parent
-    }
-    if (dir === '') return null
-    dir = dir.slice(0, dir.lastIndexOf('/'))
+  const base = ((await projectRoot($, cwd)) ?? cwd).replace(/\/+$/, '')
+  const path = base + '/' + rel
+  try {
+    return { path, text: await $.fs.read(path) }
+  } catch {
+    return null
   }
 }
 

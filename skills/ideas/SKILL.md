@@ -11,7 +11,7 @@ The user wants their ideas for this project written down as cards, and then a fe
 
 Talk to the user in the language they write in. The user may write ideas in any language, but every card title is English.
 
-The board is `<root>/docs/BACKLOG.md`, where `<root>` is the git root of the current project (the current directory when there is none). Read [BACKLOG-FORMAT.md](./BACKLOG-FORMAT.md) (path relative to this skill's base directory) in full before step 1: it fixes the card line, the columns, the IDs, the footer and what counts as a duplicate.
+The board is `<root>/docs/BACKLOG.md`, where `<root>` is the root printed by `bash <this skill's base directory>/../grill/changes.sh root` (the git root; else the nearest parent folder, up to your home folder, with `docs/changes/` or `docs/BACKLOG.md`; on exit 3 ask once: `git init` here, use this folder without git, or another folder). Read [BACKLOG-FORMAT.md](./BACKLOG-FORMAT.md) (path relative to this skill's base directory) in full before step 1: it fixes the card line, the columns, the IDs, the footer and what counts as a duplicate.
 
 ## Rules
 

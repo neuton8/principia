@@ -32,9 +32,13 @@ docs/
   spec/<area>.md          R-<PFX>-NN lines (EARS), Assumptions, Retired: line
   DECISIONS.md            ## Open + D-NN entries (append-only)
   theory/<topic>.md       equations with sources (when Theory first is a rule)
-  changes/<slug>/         plan.md (+ decisions/, tree.md) while the change is open
+  changes/<slug>/         plan.md, tree.md, red.md, decisions/, notes/ while the change is open
   changes/archive/        closed changes, YYYY-MM-DD-<slug>/
+prototypes/<slug>/        prototypes, renders, images, videos of a change (binaries through Git LFS, or ignored)
+prototypes/archive/      closed changes' prototypes, YYYY-MM-DD-<slug>/
 ```
+
+The project root is the git root; else the nearest parent folder, up to your home folder, with `docs/changes/` or `docs/BACKLOG.md`; else the skill asks you once: `git init` in the start folder (recommended), use the start folder without git, or name another folder. `skills/grill/changes.sh` prints each place, checks a change folder, archives and drops a change.
 
 | Document | Answers | Written by | Changed by | Read by |
 | --- | --- | --- | --- | --- |

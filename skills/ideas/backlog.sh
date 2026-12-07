@@ -12,7 +12,7 @@
 #   ready                                     print the Ready, Executing and Blocked cards
 #   overlap <plan.md>                         print the cards whose open plans share files with this plan
 #   graph                                     write the board as an HTML graph and print its path
-# <root> defaults to the git top level (else the current directory), <board> to <root>/docs/BACKLOG.md,
+# <root> defaults to the root of `skills/grill/changes.sh root` (else the current directory), <board> to <root>/docs/BACKLOG.md,
 # <plans-dir> to <root>/docs/changes.
 # Writes take the lock <board>.lock, build the new board in a temp file and mv it over the board only
 # if check-board.sh accepts it. Reads (ready, overlap) take no lock and never write.
@@ -55,7 +55,7 @@ OP="$1"
 shift
 
 if [ -z "$ROOT" ]; then
-  ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || ROOT="$(pwd)"
+  ROOT="$(bash "$(dirname "$0")/../grill/changes.sh" root 2>/dev/null)" || ROOT="$(pwd)"
 fi
 ROOT="${ROOT%/}"
 [ -n "$BOARD" ] || BOARD="$ROOT/docs/BACKLOG.md"

@@ -2,7 +2,7 @@
 
 Every command, every mode. [Home](./README.md) · [Pipelines](./pipelines.md) · [Concepts](./concepts.md) · [Troubleshooting](./troubleshooting.md)
 
-All commands talk to you in the language you write in and write their files in English. All run in the project's git root (`<root>`). In plan mode they write only the plan-mode file and write the real files after you approve.
+All commands talk to you in the language you write in and write their files in English. All run in the project root (`<root>`): the git root; else the nearest parent folder, up to your home folder, with `docs/changes/` or `docs/BACKLOG.md`; else they ask once. In plan mode they write only the plan-mode file and write the real files after you approve.
 
 - [/laws](#laws)
 - [/definitions](#definitions)
@@ -166,7 +166,7 @@ SMALL and FEATURE free text gets a new card once the lane is confirmed, before t
 - **A dialog** (≤4 options): pick one; the first is the recommendation. "Other" lets you type.
 - **An option file** (`docs/changes/<slug>/decisions/NN-<topic>.md`, for many or long options): answer in chat with a letter (`C`), a combination (`A+C`) or a tweak (`B, but ...`).
 - **A plain question**: answer in text; "yes" accepts the recommended answer it gave.
-- **Tree of Thought choices** (how to branch, which branch): asked in chat, one line of reason per option, recommended first. Reply with a mode or a letter, a hybrid (`A+C`), `more expansion`, or a request such as "a prototype of each branch": project code goes to a git worktree on `tot/<slug>/<letter>`, mockups to `docs/changes/<slug>/prototypes/`. Prototypes are never merged; the losers are removed after your pick on your yes, and the plan's Closing removes the chosen one.
+- **Tree of Thought choices** (how to branch, which branch): asked in chat, one line of reason per option, recommended first. Reply with a mode or a letter, a hybrid (`A+C`), `more expansion`, or a request such as "a prototype of each branch": project code goes to a git worktree on `tot/<slug>/<letter>`, mockups to `prototypes/<slug>/`. Prototypes are never merged; the losers are removed after your pick on your yes, and the plan's Closing removes the chosen one.
 - Facts are Claude's to look up (code, library versions); decisions are yours. If it asks you for a fact, say "look it up".
 - Web research left unchecked: say "research it" at any point and the State-of-the-art agent runs then, on what is still open.
 - To change lane at any point, say so ("make it FEATURE"). Lanes never downgrade silently; picking a lighter lane than the criteria allow gets one warning, then your choice stands.
@@ -235,8 +235,8 @@ implement here                          # planning window: run it there instead
    3. the frozen tests still match `red.md`'s hashes, and you answer ok on each line of the manual checklist;
    4. the D-entries are in `docs/DECISIONS.md`;
    5. every `Check:` line of the constitution runs, and a failure stops the Closing;
-   6. `status: done`, and the folder moves to `docs/changes/archive/YYYY-MM-DD-<slug>/`;
-   7. the commit block (code, tests, spec, decisions and the archived plan in one commit).
+   6. `status: done`, and both trees move, in every mode: `docs/changes/<slug>/` to `docs/changes/archive/YYYY-MM-DD-<slug>/` and `prototypes/<slug>/` to `prototypes/archive/YYYY-MM-DD-<slug>/`;
+   7. the commit block (code, tests, spec, decisions and the archived folders in one commit).
 
 Executors never commit. Under a "never commit" rule you run the commit block yourself.
 

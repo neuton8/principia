@@ -19,7 +19,10 @@
 | `/grill` asks the Extras checkboxes on every FEATURE request | That is the default | Settle the steps in the request: `/grill <request>, no extras` or `/grill <request>, only tree of thought`. |
 | `/grill` offers no `Parallel on <tool>` option for Tree of Thought | No external orchestrator (a tool for a non-Claude model) is available in the session | Choose Inline or Parallel on Claude subagents, or connect an orchestrator (an MCP server or CLI for another model) and name it in your reply. |
 | Leftover `tot/*` branches or worktrees | A Tree of Thought prototype run stopped before its cleanup or Closing | `git worktree list` and `git branch --list 'tot/*'`; then `git worktree remove <path>` and `git branch -D <branch>` for each one you no longer need. |
-| A change folder has `status: done` but sits outside `archive/` | Closing stopped before the archive step | `mkdir -p docs/changes/archive && mv docs/changes/<slug> docs/changes/archive/<date>-<slug>` and include it in the commit. |
+| A change folder has `status: done` but sits outside `archive/` | Closing stopped before the archive step | `bash skills/grill/changes.sh archive <slug>` from the plugin folder, or `bash "$PRINCIPIA_ROOT/skills/grill/changes.sh" archive <slug>` in a session, and include both archive folders in the commit. |
+| `changes.sh check` lists misplaced files | A file was written outside its place | Move each file to the place its line names (`mkdir -p`, `mv`) and run it again. |
+| A skill asks for a root (`git init` here, this folder, or another) | No git repository and no `docs/changes/` or `docs/BACKLOG.md` up to your home folder | Pick `git init` for a project you will commit; this folder for a scratch one. |
+| Images show as 3-line text files after a clone | The repo stores prototypes through Git LFS and this machine lacks git-lfs | Install git-lfs, run `git lfs install`, then `git lfs pull`. |
 | `/definitions split` refuses to start | `docs/SPEC.md` has uncommitted changes | Commit it first. |
 | `/definitions` only prints a status | The spec already has R-IDs; requirements change only through `/grill` | `/grill <request>`, or `/definitions split` if it is long. |
 | A command does not show up when Claude lists its skills | By design: every principia command has `disable-model-invocation: true` | Type it yourself; Claude can never start it. |

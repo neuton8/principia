@@ -54,14 +54,15 @@ A prototype is a quick, throwaway implementation of a branch, or a quick test of
 **Where it lives.**
 
 - A prototype that touches project code, when `<root>` is a git repository: one worktree per branch, made with `git worktree add -b tot/<slug>/<letter> <root>/.claude/worktrees/tot-<slug>-<letter>` from the current HEAD. Before the first one, add `.claude/worktrees/` to `<root>/.git/info/exclude` unless `git check-ignore -q .claude/worktrees/` already succeeds. The builder works and commits only inside its worktree and never touches the current branch or working tree. Do not use the Agent tool's `isolation: "worktree"`: it names branches itself, and the cleanup relies on the `tot/` prefix.
-- A mockup or standalone test (HTML, a script, an image, a diagram), or any prototype when `<root>` is not a git repository: `<root>/docs/changes/<slug>/prototypes/<letter>-<name>.<ext>`.
+- A mockup or standalone test (HTML, a script, an image, a diagram), or any prototype when `<root>` is not a git repository: `<root>/prototypes/<slug>/<letter>-<name>.<ext>` (`bash <this skill's base directory>/changes.sh path <slug> prototype <letter>-<name>.<ext>`).
+  Before saving the first binary there, run `bash <this skill's base directory>/changes.sh lfs status`; when it prints `unset`, ask "Turn on Git LFS for prototypes in this repo?" in one `AskUserQuestion` (yes first, Recommended) and run `bash <this skill's base directory>/changes.sh lfs on` or `bash <this skill's base directory>/changes.sh lfs off`; on exit 4 say git-lfs is missing and run `lfs off` until it is installed.
 - In plan mode only the plan-mode file can be written: say so in one line and offer to answer the request as text in chat, or to continue after the user leaves plan mode. Write nothing else.
 
 **Hand-off for manual testing.** When the prototypes are built, print one line per branch with its location and the exact command to try it: the project's run command from its AGENTS.md, CLAUDE.md or README, run inside the worktree (for example `cd <path> && npm run dev`); for a file, the command that opens it (for example `xdg-open <path>`). When servers would clash on a port, give each branch its own port in the command. Then wait for the user's impressions before scoring: they count in the scores.
 
 **Record.** List every prototype under `## Prototypes` in `tree.md`: branch letter, location (worktree path and branch, or file path), and what it showed in one line.
 
-**Any other custom request.** Do what it asks within these rules (write only inside `docs/changes/<slug>/` or a `tot/<slug>/<letter>` worktree), then continue at step 5.
+**Any other custom request.** Do what it asks within these rules (write only in the change's fixed places (`docs/changes/<slug>/` for docs, `prototypes/<slug>/` for prototypes) or a `tot/<slug>/<letter>` worktree), then continue at step 5.
 
 ## 4. Sketch
 

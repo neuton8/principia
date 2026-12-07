@@ -92,7 +92,7 @@ approve the plan            # then /clear and paste the line it prints
    - wave 1: tests citing R-IO-04 (expected to fail);
    - wave 2: the code;
    - last wave: the delta copied into the spec;
-   - Closing: checks, archive to `docs/changes/archive/<date>-export-csv/`, one commit block.
+   - Closing: checks, archive to `docs/changes/archive/<date>-export-csv/` (and `prototypes/archive/` when it has prototypes), one commit block.
 
 ---
 
@@ -231,7 +231,7 @@ approve the plan            # then /clear and paste the line it prints
 ```
 
 - `/grill` runs in classic mode: the same lanes, but no spec delta and no Constitution check.
-- The plan goes to `docs/changes/<slug>/plan.md`. Closing runs the final checks, sets `status: done` and posts the commit block, without archiving.
+- The plan goes to `docs/changes/<slug>/plan.md`. Closing runs the final checks, sets `status: done` and posts the commit block, then archives both trees like an SDD change.
 - Commit rules come from the project's `AGENTS.md` / `CLAUDE.md`, or by default the commit block that you run yourself.
 - If only one of the two exists (a constitution but no spec, or the reverse), `/grill` names the missing command and asks whether to continue in classic mode.
 
@@ -244,6 +244,7 @@ To move the project to SDD later, follow [2](#2-an-existing-project-first-time-w
 ```
 /definitions                 # status: areas, requirement counts, markers, retired IDs
 ls docs/changes/         # open changes (archive/ holds the closed ones)
+ls prototypes/          # open changes' prototypes (archive/ holds the closed ones)
 ```
 
 - A folder in `docs/changes/` with `status: draft` is a plan that was never approved. Read it, ask for changes in chat, then say `implement docs/changes/<slug>/plan.md`.

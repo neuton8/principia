@@ -165,7 +165,7 @@ Monte Carlo:
 
 | Wave | Tasks (in parallel) | Gate before the next wave |
 | --- | --- | --- |
-| 1 | T1, T2 | <what the orchestrator checks>; after a test task: its red is valid and recorded in red.md |
+| 1 | T1, T2 | <what the orchestrator checks>; `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" check <slug>` exits 0; after a test task: its red is valid and recorded in red.md |
 | 2 | T3 | ... |
 
 ## Final verification
@@ -184,13 +184,13 @@ Monte Carlo:
 3. Frozen tests unchanged: `grep '^sha256: ' docs/changes/acf-biased/red.md | sed 's/^sha256: //' | sha256sum -c --quiet` → exit 0, no output. Then the manual checklist of `## Final verification`: the user answers ok on every line.
 4. Decision records present: `grep -c '^## D-14:' docs/DECISIONS.md` → 1; then `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/specify/ids.sh" check` → exit 0, no output.
 5. Constitution checks: for each `- Check: `<cmd>`` line under a principle in AGENTS.md, run `<cmd>` from the git root. Every one exits 0 → go on; no Check line → print "no Check lines" and go on. A non-zero exit stops the Closing: report the principle's C-NN, the command and its output, and leave the plan open.
-6. Set `status: done` in this file, then `mkdir -p docs/changes/archive && mv docs/changes/acf-biased docs/changes/archive/YYYY-MM-DD-acf-biased`.
+6. Set `status: done` in this file, then `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" check acf-biased` → exit 0, no output; then `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" archive acf-biased`, which moves `docs/changes/acf-biased` and, when it exists, `prototypes/acf-biased` to `docs/changes/archive/YYYY-MM-DD-acf-biased` and `prototypes/archive/YYYY-MM-DD-acf-biased` and rewrites the plan's links.
 7. Commit per C-03 (the constitution's git principle): post the block of `## Commit` for the user, or run it when the constitution lets agents commit.
 
 ## Commit
 
 ```bash
-git add src/acf.py tests/test_acf.py docs/spec/acf.md docs/DECISIONS.md docs/changes/archive/YYYY-MM-DD-acf-biased
+git add src/acf.py tests/test_acf.py docs/spec/acf.md docs/DECISIONS.md docs/changes/archive/YYYY-MM-DD-acf-biased prototypes/archive/YYYY-MM-DD-acf-biased   # the prototypes path only when it exists
 git commit -F - <<'EOF'
 feat(acf): use the biased autocovariance estimator
 
@@ -200,6 +200,25 @@ Refs: R-ACF-03, R-ACF-07, D-14
 EOF
 ```
 ````
+
+## Where a change's files go
+
+| What | Where |
+| --- | --- |
+| The plan, Tree of Thought, red record, stories while grilling | `docs/changes/<slug>/plan.md`, `tree.md`, `red.md`, `stories.md` |
+| Option files | `docs/changes/<slug>/decisions/NN-<topic>.md` |
+| Working files: interview notes, hand-offs, check scripts, hashes, before/after copies of text | `docs/changes/<slug>/notes/` |
+| /laws and /definitions proposals (only in `constitution-*` and `specify-adopt` folders) | `docs/changes/<slug>/proposal/`, `mapping.md` |
+| Every prototype, mockup, render, image, video, model, and any binary | `prototypes/<slug>/` (sub-folders allowed) |
+| A closed change | `docs/changes/archive/YYYY-MM-DD-<slug>/` and `prototypes/archive/YYYY-MM-DD-<slug>/` |
+
+No other file or folder sits at the top of `docs/changes/<slug>/`, and no binary sits anywhere under `docs/changes/`.
+
+`bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" path <slug> <kind> [name]` prints each place.
+
+Every wave gate runs `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" check <slug>`. On exit 1 the orchestrator moves each listed file to the place its line names (`mkdir -p`, `mv`) and runs it again. When `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" lfs status` prints `unset` and `prototypes/<slug>/` holds a binary, it asks the user "Turn on Git LFS for prototypes in this repo?" and runs `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" lfs on` or `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" lfs off`; exit 4 means git-lfs is missing: say so and run `lfs off` until it is installed.
+
+Binary extensions (the LFS and ignore lines, one per extension, lower case): `png jpg jpeg gif webp bmp tif tiff psd exr hdr mp4 mov webm mkv avi wav mp3 ogg flac glb fbx blend obj stl 3mf usdz pdf zip 7z tar gz`. An LFS line reads `prototypes/**/*.<ext> filter=lfs diff=lfs merge=lfs -text`; an ignore line reads `prototypes/**/*.<ext>`.
 
 ## The red record
 
@@ -243,8 +262,8 @@ sha256: <hash>  <path of a test file, relative to the git root>
 | Areas touched, Constitution check, Spec delta, Decision records | omit | always |
 | Theory | only when the constitution has a theory principle (otherwise omit) | only when the constitution has a theory principle (otherwise omit) |
 | Tolerances | when a test asserts a computed number, otherwise "None: ..." | when a test asserts a computed number, otherwise "None: ..." |
-| Closing | final checks, frozen-test hashes and manual checklist, `status: done`, commit (no archive, no spec steps) | all seven steps |
-| Commit | always; the paths come from every task's Files | always; the paths come from every task's Files plus the archived folder (name the old `docs/changes/<slug>` path too only if it was already tracked: `git ls-files docs/changes/<slug>` prints something) |
+| Closing | final checks, frozen-test hashes and manual checklist, `status: done`, `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" check <slug>` then `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/grill/changes.sh" archive <slug>`, commit (no spec steps) | all seven steps |
+| Commit | always; the paths come from every task's Files plus `docs/changes/archive/YYYY-MM-DD-<slug>` and, when it exists, `prototypes/archive/YYYY-MM-DD-<slug>` (name the old `docs/changes/<slug>` path too only if it was already tracked: `git ls-files docs/changes/<slug>` prints something) | always; the paths come from every task's Files plus `docs/changes/archive/YYYY-MM-DD-<slug>` and, when it exists, `prototypes/archive/YYYY-MM-DD-<slug>` (name the old `docs/changes/<slug>` path too only if it was already tracked: `git ls-files docs/changes/<slug>` prints something) |
 
 - **TRIVIAL**: no plan file; one chat message (in plan mode, the same lines in the plan-mode file).
 - **SMALL**: at most 3 tasks (tests, code, apply delta); Decisions, Out of scope, and the Assumptions and Risks of Review may each be one line or "none"; Files touched is always filled.
@@ -254,7 +273,7 @@ sha256: <hash>  <path of a test file, relative to the git root>
 
 - **Gate.** The first row of `## Execution waves` is `| 0 | none | `<backlog> start <cards>` exits 0; on exit 1 print its output, dispatch nothing, and tell the user what the plan waits for. If the script is missing or the command prints "principia is not loaded", stop and ask; never skip the gate. |`.
 - **Conventions.** The plan's `## Conventions` gets two lines. (a) Before each wave, read the `#plan/` of every other card carrying `#executing/` and add the create/modify paths of its tasks to every executor's Don't list. (b) A failing build or test in a file outside this plan's Files is not fixed: run `<backlog> ready`, name the executing plan that owns the file, wait and re-run. When an executor edited a file outside its Files that another open plan lists, run `<backlog> link <card> touches <other> <file>`.
-- **Closing.** A step right before the commit: `<backlog> move <id> done [docs/changes/archive/YYYY-MM-DD-<slug>]` for each card (give the optional argument only when an earlier step archived the folder); this also removes `#executing/`. Check: `awk '/^## /{c=$0} /\*\*I-NN\*\*/{print c}' docs/BACKLOG.md` → `## Done`. `## Commit` lists `docs/BACKLOG.md`.
+- **Closing.** A step right before the commit: `<backlog> move <id> done docs/changes/archive/YYYY-MM-DD-<slug>` for each card (the archive path always, since Closing archives in every mode); this also removes `#executing/`. Check: `awk '/^## /{c=$0} /\*\*I-NN\*\*/{print c}' docs/BACKLOG.md` → `## Done`. `## Commit` lists `docs/BACKLOG.md`.
 - **Abandoned plan.** A plan abandoned mid-execution: `<backlog> release <cards>`.
 
 **ID check (SDD mode).** The first row of `## Execution waves` is `| 0 | none | `bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/specify/ids.sh" check` exits 0; on exit 1 print its output, dispatch nothing, and ask the user to renumber this plan's IDs |`. With a backlog card, both commands go in that one row: `backlog.sh start` first, then `ids.sh check`.
@@ -267,6 +286,7 @@ In classic mode the commit policy comes from the project's AGENTS.md/CLAUDE.md, 
 
 - **Self-contained.** No "as discussed", "the approach above", or references to the interview. Repeat the fact the task needs instead of pointing at it.
 - **Repo-relative paths and exact names.** Every file is written relative to the repository root (`hooks/register.tsx`, never `/home/<name>/…/hooks/register.tsx`), every command runs from the root (no `cd <root> &&`), and principia's own scripts are called as `"${PRINCIPIA_ROOT:?principia is not loaded}/skills/…"`. Every function, type and command is spelled out. When the task creates something, show its shape (signature, schema, an example).
+- **Where files go.** A task that writes a prototype, mockup, render, image, video, model or any binary puts it under `prototypes/<slug>/`; working files (hand-offs, check scripts, hashes, notes) go under `docs/changes/<slug>/notes/`. Its Files list names those paths.
 - **One concern per task.** About 1–3 files and a change a reviewer can read in a few minutes. Split anything larger.
 - **Parallel tasks never share a file.** Tasks in the same wave touch disjoint files; otherwise they go in different waves.
 - **Pick the cheapest model that can do it**:

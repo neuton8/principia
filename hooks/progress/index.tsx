@@ -17,6 +17,7 @@ import {
 import { alertKeys, bandList, bandVisible, clampOffset, layoutBand, snapOffset } from './band'
 import { renderBand } from './band-view'
 import { parsePlan } from './plan'
+import { projectRoot } from '../root'
 
 /**
  * principia plan progress: the state and the hooks that keep it, and the plan band above the prompt.
@@ -188,7 +189,7 @@ export function registerProgress(on: On, options: Parameters<Register>[1]): void
 
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: COMMAND, description: "Show or hide principia's plan band" })
-    ctx.cwd = e.cwd
+    ctx.cwd = (await projectRoot($, e.cwd)) ?? e.cwd
     if ((await read($, plan)) === null) {
       const found = await findNewestApprovedPlan($, ctx.cwd)
       await update($, plan, () => found)

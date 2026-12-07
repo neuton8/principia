@@ -67,6 +67,30 @@ type World = {
   panes: Pane[]
   plan: string
   files: Record<string, string>
+  home: string
+}
+
+/** The entries under `path` that the keys of `files` imply: a folder when a key goes deeper. */
+const listUnder = (files: Record<string, string>, path: string): { name: string; kind: 'file' | 'dir' }[] => {
+  const prefix = path.replace(/\/+$/, '') + '/'
+  const seen = new Map<string, 'file' | 'dir'>()
+  for (const key of Object.keys(files)) {
+    if (!key.startsWith(prefix)) continue
+    const rest = key.slice(prefix.length)
+    const slash = rest.indexOf('/')
+    const name = slash === -1 ? rest : rest.slice(0, slash)
+    if (name === '') continue
+    if (slash !== -1) seen.set(name, 'dir')
+    else if (!seen.has(name)) seen.set(name, 'file')
+  }
+  return [...seen].filter(([name]) => name !== '.keep').map(([name, kind]) => ({ name, kind }))
+}
+
+/** A key of `files` is a file; a folder prefix of one is a folder (a `/.keep` key only marks its folder); else null. */
+const statKind = (files: Record<string, string>, path: string): 'file' | 'dir' | null => {
+  const p = path.replace(/\/+$/, '')
+  if (p in files) return 'file'
+  return Object.keys(files).some(key => key.startsWith(p + '/')) ? 'dir' : null
 }
 
 /** Installs the default stubs, so each test is short; the test may change `world` later. */
@@ -82,6 +106,7 @@ const setup = (on: On): World => {
     panes: [],
     plan: plan(),
     files: {},
+    home: '/home/u',
   }
 
   // The plugin's own timers (a 1 s tick) wait on a clock the test never moves.
@@ -96,8 +121,14 @@ const setup = (on: On): World => {
   on('command.run', () => ({ text: '' }))
   on('fs.list', (_, e) => {
     world.listed.push(e.path)
-    return { value: [] }
+    return { value: listUnder(world.files, e.path).map(entry => ({ ...entry, size: 0, mtimeMs: 0, isLink: false })) }
   })
+  on('fs.stat', (_, e) => {
+    const kind = statKind(world.files, e.path)
+    if (kind === null) throw new Error(`no such path: ${e.path}`)
+    return { value: { kind, size: 0, mtimeMs: 0, isLink: false } }
+  })
+  on('env.get', (_, e) => ({ value: e.name === 'HOME' ? world.home : undefined }))
   on('agent.list', () => ({ value: [] }))
   on('fs.read', (_, e) => {
     const text = world.files[e.path]
@@ -146,7 +177,7 @@ const setup = (on: On): World => {
   return world
 }
 
-const start = ($: Engine) => $.session.start({ cwd: CWD, surface: 'terminal', isInteractive: true })
+const start = ($: Engine, cwd = CWD) => $.session.start({ cwd, surface: 'terminal', isInteractive: true })
 
 const approvePlan = ($: Engine) => $.tool.call({ tool: 'ExitPlanMode' })
 
@@ -381,4 +412,73 @@ test('progress: the momentum command with no plan says so', async ($, on) => {
   await start($)
 
   expect(replyText(await runProgress($))).toBe('No active plan.')
+})
+
+test('progress root: git root from a subfolder', async ($, on) => {
+  const world = setup(on)
+  world.files['/p/r/.git/HEAD'] = 'ref: refs/heads/master\n'
+  await start($, '/p/r/a/b')
+
+  expect(world.listed).toContain('/p/r/docs/changes')
+})
+
+test('progress root: git wins over a marker above', async ($, on) => {
+  const world = setup(on)
+  world.files['/p/docs/changes/.keep'] = ''
+  world.files['/p/r/.git/HEAD'] = 'ref: refs/heads/master\n'
+  await start($, '/p/r/x')
+
+  expect(world.listed).toContain('/p/r/docs/changes')
+})
+
+test('progress root: marker docs/changes', async ($, on) => {
+  const world = setup(on)
+  world.files['/p/docs/changes/.keep'] = ''
+  await start($, '/p/sub/deeper')
+
+  expect(world.listed).toContain('/p/docs/changes')
+})
+
+test('progress root: marker docs/BACKLOG.md', async ($, on) => {
+  const world = setup(on)
+  world.files['/p/docs/BACKLOG.md'] = '## Ideas\n'
+  await start($, '/p/x')
+
+  expect(world.listed).toContain('/p/docs/changes')
+})
+
+test('progress root: nearest marker wins', async ($, on) => {
+  const world = setup(on)
+  world.files['/p/docs/changes/.keep'] = ''
+  world.files['/p/q/docs/changes/.keep'] = ''
+  await start($, '/p/q/r')
+
+  expect(world.listed).toContain('/p/q/docs/changes')
+})
+
+test('progress root: no root falls back to the session folder', async ($, on) => {
+  const world = setup(on)
+  world.home = '/home/u'
+  await start($, '/home/u/w/x')
+
+  expect(world.listed).toContain('/home/u/w/x/docs/changes')
+})
+
+test('progress root: never above HOME', async ($, on) => {
+  const world = setup(on)
+  world.files['/t/docs/changes/.keep'] = ''
+  world.home = '/t/h'
+  await start($, '/t/h/x')
+
+  expect(world.listed).toContain('/t/h/x/docs/changes')
+  expect(world.listed).not.toContain('/t/docs/changes')
+})
+
+test('progress: an old-layout open change is the active plan', async ($, on) => {
+  const world = setup(on)
+  world.files['/work/docs/changes/old/plan.md'] = world.plan
+  world.files['/work/docs/changes/old/prototypes/a.png'] = 'png'
+  await start($, '/work')
+
+  expect(replyText(await runProgress($))).toBe('Plan band hidden.')
 })

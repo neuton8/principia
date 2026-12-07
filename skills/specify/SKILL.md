@@ -15,9 +15,9 @@ Talk to the user in the language they write in. Write every file in English.
 
 ## Where things go
 
-- `<root>`: the git root of the current project, or the current directory when there is none.
+- `<root>`: the root printed by `bash <this skill's base directory>/../grill/changes.sh root` (the git root; else the nearest parent folder, up to your home folder, with `docs/changes/` or `docs/BACKLOG.md`). On exit 3 ask the user once: `git init` here (Recommended), use this folder without git, or another folder; write nothing before the answer.
 - The spec files are those of SPEC-FORMAT.md: `<root>/docs/SPEC.md`, `<root>/docs/spec/<area>.md`, `<root>/docs/DECISIONS.md`.
-- Adopt proposals go in `<root>/docs/changes/specify-adopt/`: `proposal/docs/SPEC.md`, `proposal/docs/spec/<area>.md`, `proposal/docs/DECISIONS.md`, `mapping.md`. When done they are archived to `docs/changes/archive/YYYY-MM-DD-specify-adopt/`.
+- Adopt proposals go in `<root>/docs/changes/specify-adopt/`: `proposal/docs/SPEC.md`, `proposal/docs/spec/<area>.md`, `proposal/docs/DECISIONS.md`, `mapping.md`. When done, `bash <this skill's base directory>/../grill/changes.sh archive specify-adopt` archives them to `docs/changes/archive/YYYY-MM-DD-specify-adopt/`.
 - **In plan mode** you can write only the plan-mode file. Put everything there instead, as sections (one per file), and write it out after the user approves.
 
 ## 0. Mode
@@ -57,7 +57,8 @@ Convert an existing spec and decisions table to the format, area by area, withou
    - Open rows become `## Open` bullets.
    - Deferred and Not planned rows become D-entries that say what is not done and why.
    - Write `proposal/docs/DECISIONS.md` and its mapping rows; get approval.
-5. Offer `docs/changes/tag-tests/plan.md`, in the format of [PLAN-FORMAT.md](../grill/PLAN-FORMAT.md) (`mode: sdd`, `lane: feature`, Spec delta all `none`, Decision records "None: …"). It has one `haiku` / `principia:executor-fast` task per test file. Each task lists, per test function, the exact R-IDs to add to its docstring (you compute the mapping from the tests and the new spec). Verify greps the IDs and runs the constitution's Test command. Don't: change an assertion, a test name or any code. After the adopt commit the user says "approve the plan", then runs it from the line to paste after /clear.6. On final approval copy the proposal into place, then `mkdir -p docs/changes/archive && mv docs/changes/specify-adopt docs/changes/archive/<today>-specify-adopt`. Commit per the git principle with the paths `docs/SPEC.md`, `docs/spec/`, `docs/DECISIONS.md`, any `docs/theory/` docs and the archived folder: `docs(spec): adopt the living spec`.
+5. Offer `docs/changes/tag-tests/plan.md`, in the format of [PLAN-FORMAT.md](../grill/PLAN-FORMAT.md) (`mode: sdd`, `lane: feature`, Spec delta all `none`, Decision records "None: …"). It has one `haiku` / `principia:executor-fast` task per test file. Each task lists, per test function, the exact R-IDs to add to its docstring (you compute the mapping from the tests and the new spec). Verify greps the IDs and runs the constitution's Test command. Don't: change an assertion, a test name or any code. After the adopt commit the user says "approve the plan", then runs it from the line to paste after /clear.
+6. On final approval copy the proposal into place, then `bash <this skill's base directory>/../grill/changes.sh archive specify-adopt`. Commit per the git principle with the paths `docs/SPEC.md`, `docs/spec/`, `docs/DECISIONS.md`, any `docs/theory/` docs and the archived folder: `docs(spec): adopt the living spec`.
 
 ## Split
 

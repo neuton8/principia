@@ -38,7 +38,7 @@ The page shows the cards in columns by dependency depth (column 0 can start now)
 ## drop I-NN <reason>
 
 - No reason: ask for one line, then continue.
-- A card in Planned: name its `#plan/` folder and say the plan stays where it is; drop it only on the user's yes.
+- A card with a `#plan/docs/changes/<slug>` that is not under `archive/`: run `bash <this skill's base directory>/../grill/changes.sh drop <slug>`, show the files it lists (the change's docs and prototypes), and say they will be deleted; drop the card and delete them only on the user's yes, deleting with `bash <this skill's base directory>/../grill/changes.sh drop <slug> --yes` before the `move`.
 - List the cards that `need` it (`grep -n 'needs I-NN:'` on the board). Drop only on the user's yes, and then first `backlog.sh unlink` each of those arrows.
 - A drop never deletes the card. Carry it out with `backlog.sh move I-NN dropped <reason>`: it adds `    Dropped <today>: <reason>` as the last detail line, sets `[ ]` and moves the block to the end of `## Dropped`.
 - Print `I-NN dropped: <reason>`.

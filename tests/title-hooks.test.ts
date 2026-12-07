@@ -17,6 +17,7 @@ type World = {
   bashOut: string
   runs: { command: string; args: string }[]
   refuse: boolean
+  home: string
 }
 
 /** Installs the default stubs, so each test is short. */
@@ -29,6 +30,7 @@ const setup = (on: On): World => {
     bashOut: '',
     runs: [],
     refuse: false,
+    home: '/home/u',
   }
 
   mock.clock(on)
@@ -44,7 +46,14 @@ const setup = (on: On): World => {
   on('fs.list', () => ({ value: [] }))
   on('config.list', () => ({ value: [] }))
   on('agent.list', () => ({ value: [] }))
-  on('env.get', () => ({ value: undefined }))
+  on('env.get', (_, e) => ({ value: e.name === 'HOME' ? world.home : undefined }))
+  on('fs.stat', (_, e) => {
+    const p = e.path.replace(/\/+$/, '')
+    const keys = Object.keys(world.files)
+    const kind = p in world.files ? 'file' : keys.some(key => key.startsWith(p + '/')) ? 'dir' : null
+    if (kind === null) throw new Error('no such path: ' + e.path)
+    return { value: { kind, size: 0, mtimeMs: 0, isLink: false } }
+  })
   on('fs.read', (_, e) => {
     const text = world.files[e.path]
     if (text === undefined) throw new Error('no such file: ' + e.path)
@@ -192,4 +201,20 @@ test('S7: a moment overwrites any name, and only the moments rename', async ($, 
   expect((await submit($, 'yes')).sessionTitle).toBeUndefined()
   expect((await submit($, '/principia:propositions I-18')).sessionTitle).toBeUndefined()
   expect((await submit($, 'implement the plan')).sessionTitle).toBeUndefined()
+})
+
+test('title root: the board at the git root is read from a subfolder', async ($, on) => {
+  const world = setup(on)
+  world.files = { '/p/r/.git/HEAD': 'ref: refs/heads/master\n', '/p/r/docs/BACKLOG.md': '## Ideas\n\n' + CARD }
+  await $.session.start({ cwd: '/p/r/a', surface: 'terminal', isInteractive: true })
+
+  expect((await submit($, '/principia:grill I-18', { cwd: '/p/r/a' })).sessionTitle).toBe(GRILL_I18)
+})
+
+test('title root: a board above the git root is not read', async ($, on) => {
+  const world = setup(on)
+  world.files = { '/p/docs/BACKLOG.md': '## Ideas\n\n' + CARD, '/p/r/.git/HEAD': 'ref: refs/heads/master\n' }
+  await $.session.start({ cwd: '/p/r/x', surface: 'terminal', isInteractive: true })
+
+  expect((await submit($, '/principia:grill I-18', { cwd: '/p/r/x' })).sessionTitle).toBeUndefined()
 })

@@ -13,9 +13,9 @@ Talk to the user in the language they write in. Write every file in English. Ask
 
 ## Where things go
 
-- `<root>`: the git root of the current project, or the current directory when there is none.
+- `<root>`: the root printed by `bash <this skill's base directory>/../grill/changes.sh root` (the git root; else the nearest parent folder, up to your home folder, with `docs/changes/` or `docs/BACKLOG.md`). On exit 3 ask the user once: `git init` here (Recommended), use this folder without git, or another folder; write nothing before the answer.
 - Proposals and `mapping.md` go in `<root>/docs/changes/constitution-<mode>/` (`<mode>` is `new`, `adopt` or `amend`): `proposal/AGENTS.md`, `proposal/CLAUDE.md`, `mapping.md`.
-- When done, the folder moves to `<root>/docs/changes/archive/YYYY-MM-DD-constitution-<mode>/`.
+- When done, `bash <this skill's base directory>/../grill/changes.sh archive constitution-<mode>` moves the folder to `<root>/docs/changes/archive/YYYY-MM-DD-constitution-<mode>/`.
 - **In plan mode** you can write only the plan-mode file. Put the proposal, the mapping and the D-entry there as sections. After the user approves, write them out before anything else.
 
 ## 0. Mode
@@ -55,7 +55,7 @@ An explicit `adopt` or `amend <change>` argument wins. Otherwise:
 3. Write `docs/changes/constitution-adopt/mapping.md`, a table `| Source file:line | Text | Destination |`. Destination is one of `AGENTS.md C-NN`, `AGENTS.md Commands`, `AGENTS.md Conventions`, `CLAUDE.md`, `README.md`, `docs/DECISIONS.md D-NN`, `spec: for /definitions adopt`, `dropped (user said yes)`. Every sentence of the source files has a row. Nothing is dropped without a yes. Write the proposal files beside it.
 4. Show `git diff --no-index AGENTS.md docs/changes/constitution-adopt/proposal/AGENTS.md`, the same for `CLAUDE.md`, and the mapping rows that are not 1:1.
 5. If the proposal is over 80 lines, propose moves to the README or the spec, never deletions.
-6. On approval, copy the proposal files into place, write the adoption D-entry (as in New step 4), then `mkdir -p docs/changes/archive && mv docs/changes/constitution-adopt docs/changes/archive/<today>-constitution-adopt`.
+6. On approval, copy the proposal files into place, write the adoption D-entry (as in New step 4), then `bash <this skill's base directory>/../grill/changes.sh archive constitution-adopt`.
 
 ## Amend
 

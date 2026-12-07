@@ -35,8 +35,6 @@ kanban-plugin: board
 
 ## Planned
 
-- [ ] **I-26** Keep plan folders from crowding docs/changes and from landing in stray folders #source/user #created/2026-12-07 #plan/docs/changes/change-layout #executing/2026-12-07
-
 ## Done
 
 - [x] **I-03** Measure context percent against the auto-compact threshold #source/user #created/2026-11-26 #plan/docs/changes/ctx-vs-autocompact
@@ -60,6 +58,7 @@ kanban-plugin: board
 - [x] **I-24** Rename the learning vocabulary to Lectures #source/user #created/2026-12-07 #plan/docs/changes/lectures-vocabulary
     The mission, the learning record and the other files of /learning
     needs I-10: the command names and the Newton naming map
+- [x] **I-26** Keep plan folders from crowding docs/changes and from landing in stray folders #source/user #created/2026-12-07 #plan/docs/changes/archive/2026-12-07-change-layout
 
 ## Dropped
 

@@ -14,10 +14,12 @@ Talk to the user in the language they write in. Write every file (option files, 
 ## Where things go
 
 - `<slug>`: a short dash-case name for the idea (`offline-sync`, `radar-tracker-ukf`).
-- `<root>`: the git root of the current project, or the current directory when there is none.
-- Files go in `<root>/docs/changes/<slug>/`: `decisions/NN-<topic>.md` (option files), `tree.md` (Tree of Thought), `plan.md` (the output).
+- `<root>`: the git top level (`git rev-parse --show-toplevel`), when there is one; otherwise the nearest folder, starting with the current one and going up, that holds a `docs/changes/` folder or a `docs/BACKLOG.md` file, the walk stopping after `$HOME` or `/`; otherwise none. Run `bash <this skill's base directory>/changes.sh root` to find it. On exit 3 ask the user once, in one `AskUserQuestion`: `git init` here (Recommended), use this folder without git, or another folder; write nothing before the answer.
+- A change's files go in fixed places ([PLAN-FORMAT.md](./PLAN-FORMAT.md), Where a change's files go): docs in `<root>/docs/changes/<slug>/` (`plan.md`, `tree.md`, `stories.md`, `decisions/NN-<topic>.md`, `notes/`), prototypes in `<root>/prototypes/<slug>/`. `bash <this skill's base directory>/changes.sh path <slug> <kind> [name]` prints each place.
 - **In plan mode** you can write only the plan-mode file. Put everything there instead, in this order: the plan's frontmatter, `# Plan:` title, `## Context` and `## Review`; then the `## Decision NN: <topic>` and `## Tree of Thought` sections; then the rest of the plan. The approval dialog then opens on Context and Review. After the user approves the plan, write the same content to `<root>/docs/changes/<slug>/` before anything else: the Decision sections to `decisions/`, the Tree of Thought to `tree.md`, the rest to `plan.md`. The one exception is `bash ../specify/ids.sh take` in SDD mode, which writes only under `.git/principia/` (SDD.md, Writing the delta).
-- In an SDD project a finished change moves to `<root>/docs/changes/archive/YYYY-MM-DD-<slug>/` and is committed with it ([SDD.md](./SDD.md), Closing).
+- In every mode, Closing archives a finished change: both trees move to `archive/YYYY-MM-DD-<slug>/` (`bash <this skill's base directory>/changes.sh archive <slug>`).
+- **Pause.** When the user pauses the interview before the plan exists, write `docs/changes/<slug>/notes/interview.md`: a `Status: paused <YYYY-MM-DD>` line, the lane, mode and extras, the settled decisions with their why, and the open items. The folder stays at the top of `docs/changes/`.
+- **Drop.** When the user drops the change, run `bash <this skill's base directory>/changes.sh drop <slug>`, show its list, ask once, and on yes run `bash <this skill's base directory>/changes.sh drop <slug> --yes`; then `<backlog> move <id> dropped <reason>` for its card.
 
 ## 0. Mode and lane
 
@@ -90,7 +92,7 @@ Plain text is the default channel of the interview. Options frame the answer bef
 
 ## 4. Tree of Thought
 
-FEATURE lane only, when Tree of Thought is checked in the extras (step 0). At the **approach decision** (once the problem, the success criteria and the hard constraints are settled), and whenever the user asks you to "branch it out", follow [TREE.md](./TREE.md): a rubric and 3 to 5 competing strategies, then ask in chat, one line of reason per mode, how to branch: **inline** (you sketch every branch yourself in one reply; the default), **in parallel on an external orchestrator** (only when one is available), **in parallel on Claude subagents** (one Opus agent per branch; heavy on usage limits), or a custom request such as a prototype of each branch (TREE.md step 3a: a `tot/<slug>/<letter>` git worktree for project code, `docs/changes/<slug>/prototypes/` for mockups, never merged). The branches are scored against the success criteria, pruned, optionally expanded one level, and written to `tree.md`. The user picks in chat a branch, a hybrid, more expansion, or a prototype.
+FEATURE lane only, when Tree of Thought is checked in the extras (step 0). At the **approach decision** (once the problem, the success criteria and the hard constraints are settled), and whenever the user asks you to "branch it out", follow [TREE.md](./TREE.md): a rubric and 3 to 5 competing strategies, then ask in chat, one line of reason per mode, how to branch: **inline** (you sketch every branch yourself in one reply; the default), **in parallel on an external orchestrator** (only when one is available), **in parallel on Claude subagents** (one Opus agent per branch; heavy on usage limits), or a custom request such as a prototype of each branch (TREE.md step 3a: a `tot/<slug>/<letter>` git worktree for project code, `prototypes/<slug>/` for mockups, never merged). The branches are scored against the success criteria, pruned, optionally expanded one level, and written to `tree.md`. The user picks in chat a branch, a hybrid, more expansion, or a prototype.
 
 When Tree of Thought is unchecked, ask the approach decision through the channel of step 3, with 3 competing strategies as its options and your recommendation first, and write no `tree.md`. "Branch it out" still runs TREE.md on any decision.
 
@@ -110,7 +112,7 @@ When the frontier is empty, call `AskUserQuestion` once with four questions, one
 
 ## 7. Output: the plan
 
-Write `<root>/docs/changes/<slug>/plan.md` in the format of [PLAN-FORMAT.md](./PLAN-FORMAT.md): context, review, user stories (FEATURE) or test cases (SMALL), decisions with their why, out of scope, and a task list built for weaker executors, then the execution waves and the final verification. Set `status: draft`. Move the confirmed content of `stories.md` verbatim into the plan's `## User stories` or `## Test cases`, then delete `stories.md`: the plan holds the only copy.
+Write `<root>/docs/changes/<slug>/plan.md` in the format of [PLAN-FORMAT.md](./PLAN-FORMAT.md): context, review, user stories (FEATURE) or test cases (SMALL), decisions with their why, out of scope, and a task list built for weaker executors, then the execution waves and the final verification. Set `status: draft`. Move the confirmed content of `stories.md` verbatim into the plan's `## User stories` or `## Test cases`, then delete `stories.md`: the plan holds the only copy. When a task's Files name a binary under `prototypes/` and `bash <this skill's base directory>/changes.sh lfs status` prints `unset`, ask the LFS question of [PLAN-FORMAT.md](./PLAN-FORMAT.md) (Where a change's files go) before asking for approval.
 
 Fill the frontmatter fields `lane`, `mode`, `areas`, `constitution`, `card` (`I-NN` or `[I-NN, I-MM]`, only for a backlog card, step 0) and, in the FEATURE lane, `extras` (the steps that ran), and every section that PLAN-FORMAT's "Sections by mode and lane" requires for this mode and lane, including `## Closing` and `## Commit`.
 
@@ -149,7 +151,7 @@ Tell the user what approval does: "approve the plan" (or "implement the plan", o
 - Asking the user for a fact you could look up.
 - Fixing the approach without branching it when Tree of Thought is checked, or without competing options when it is not (step 4).
 - Spawning Claude subagents for Tree of Thought branches when the user did not pick that mode.
-- Asking the Tree of Thought mode or branch in a dialog; building a prototype outside `docs/changes/<slug>/prototypes/` or a `tot/<slug>/<letter>` worktree; merging a prototype.
+- Asking the Tree of Thought mode or branch in a dialog; building a prototype outside `prototypes/<slug>/` or a `tot/<slug>/<letter>` worktree; merging a prototype.
 - Sending the State of the art or Papers agent, or running Tree of Thought, when the user did not check it in the extras (step 0) or ask for it later.
 - Dumping research findings as a lecture: each one becomes a question, an option, a boundary or a risk, or it is cut.
 - Letting the research overrule the user. It advises; the user owns the scope.
@@ -164,6 +166,7 @@ Tell the user what approval does: "approve the plan" (or "implement the plan", o
 - Asking routine assumptions in the step 7b dialog, or offering only "Confirm / Needs changes" there.
 - Asking for approval, or calling ExitPlanMode, while a `[high]` assumption is still unasked.
 - Accepting a report, a checkbox or a "done" as evidence: re-run the command.
+- Writing a file of a change outside its fixed place, or a binary under `docs/changes/`.
 
 ---
 

@@ -1,6 +1,6 @@
 # Options file format
 
-An options file holds one decision that is too big for the question dialog: more than 4 options, or options that need long text, code or a comparison. It lives at `<root>/docs/changes/<slug>/decisions/NN-<topic>.md`, numbered from `01` in the order the decisions were asked.
+An options file holds one decision that is too big for the question dialog: more than 4 options, or options that need long text, code or a comparison. It lives at `<root>/docs/changes/<slug>/decisions/NN-<topic>.md`, numbered from `01` in the order the decisions were asked. Images or other binaries an option shows go under `prototypes/<slug>/` and are linked from the file.
 
 ## Template
 

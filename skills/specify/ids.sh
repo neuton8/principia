@@ -29,7 +29,7 @@ INGIT=0
 if ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" && [ -n "$ROOT" ]; then
   INGIT=1
 else
-  ROOT="$(pwd)"
+  ROOT="$(bash "$(dirname "$0")/../grill/changes.sh" root 2>/dev/null)" || ROOT="$(pwd)"
 fi
 
 LEDGERS=()
