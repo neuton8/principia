@@ -3,7 +3,7 @@
 set -u
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BACKLOG="$ROOT/skills/ideas/backlog.sh"
+BACKLOG="$ROOT/skills/propositions/backlog.sh"
 FIX="$ROOT/tests/fixtures/backlog"
 
 pass=0

@@ -95,7 +95,7 @@ const submit = ($: Engine, prompt: string, extra: Record<string, unknown> = {}) 
 const add = ($: Engine, agentId?: string) =>
   $.tool.call({
     tool: 'Bash',
-    command: 'bash /p/skills/grill/../ideas/backlog.sh -b /work/principia/docs/BACKLOG.md add user "Add offline sync"',
+    command: 'bash /p/skills/grill/../propositions/backlog.sh -b /work/principia/docs/BACKLOG.md add user "Add offline sync"',
     ...(agentId ? { agentId } : {}),
   })
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validates a /propositions backlog board (skills/ideas/BACKLOG-FORMAT.md): columns, cards, the
+# Validates a /propositions backlog board (skills/propositions/BACKLOG-FORMAT.md): columns, cards, the
 # `#executing/` mark (Planned only) and the `needs` / `touches` arrows under a card
 # (target exists, no self arrow, no `needs` a dropped card, no cycle of `needs`).
 # Usage: check-board.sh [board]   (default: docs/BACKLOG.md)

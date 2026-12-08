@@ -3,8 +3,8 @@
 set -u
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BACKLOG="$ROOT/skills/ideas/backlog.sh"
-CHECK="$ROOT/skills/ideas/check-board.sh"
+BACKLOG="$ROOT/skills/propositions/backlog.sh"
+CHECK="$ROOT/skills/propositions/check-board.sh"
 FIX="$ROOT/tests/fixtures/backlog"
 TODAY="$(date +%F)"
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# I-24, I-21, I-22: only commands carry Newton's names; the /lectures, /laws and /definitions skills live in folders named after their commands, and the rule is written down.
+# I-24, I-21, I-22, I-23: only commands carry Newton's names; the /lectures, /laws, /definitions and /propositions skills live in folders named after their commands, and the rule is written down.
 # Usage: bash tests/plain-names.test.sh
 # Exit codes: 0 all cases pass, 1 at least one case fails.
 set -u
@@ -256,6 +256,93 @@ if [ "$count" -ge 17 ] && [ -z "$absent" ]; then
   ok D6
 else
   bad D6 "$count occurrences (want at least 17); missing files:$absent"
+fi
+
+# P1: line 2 of skills/propositions/SKILL.md is the skill's name.
+got="$(sed -n 2p "$ROOT/skills/propositions/SKILL.md" 2>/dev/null)"
+if [ "$got" = "name: propositions" ]; then
+  ok P1
+else
+  bad P1 "line 2 of skills/propositions/SKILL.md is '$got', want 'name: propositions'"
+fi
+
+# P2: the skills/ideas folder is gone.
+if [ ! -e "$ROOT/skills/ideas" ] && [ ! -L "$ROOT/skills/ideas" ]; then
+  ok P2
+else
+  bad P2 "skills/ideas still exists"
+fi
+
+# P3: skills/propositions/ holds exactly the six files, and both scripts are executable.
+got="$(ls -1 "$ROOT/skills/propositions" 2>/dev/null | sort | tr '\n' ' ')"
+want="BACKLOG-FORMAT.md BOARD-OPS.md SKILL.md backlog.sh check-board.sh graph.html "
+if [ "$got" != "$want" ]; then
+  bad P3 "skills/propositions holds [$got], want [$want]"
+elif [ ! -x "$ROOT/skills/propositions/backlog.sh" ]; then
+  bad P3 "skills/propositions/backlog.sh is not executable"
+elif [ ! -x "$ROOT/skills/propositions/check-board.sh" ]; then
+  bad P3 "skills/propositions/check-board.sh is not executable"
+else
+  ok P3
+fi
+
+# P4: the board vocabulary the move must keep is still there (column names, backlog path, card ids).
+missing=""
+lit='|Ideas|Planned|Done|Dropped'
+if ! grep -qF -- "$lit" "$ROOT"/skills/*/check-board.sh 2>/dev/null; then
+  missing="$missing [$lit]"
+fi
+lit='`<root>/docs/BACKLOG.md`'
+if ! grep -qF -- "$lit" "$ROOT/skills/grill/SKILL.md" 2>/dev/null; then
+  missing="$missing [$lit]"
+fi
+lit='`^I-[0-9]+$`'
+if ! grep -qF -- "$lit" "$ROOT/skills/grill/SKILL.md" 2>/dev/null; then
+  missing="$missing [$lit]"
+fi
+lit='`card: I-NN`'
+if ! grep -qF -- "$lit" "$ROOT/skills/grill/PLAN-FORMAT.md" 2>/dev/null; then
+  missing="$missing [$lit]"
+fi
+if [ -z "$missing" ]; then
+  ok P4
+else
+  bad P4 "lacks:$missing"
+fi
+
+# P5: no tracked text file still names the skills/ideas folder or links into ../ideas/ (change records and the backlog excepted).
+hits=""
+while IFS= read -r p; do
+  f="$ROOT/$p"
+  [ -f "$f" ] || continue
+  grep -Iq . "$f" 2>/dev/null || continue
+  h="$(grep -nE 'skills/ideas|\.\./ideas/' "$f" | sed "s|^|$p:|")"
+  [ -n "$h" ] && hits="$hits$h"$'\n'
+done < <(git -C "$ROOT" ls-files | grep -vE '^docs/changes/|^docs/BACKLOG\.md$|^tests/plain-names\.test\.sh$|^tests/command-names\.test\.sh$')
+hits="${hits%$'\n'}"
+if [ -z "$hits" ]; then
+  ok P5
+else
+  n="$(printf '%s\n' "$hits" | wc -l)"
+  bad P5 "$n hits naming the old folder: $(printf '%s\n' "$hits" | head -n 10 | tr '\n' '|')"
+fi
+
+# P6: every link into the propositions folder reaches a file, and there are at least 10.
+refs="$(grep -ohE '(\.\./|skills/)propositions/[A-Za-z0-9_.-]+' "$ROOT"/skills/grill/*.md "$ROOT"/docs/wiki/*.md 2>/dev/null | sed 's|^\.\./|skills/|')"
+if [ -n "$refs" ]; then
+  count="$(printf '%s\n' "$refs" | wc -l)"
+else
+  count=0
+fi
+absent=""
+while IFS= read -r r; do
+  [ -n "$r" ] || continue
+  [ -f "$ROOT/$r" ] || absent="$absent $r"
+done < <(printf '%s\n' "$refs" | sort -u)
+if [ "$count" -ge 10 ] && [ -z "$absent" ]; then
+  ok P6
+else
+  bad P6 "$count occurrences (want at least 10); missing files:$absent"
 fi
 
 echo "$pass pass, $fail fail"

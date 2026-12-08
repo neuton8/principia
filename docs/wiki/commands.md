@@ -296,7 +296,7 @@ A tutor that lasts across sessions. Independent of the spec-driven commands.
 
 ## /propositions
 
-Keeps the project's idea backlog in `docs/BACKLOG.md`: one card per idea, in an [Obsidian Kanban](https://github.com/mgmeyers/obsidian-kanban) board with the columns Ideas, Planned, Done and Dropped. Without Obsidian it is a plain Markdown list. Format: `skills/ideas/BACKLOG-FORMAT.md`.
+Keeps the project's idea backlog in `docs/BACKLOG.md`: one card per idea, in an [Obsidian Kanban](https://github.com/mgmeyers/obsidian-kanban) board with the columns Ideas, Planned, Done and Dropped. Without Obsidian it is a plain Markdown list. Format: `skills/propositions/BACKLOG-FORMAT.md`.
 
 ```
 /propositions show the card count in the status line
@@ -314,10 +314,10 @@ Keeps the project's idea backlog in `docs/BACKLOG.md`: one card per idea, in an 
 - **Duplicates:** an idea already in Ideas or Planned gets no card; it is offered as a merge into that card. One already Done or Dropped is named, and reopened only if you say so.
 - **Then up to 5 suggestions**, read from the README, `docs/SPEC.md` and the Out of scope and Risks of earlier plans. Each has a `Source: path:line`, a line for and a line against. None is kept until you reply with its number (`2, 4`).
 - **Planning a card:** `/grill I-07` grills that card. Once the plan is written the card moves to Planned with `#plan/docs/changes/<slug>`; the plan's Closing moves it to Done. Free text in the SMALL or FEATURE lane adds a new card (`#source/user`) before the research; TRIVIAL free text adds none.
-- **Arrows and the gate:** `needs` blocks execution until the needed card is Done; `touches` is computed from plans' Files at approval; `/propositions board` prints Ready, Executing and Blocked; "implement the plan" first runs `backlog.sh start`; see `skills/ideas/BACKLOG-FORMAT.md`, Arrows.
+- **Arrows and the gate:** `needs` blocks execution until the needed card is Done; `touches` is computed from plans' Files at approval; `/propositions board` prints Ready, Executing and Blocked; "implement the plan" first runs `backlog.sh start`; see `skills/propositions/BACKLOG-FORMAT.md`, Arrows.
 - **Graph:** `/propositions graph` writes `.git/principia/board.html` and opens it: columns by dependency depth (column 0 can start now), ○ ready, ▶ executing, ■ blocked, ✓ done, dotted `touches`; click a card to focus its upstream and downstream, hover for labels, "show Done" for Done cards. Every later board write regenerates it; press F5. Never committed.
-- **Board subcommands** (`board`, `graph`, `move`, `drop`, `link`, `unlink`, `release`, first word only): a card is never deleted and a drop records its reason. Procedures: `skills/ideas/BOARD-OPS.md`.
-- **Checked after every write** by `skills/ideas/check-board.sh` (frontmatter, the four columns, the card line, unique IDs, `[x]` only in Done, `#plan/` on every Planned card). Tags use `/` so Obsidian reads them as tags.
+- **Board subcommands** (`board`, `graph`, `move`, `drop`, `link`, `unlink`, `release`, first word only): a card is never deleted and a drop records its reason. Procedures: `skills/propositions/BOARD-OPS.md`.
+- **Checked after every write** by `skills/propositions/check-board.sh` (frontmatter, the four columns, the card line, unique IDs, `[x]` only in Done, `#plan/` on every Planned card). Tags use `/` so Obsidian reads them as tags.
 - **Ends with:** the cards added, merged, moved and dropped. The board is left uncommitted.
 
 ---

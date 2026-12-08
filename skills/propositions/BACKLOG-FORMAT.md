@@ -120,7 +120,7 @@ kanban-plugin: board
 
 ## Writing the board
 
-Every write goes through `bash <skills/ideas>/backlog.sh [-b <board>] <operation>`. It takes the lock, allocates IDs and runs the check; on a failed check it leaves the board untouched. The operations:
+Every write goes through `bash <skills/propositions>/backlog.sh [-b <board>] <operation>`. It takes the lock, allocates IDs and runs the check; on a failed check it leaves the board untouched. The operations:
 
 - `add <user|claude> <title> [<detail>...]`: append a card to Ideas and print its new ID.
 - `link <A> needs <B> <label...>` or `link <A> touches <B> <files...>`: write an arrow under A.

@@ -16,10 +16,6 @@ kanban-plugin: board
 - [ ] **I-14** Define every term inside the lesson before using it #source/user #created/2026-12-01
     Pointers like "notes §7.6" are not definitions; flag steps that rely on material not yet taught
     needs I-24: the skill's folder
-- [ ] **I-23** Rename the backlog vocabulary to Propositions #source/user #created/2026-12-07
-    docs/BACKLOG.md, the Ideas column, the word card, the I-NN IDs
-    needs I-10: the command names and the Newton naming map
-    needs I-24: the plain-English naming rule
 - [ ] **I-25** Rename the progress band vocabulary to Momentum #source/user #created/2026-12-07
     The plan band, the progressPanel setting, hooks/progress, its toasts and the status-row text
     needs I-10: the command names and the Newton naming map
@@ -57,6 +53,10 @@ kanban-plugin: board
     needs I-24: the plain-English naming rule
 - [x] **I-22** Rename the spec vocabulary to Definitions #source/user #created/2026-12-07 #plan/docs/changes/archive/2026-12-07-definitions-folder
     docs/SPEC.md, SPEC-FORMAT.md, the spec delta, the living spec
+    needs I-10: the command names and the Newton naming map
+    needs I-24: the plain-English naming rule
+- [x] **I-23** Rename the backlog vocabulary to Propositions #source/user #created/2026-12-07 #plan/docs/changes/archive/2026-12-08-propositions-folder
+    docs/BACKLOG.md, the Ideas column, the word card, the I-NN IDs
     needs I-10: the command names and the Newton naming map
     needs I-24: the plain-English naming rule
 

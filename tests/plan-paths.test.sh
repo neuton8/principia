@@ -79,7 +79,7 @@ plan "$L4"; run_check "$P" "$PROOT"; hits S1.4 "$P:1: $L4"
 plan "$L5"; run_check "$P" "$PROOT"; hits S1.5 "$P:1: $L5"
 plan "$L6"; run_check "$P" "$PROOT"; hits S1.6 "$P:1: $L6"
 plan "$H/u/.claude/keybindings.json" "https://github.com/a/b" "/tmp/demo" \
-  'bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/ideas/backlog.sh" -b docs/BACKLOG.md start I-19'
+  'bash "${PRINCIPIA_ROOT:?principia is not loaded}/skills/propositions/backlog.sh" -b docs/BACKLOG.md start I-19'
 run_check "$P" "$PROOT"; clean S1.7
 plan "$L2" "$L5"; run_check "$P" "$PROOT"; hits S1.8 "$(printf '%s\n%s' "$P:1: $L2" "$P:2: $L5")"
 

@@ -3,7 +3,7 @@
 set -u
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-CHECK="$ROOT/skills/ideas/check-board.sh"
+CHECK="$ROOT/skills/propositions/check-board.sh"
 FIX="$ROOT/tests/fixtures/backlog"
 
 pass=0
@@ -78,7 +78,7 @@ case_bad S1.8 g1-08-executing-ideas.md '#executing only in Planned'
 case_bad S1.9 g1-09-touches-no-files.md 'malformed touches'
 
 # S6.1: SKILL.md exists with the exact frontmatter shape.
-skill="$ROOT/skills/ideas/SKILL.md"
+skill="$ROOT/skills/propositions/SKILL.md"
 if [ -f "$skill" ] \
   && [ "$(sed -n 1p "$skill")" = '---' ] \
   && [ "$(sed -n 6p "$skill")" = '---' ] \
@@ -88,7 +88,7 @@ if [ -f "$skill" ] \
   && sed -n 5p "$skill" | grep -qE '^argument-hint: .+'; then
   ok S6.1
 else
-  bad S6.1 "skills/ideas/SKILL.md missing or its frontmatter is not name, description, disable-model-invocation, argument-hint"
+  bad S6.1 "skills/propositions/SKILL.md missing or its frontmatter is not name, description, disable-model-invocation, argument-hint"
 fi
 
 # S6.2: the always-loaded hook carries no /propositions or backlog text (no always-loaded tokens for /propositions).

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# backlog.sh: the one script that reads and writes docs/BACKLOG.md (skills/ideas/BACKLOG-FORMAT.md).
+# backlog.sh: the one script that reads and writes docs/BACKLOG.md (skills/propositions/BACKLOG-FORMAT.md).
 #
 # Usage: backlog.sh [-b <board>] [-p <plans-dir>] [-r <root>] <operation> [args]
 #   add <user|claude> <title> [<detail>...]   append a card to Ideas under the lock, print its ID
