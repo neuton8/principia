@@ -16,10 +16,6 @@ kanban-plugin: board
 - [ ] **I-14** Define every term inside the lesson before using it #source/user #created/2026-12-01
     Pointers like "notes §7.6" are not definitions; flag steps that rely on material not yet taught
     needs I-24: the skill's folder
-- [ ] **I-25** Rename the progress band vocabulary to Momentum #source/user #created/2026-12-07
-    The plan band, the progressPanel setting, hooks/progress, its toasts and the status-row text
-    needs I-10: the command names and the Newton naming map
-    needs I-24: the plain-English naming rule
 
 ## Planned
 
@@ -76,3 +72,8 @@ kanban-plugin: board
     Branch plan/<slug> in .claude/worktrees/plan-<slug>; agents commit and merge master on their branch and re-run tests; the user lands a squash-merge; board written only in the main folder and committed alone by backlog.sh (docs/changes/idea-graph/tree.md, branch C1)
     needs I-04: backlog.sh and the start gate
     Dropped 2026-12-01: not needed now: no project runs parallel executions; claude -w covers the occasional case
+- [ ] **I-25** Rename the progress band vocabulary to Momentum #source/user #created/2026-12-07
+    The plan band, the progressPanel setting, hooks/progress, its toasts and the status-row text
+    needs I-10: the command names and the Newton naming map
+    needs I-24: the plain-English naming rule
+    Dropped 2026-12-11: covered by I-24's rule: only commands carry Newton's names, and /momentum already does
