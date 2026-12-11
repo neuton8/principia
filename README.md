@@ -47,7 +47,7 @@ Each pass is one change and one commit, and after it the spec still says what th
 | [`/momentum`](https://github.com/neuton8/principia/wiki/Commands#momentum) | Shows or hides the plan band above the prompt. |
 | [`/principia`](https://github.com/neuton8/principia/wiki/Commands#principia) | Opens the menu: plan progress, model, effort, modes, settings. |
 | [`/propositions`](https://github.com/neuton8/principia/wiki/Commands#propositions) `[ideas]` | Keeps your ideas as cards on `docs/BACKLOG.md`, with dependency arrows, and suggests more. |
-| [`/lectures`](https://github.com/neuton8/principia/wiki/Commands#lectures) `<topic>` | A tutor that lasts across sessions: a mission, curated sources, short quizzed lessons. |
+| [`/lectures`](https://github.com/neuton8/principia/wiki/Commands#lectures) `<topic>` | A tutor that lasts across sessions: a mission, curated sources, short quizzed lessons, theory-first or from your own problem and data. |
 
 The commands are named after the parts of Newton's *Principia*: [the names](https://github.com/neuton8/principia/wiki/Concepts#the-names) says why.
 

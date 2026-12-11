@@ -15,6 +15,9 @@
 - {Another specific thing}
 - {…}
 
+## Track
+{One line: `Applied: {the computation} on {the user's data}` when the course starts from a computation on the user's own data and brings in theory as each number needs it, or `Theory-first` when it follows the knowledge the mission needs, lesson by lesson. No section means Theory-first.}
+
 ## Constraints
 - {Time, budget, prior commitments, learning preferences, anything that bounds the approach}
 
@@ -28,4 +31,5 @@
 - **Concrete over abstract.** "Run a half marathon by October" beats "get fitter." "Ship a Rust CLI to my team" beats "learn Rust."
 - **Push back on vagueness.** If the user cannot articulate why, interview them before writing anything. A bad mission is worse than no mission.
 - **Revise when reality shifts.** Missions change. When the user's goal moves, update this file: don't leave a stale mission steering future sessions.
+- **One track line.** Write `## Track` at the interview and change it only as a mission change, with a learning record. An applied course also keeps `NUMBERS.md`, in the format of [NUMBERS-FORMAT.md](./NUMBERS-FORMAT.md).
 - **Keep it short.** If `MISSION.md` runs past a screen, it has stopped being a compass and started being a plan.

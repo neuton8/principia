@@ -4,9 +4,6 @@ kanban-plugin: board
 
 ## Ideas
 
-- [ ] **I-11** Offer an applied track at the /learning mission interview #source/user #created/2026-12-01
-    Start from a tool or computation on the learner's own problem and data, show results, teach theory on demand to understand and defend each number, instead of a theory-first arc.
-    needs I-24: the skill's folder
 - [ ] **I-12** Check periodically that the learner still sees the end of the tunnel #source/user #created/2026-12-01
     If not, show where they are against the practical goal and offer to cut scope
     needs I-24: the skill's folder
@@ -55,6 +52,9 @@ kanban-plugin: board
     docs/BACKLOG.md, the Ideas column, the word card, the I-NN IDs
     needs I-10: the command names and the Newton naming map
     needs I-24: the plain-English naming rule
+- [x] **I-11** Offer an applied track at the /learning mission interview #source/user #created/2026-12-01 #plan/docs/changes/archive/2026-12-11-applied-track
+    Start from a tool or computation on the learner's own problem and data, show results, teach theory on demand to understand and defend each number, instead of a theory-first arc.
+    needs I-24: the skill's folder
 
 ## Dropped
 
@@ -77,3 +77,6 @@ kanban-plugin: board
     needs I-10: the command names and the Newton naming map
     needs I-24: the plain-English naming rule
     Dropped 2026-12-11: covered by I-24's rule: only commands carry Newton's names, and /momentum already does
+- [ ] **I-27** Analyze the whole plan at the end of execution and retry failed steps #source/user #created/2026-12-11
+    Done by Claude's main window.
+    Dropped 2026-12-11: not necessary anymore

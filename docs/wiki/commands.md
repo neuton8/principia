@@ -287,8 +287,9 @@ A tutor that lasts across sessions. Independent of the spec-driven commands.
 ```
 
 - **Workspace:** the current folder if it has a `MISSION.md`; otherwise `~/Documentos/learning/<topic-slug>/`, created the first time. If a similar folder exists under another name, it asks whether to resume that one.
-- **First session:** an interview, one question at a time, for the mission (why, what success looks like, constraints, prior knowledge, out of scope) → `MISSION.md`; a resource hunt (web and Consensus) → `RESOURCES.md`; then the first lesson.
+- **First session:** an interview, one question at a time, for the mission (why, what success looks like, the track, constraints, prior knowledge, out of scope) → `MISSION.md`. Theory-first: a resource hunt (web and Consensus) → `RESOURCES.md`, then the first lesson. Applied: three more questions (your data and where it lives, the numbers to produce, how code runs there); a script in `applied/` that checks itself on synthetic data, then runs on yours after you predict its numbers; the numbers you must defend → `NUMBERS.md`; then the resource hunt and the first lesson.
 - **Later sessions:** it reads the mission, notes and learning records, says where you are and what it proposes, opens with 2–4 retrieval questions from earlier sessions, then the next lesson.
+- **Track:** `## Track` in `MISSION.md` reads `Applied: <computation> on <data>` or `Theory-first`; no section means Theory-first. In an applied course each lesson takes a number still owed in `NUMBERS.md`, and the next session's warm-up asks you to defend it with the tool and the lesson closed; a sound answer marks it defended. Switching track is a mission change.
 - **Lessons:** short self-contained HTML files in `lessons/NNNN-<name>.html`, with quizzes and KaTeX maths, opened with `xdg-open`. Reference sheets go in `reference/`, what you have shown you know in `learning-records/`, your teaching preferences in `NOTES.md`.
 - Ask follow-up questions in chat at any time; say when your goal changes and the mission is updated.
 

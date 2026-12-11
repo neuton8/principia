@@ -38,8 +38,8 @@ else
   bad C2 "skills/learning still exists"
 fi
 
-# C3: the new folder holds exactly the five files.
-want="GLOSSARY-FORMAT.md LEARNING-RECORD-FORMAT.md MISSION-FORMAT.md RESOURCES-FORMAT.md SKILL.md "
+# C3: the folder holds exactly the six files.
+want="GLOSSARY-FORMAT.md LEARNING-RECORD-FORMAT.md MISSION-FORMAT.md NUMBERS-FORMAT.md RESOURCES-FORMAT.md SKILL.md "
 got="$(ls -1 "$ROOT/skills/lectures" 2>/dev/null | sort | tr '\n' ' ')"
 if [ "$got" = "$want" ]; then
   ok C3

@@ -19,6 +19,7 @@ Which commands to type, in which order, for each situation. [Home](./README.md) 
 | 13 | [Coming back after a break](#13-coming-back-after-a-break) | `/definitions` |
 | 14 | [Learning the theory first](#14-learning-the-theory-first) | `/lectures …` |
 | 15 | [Approving a Draft theory doc](#15-approving-a-draft-theory-doc) | `/grill approve docs/theory/…` |
+| 16 | [Learning from your own problem](#16-learning-from-your-own-problem) | `/lectures …` |
 
 The examples use a CA-CFAR detector library with areas `DET` (detection) and `IO` (input).
 
@@ -290,3 +291,18 @@ approve the plan          # only if it opened a follow-up change; then /clear an
 4. For each `differs` you decide: the doc is right (the code gets fixed) or the code is right (the equation is revised, with a source).
 5. It approves the doc and posts its commit block: `docs(theory): approve acf`.
 6. If anything is left (eq. (2)'s code, eq. (3)'s missing test), it opens the lane dialog for the follow-up, usually SMALL. The plan writes the tests first, then fixes the code. If everything matched, `/grill` ends there.
+
+---
+
+## 16. Learning from your own problem
+
+**Situation:** you have your own data and a number you must produce and defend (a bound in a dissertation, a threshold in a live system), and theory-first lessons keep the end out of sight.
+
+```
+/lectures clutter correlation
+...the interview: pick Applied, say where the data is and which numbers you need...
+! uv run python applied/01-fit-cells.py     # the command it gives you, after you predict the numbers
+...one lesson per number still owed; each later session opens by asking you to defend one...
+```
+
+The tutor writes every script into the course's `applied/` folder and reads your data where it lives; nothing is written into your project. `NUMBERS.md` lists each number with the theory and the defaults it rests on, and whether it is owed, taught or defended.
